@@ -1,0 +1,18 @@
+# Normalize line endings to LF in the repo (WordPress.org / cross-platform safe)
+* text=auto eol=lf
+
+# Explicit text types
+*.php   text eol=lf
+*.js    text eol=lf
+*.css   text eol=lf
+*.txt   text eol=lf
+*.md    text eol=lf
+*.pot   text eol=lf
+*.svg   text eol=lf
+*.yml   text eol=lf
+
+# Binary assets — never touch
+*.png   binary
+*.jpg   binary
+*.gif   binary
+*.ttf   binary

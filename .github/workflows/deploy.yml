@@ -1,0 +1,24 @@
+name: Deploy to WordPress.org
+
+# Publishes a new version to the WordPress.org SVN repository whenever a
+# GitHub Release is published. Tag the release with the plain version number
+# (e.g. "1.0.0") so it matches the "Stable tag" in readme.txt.
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  deploy:
+    name: Deploy new version
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: WordPress Plugin Deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: sentrilog

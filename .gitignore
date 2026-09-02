@@ -1,0 +1,22 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Node (used only for local asset tooling)
+node_modules/
+package-lock.json
+
+# design/ build artifacts (fonts are OFL, downloaded on demand — see design/README.md)
+/design/fonts/
+/design/node_modules/
+/design/.fontcache/
+/design/fonts.conf
+
+# Build artifacts
+*.zip
+/build/

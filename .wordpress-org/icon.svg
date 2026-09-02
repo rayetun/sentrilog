@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="SentriLog">
+  <defs>
+    <linearGradient id="tile" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#2271b1"/>
+      <stop offset="0.55" stop-color="#2f86cc"/>
+      <stop offset="1" stop-color="#3b9be0"/>
+    </linearGradient>
+    <radialGradient id="gloss" cx="0.28" cy="0.18" r="0.95">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shield" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e7f1fb"/>
+    </linearGradient>
+    <linearGradient id="hole" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#2271b1"/>
+      <stop offset="1" stop-color="#1c5e95"/>
+    </linearGradient>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0b2135" flood-opacity="0.30"/>
+    </filter>
+  </defs>
+
+  <!-- brand-blue tile (matches admin topbar mark) -->
+  <rect x="0" y="0" width="256" height="256" rx="60" fill="url(#tile)"/>
+  <rect x="0" y="0" width="256" height="256" rx="60" fill="url(#gloss)"/>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="58.5" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+
+  <!-- shield with a keyhole punched through (secured login / access) -->
+  <g filter="url(#soft)">
+    <path fill="url(#shield)" d="M128 38
+      l60 23 v47
+      c0 43 -29 72 -60 86
+      c-31 -14 -60 -43 -60 -86
+      v-47 z"/>
+  </g>
+  <!-- keyhole: reads as the brand blue showing through the shield -->
+  <circle cx="128" cy="116" r="17" fill="url(#hole)"/>
+  <path fill="url(#hole)" d="M120 126 L112 162 L144 162 L136 126 Z"/>
+</svg>

@@ -1,0 +1,1639 @@
+# Copyright (C) 2026 Md Rayhan Uddin
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SentriLog - Limit Login Attempts, Security & Activity Log 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sentrilog\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-31T20:12:55+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sentrilog\n"
+
+#. Plugin Name of the plugin
+#: sentrilog.php
+msgid "SentriLog - Limit Login Attempts, Security & Activity Log"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: sentrilog.php
+msgid "https://wordpress.org/plugins/sentrilog"
+msgstr ""
+
+#. Description of the plugin
+#: sentrilog.php
+msgid "Limit login attempts, log activity, and receive email alerts on suspicious logins. Keep your WordPress site secure with a lightweight, privacy-first security plugin."
+msgstr ""
+
+#. Author of the plugin
+#: sentrilog.php
+msgid "Md Rayhan Uddin"
+msgstr ""
+
+#. Author URI of the plugin
+#: sentrilog.php
+msgid "https://rayetun.com"
+msgstr ""
+
+#: admin/class-lsn-admin.php:52
+#: admin/class-lsn-admin.php:53
+#: admin/class-lsn-admin.php:556
+#: admin/class-lsn-admin.php:561
+#: admin/class-lsn-admin.php:805
+msgid "SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:64
+msgid "Dashboard — SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:65
+#: admin/class-lsn-admin.php:498
+msgid "Dashboard"
+msgstr ""
+
+#: admin/class-lsn-admin.php:74
+msgid "Activity Log — SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:75
+#: admin/class-lsn-admin.php:502
+#: admin/class-lsn-admin.php:812
+#: admin/class-lsn-admin.php:839
+#: admin/views/activity-log.php:56
+msgid "Activity Log"
+msgstr ""
+
+#: admin/class-lsn-admin.php:84
+msgid "Lockouts — SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:85
+#: admin/class-lsn-admin.php:506
+#: admin/class-lsn-admin.php:819
+#: admin/views/lockouts.php:31
+msgid "Lockouts"
+msgstr ""
+
+#: admin/class-lsn-admin.php:94
+msgid "Magic Login — SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:95
+#: admin/class-lsn-admin.php:510
+msgid "Magic Login"
+msgstr ""
+
+#: admin/class-lsn-admin.php:104
+msgid "Settings — SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:105
+#: admin/class-lsn-admin.php:514
+#: admin/class-lsn-admin.php:826
+#: admin/class-lsn-admin.php:838
+#: admin/views/settings.php:52
+msgid "Settings"
+msgstr ""
+
+#: admin/class-lsn-admin.php:116
+msgid "Upgrade to Pro — SentriLog"
+msgstr ""
+
+#: admin/class-lsn-admin.php:117
+#: admin/class-lsn-admin.php:586
+msgid "Go Pro"
+msgstr ""
+
+#: admin/class-lsn-admin.php:138
+#: admin/class-lsn-admin.php:186
+#: admin/class-lsn-admin.php:221
+#: admin/class-lsn-admin.php:239
+#: admin/class-lsn-admin.php:254
+#: admin/class-lsn-admin.php:261
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: admin/class-lsn-admin.php:275
+#: admin/class-lsn-admin.php:317
+msgid "Security check failed."
+msgstr ""
+
+#: admin/class-lsn-admin.php:279
+#: admin/class-lsn-admin.php:321
+#: admin/class-lsn-admin.php:369
+#: admin/class-lsn-admin.php:657
+#: admin/class-lsn-admin.php:678
+#: admin/class-lsn-admin.php:694
+#: includes/class-lsn-temp-links.php:324
+msgid "Permission denied."
+msgstr ""
+
+#: admin/class-lsn-admin.php:283
+#: admin/class-lsn-admin.php:325
+msgid "Invalid IP address."
+msgstr ""
+
+#. translators: %s: IP address
+#: admin/class-lsn-admin.php:303
+#, php-format
+msgid "%s has been permanently blocked."
+msgstr ""
+
+#: admin/class-lsn-admin.php:330
+msgid "Blocked from activity log"
+msgstr ""
+
+#. translators: %s: IP address
+#: admin/class-lsn-admin.php:354
+#, php-format
+msgid "%s has been blocked."
+msgstr ""
+
+#. translators: %s: view filename
+#: admin/class-lsn-admin.php:471
+#, php-format
+msgid "View file not found: %s"
+msgstr ""
+
+#: admin/class-lsn-admin.php:575
+msgid "Monitoring"
+msgstr ""
+
+#: admin/class-lsn-admin.php:577
+msgid "Protected"
+msgstr ""
+
+#: admin/class-lsn-admin.php:579
+msgid "Toggle dark mode"
+msgstr ""
+
+#: admin/class-lsn-admin.php:772
+msgid "Are you sure you want to clear ALL lockouts? This cannot be undone."
+msgstr ""
+
+#: admin/class-lsn-admin.php:773
+msgid "Clear this lockout?"
+msgstr ""
+
+#: admin/class-lsn-admin.php:774
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: admin/views/activity-log.php:21
+msgid "Login Success"
+msgstr ""
+
+#: admin/views/activity-log.php:22
+#: includes/class-lsn-helpers.php:166
+msgid "Login Failed"
+msgstr ""
+
+#: admin/views/activity-log.php:23
+#: includes/class-lsn-helpers.php:167
+msgid "Logout"
+msgstr ""
+
+#: admin/views/activity-log.php:24
+#: admin/views/settings.php:19
+msgid "Lockout"
+msgstr ""
+
+#: admin/views/activity-log.php:25
+msgid "Password Reset"
+msgstr ""
+
+#: admin/views/activity-log.php:26
+#: includes/class-lsn-helpers.php:171
+msgid "Password Changed"
+msgstr ""
+
+#: admin/views/activity-log.php:33
+msgid "All Events"
+msgstr ""
+
+#: admin/views/activity-log.php:59
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/activity-log.php:65
+msgid "Export CSV"
+msgstr ""
+
+#: admin/views/activity-log.php:75
+#: admin/views/activity-log.php:117
+#: admin/views/dashboard.php:209
+msgid "Event"
+msgstr ""
+
+#: admin/views/activity-log.php:83
+#: admin/views/activity-log.php:118
+#: admin/views/lockouts.php:73
+#: includes/class-lsn-notifications.php:70
+#: includes/class-lsn-notifications.php:116
+msgid "Username"
+msgstr ""
+
+#: admin/views/activity-log.php:84
+#: admin/views/activity-log.php:88
+msgid "Any"
+msgstr ""
+
+#: admin/views/activity-log.php:87
+#: admin/views/activity-log.php:119
+#: admin/views/dashboard.php:211
+#: admin/views/dashboard.php:279
+#: admin/views/lockouts.php:72
+#: includes/class-lsn-notifications.php:71
+#: includes/class-lsn-notifications.php:117
+msgid "IP Address"
+msgstr ""
+
+#: admin/views/activity-log.php:91
+msgid "From"
+msgstr ""
+
+#: admin/views/activity-log.php:95
+msgid "To"
+msgstr ""
+
+#: admin/views/activity-log.php:102
+msgid "Filter"
+msgstr ""
+
+#: admin/views/activity-log.php:105
+msgid "Reset"
+msgstr ""
+
+#: admin/views/activity-log.php:121
+#: admin/views/dashboard.php:213
+msgid "Location"
+msgstr ""
+
+#: admin/views/activity-log.php:123
+msgid "User Agent"
+msgstr ""
+
+#: admin/views/activity-log.php:124
+msgid "Date / Time (UTC)"
+msgstr ""
+
+#: admin/views/activity-log.php:125
+#: admin/views/dashboard.php:281
+#: admin/views/lockouts.php:77
+#: admin/views/temp-links.php:191
+msgid "Action"
+msgstr ""
+
+#. translators: %s: IP address to block
+#: admin/views/activity-log.php:173
+#, php-format
+msgid "Block %s"
+msgstr ""
+
+#: admin/views/activity-log.php:174
+#: admin/views/activity-log.php:248
+#: admin/views/activity-log.php:254
+#: admin/views/dashboard.php:303
+msgid "Block"
+msgstr ""
+
+#: admin/views/activity-log.php:184
+msgid "No log entries match your filters."
+msgstr ""
+
+#: admin/views/activity-log.php:233
+msgid "Block this IP address? It will be prevented from logging in."
+msgstr ""
+
+#: admin/views/activity-log.php:244
+#: admin/views/dashboard.php:395
+#: admin/views/dashboard.php:416
+msgid "Blocked"
+msgstr ""
+
+#: admin/views/activity-log.php:250
+#: admin/views/dashboard.php:400
+#: admin/views/dashboard.php:421
+msgid "An error occurred."
+msgstr ""
+
+#: admin/views/dashboard.php:24
+msgid "All Clear"
+msgstr ""
+
+#: admin/views/dashboard.php:25
+msgid "Moderate Activity"
+msgstr ""
+
+#: admin/views/dashboard.php:26
+msgid "High Activity"
+msgstr ""
+
+#: admin/views/dashboard.php:27
+msgid "Under Attack"
+msgstr ""
+
+#: admin/views/dashboard.php:49
+msgid "No significant login threats detected in the last 24 hours."
+msgstr ""
+
+#. translators: 1: failure count, 2: lockout count
+#: admin/views/dashboard.php:53
+#, php-format
+msgid "%1$s failed attempts and %2$s lockouts in the last 24 hours."
+msgstr ""
+
+#: admin/views/dashboard.php:63
+#: admin/views/dashboard.php:271
+msgid "View Log"
+msgstr ""
+
+#: admin/views/dashboard.php:84
+msgid "Logins (24h)"
+msgstr ""
+
+#: admin/views/dashboard.php:88
+#: admin/views/dashboard.php:104
+msgid "this week"
+msgstr ""
+
+#: admin/views/dashboard.php:100
+msgid "Failures (24h)"
+msgstr ""
+
+#: admin/views/dashboard.php:116
+msgid "Lockouts (24h)"
+msgstr ""
+
+#: admin/views/dashboard.php:121
+#: admin/views/dashboard.php:139
+msgid "Manage lockouts"
+msgstr ""
+
+#: admin/views/dashboard.php:134
+#: admin/views/dashboard.php:323
+msgid "Active Lockouts"
+msgstr ""
+
+#: admin/views/dashboard.php:162
+msgid "7-Day Login Trend"
+msgstr ""
+
+#: admin/views/dashboard.php:171
+msgid "No login activity recorded yet. The trend chart will appear once events are logged."
+msgstr ""
+
+#: admin/views/dashboard.php:180
+msgid "Successful logins"
+msgstr ""
+
+#: admin/views/dashboard.php:182
+msgid "Failed attempts"
+msgstr ""
+
+#: admin/views/dashboard.php:197
+msgid "Recent Activity"
+msgstr ""
+
+#: admin/views/dashboard.php:200
+msgid "View All"
+msgstr ""
+
+#: admin/views/dashboard.php:210
+#: admin/views/dashboard.php:338
+msgid "User"
+msgstr ""
+
+#: admin/views/dashboard.php:215
+msgid "Time"
+msgstr ""
+
+#: admin/views/dashboard.php:254
+msgid "No activity recorded yet."
+msgstr ""
+
+#: admin/views/dashboard.php:268
+msgid "Top Attackers (24h)"
+msgstr ""
+
+#: admin/views/dashboard.php:280
+#: admin/views/lockouts.php:74
+msgid "Attempts"
+msgstr ""
+
+#: admin/views/dashboard.php:312
+msgid "No failed attempts in the last 24 hours."
+msgstr ""
+
+#: admin/views/dashboard.php:329
+msgid "Manage"
+msgstr ""
+
+#: admin/views/dashboard.php:337
+msgid "IP"
+msgstr ""
+
+#: admin/views/dashboard.php:339
+#: admin/views/temp-links.php:189
+msgid "Expires"
+msgstr ""
+
+#: admin/views/dashboard.php:349
+#: admin/views/lockouts.php:100
+msgid "Permanent"
+msgstr ""
+
+#: admin/views/dashboard.php:361
+msgid "No active lockouts."
+msgstr ""
+
+#: admin/views/dashboard.php:385
+msgid "Block this IP permanently? It will be added to your IP Blocklist."
+msgstr ""
+
+#: admin/views/dashboard.php:390
+msgid "Blocked from dashboard"
+msgstr ""
+
+#: admin/views/dashboard.php:406
+msgid "Lock out this IP? It will be permanently blocked from logging in."
+msgstr ""
+
+#: admin/views/lockouts.php:35
+msgid "active"
+msgid_plural "active"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/lockouts.php:46
+msgid "Clear All"
+msgstr ""
+
+#: admin/views/lockouts.php:59
+msgid "No active lockouts"
+msgstr ""
+
+#: admin/views/lockouts.php:60
+msgid "Your site is clean. No IPs are currently locked out."
+msgstr ""
+
+#: admin/views/lockouts.php:75
+msgid "Last Attempt"
+msgstr ""
+
+#: admin/views/lockouts.php:76
+msgid "Status / Expires"
+msgstr ""
+
+#: admin/views/lockouts.php:90
+msgid "Currently blocked"
+msgstr ""
+
+#: admin/views/lockouts.php:106
+#: admin/views/temp-links.php:221
+msgid "Expired"
+msgstr ""
+
+#: admin/views/lockouts.php:116
+msgid "Clear"
+msgstr ""
+
+#: admin/views/lockouts.php:156
+msgid "Permanently block IPs and CIDR ranges with SentriLog Pro."
+msgstr ""
+
+#: admin/views/lockouts.php:158
+#: includes/class-lsn-pro-bridge.php:143
+msgid "Upgrade to Pro →"
+msgstr ""
+
+#: admin/views/pro.php:20
+msgid "Authentication"
+msgstr ""
+
+#: admin/views/pro.php:26
+msgid "Two-Factor Authentication"
+msgstr ""
+
+#: admin/views/pro.php:27
+msgid "TOTP (Google Authenticator / Authy) + email OTP. Trusted-device bypass for 30 days. Backup codes included."
+msgstr ""
+
+#: admin/views/pro.php:34
+msgid "IP Allowlist & Blocklist"
+msgstr ""
+
+#: admin/views/pro.php:35
+msgid "Block or whitelist individual IPs and CIDR ranges. Applied before any attempt is counted."
+msgstr ""
+
+#: admin/views/pro.php:42
+msgid "reCAPTCHA v2 / v3"
+msgstr ""
+
+#: admin/views/pro.php:43
+msgid "Stop bot-driven brute-force at the form level on login, register, and lost-password forms."
+msgstr ""
+
+#: admin/views/pro.php:50
+msgid "Passkeys / WebAuthn"
+msgstr ""
+
+#: admin/views/pro.php:51
+msgid "Passwordless sign-in with Face ID, Touch ID, Windows Hello, or a hardware security key. Phishing-proof — nothing to steal or reuse."
+msgstr ""
+
+#: admin/views/pro.php:58
+msgid "Breached Password Protection"
+msgstr ""
+
+#: admin/views/pro.php:59
+msgid "Blocks compromised passwords at registration, reset, and profile update using Have I Been Pwned k-anonymity — only a hash prefix ever leaves the site."
+msgstr ""
+
+#: admin/views/pro.php:66
+msgid "Business-Hours Access"
+msgstr ""
+
+#: admin/views/pro.php:67
+msgid "Restrict admin sign-in to the days and hours you choose, with one-time emergency codes for out-of-hours access."
+msgstr ""
+
+#: admin/views/pro.php:74
+msgid "Protection"
+msgstr ""
+
+#: admin/views/pro.php:80
+msgid "Country Blocking"
+msgstr ""
+
+#: admin/views/pro.php:81
+msgid "Block login attempts from entire countries. Whitelist mode: allow only selected countries. Uses MaxMind GeoLite2 local database — no API calls."
+msgstr ""
+
+#: admin/views/pro.php:88
+msgid "Geo-IP Lookup"
+msgstr ""
+
+#: admin/views/pro.php:89
+msgid "Country and city logged with every event. Get alerted when an account logs in from a new country."
+msgstr ""
+
+#: admin/views/pro.php:96
+msgid "File Integrity Monitoring"
+msgstr ""
+
+#: admin/views/pro.php:97
+msgid "Compares WordPress core files against official checksums. Alerts you instantly when any file is modified, added, or deleted — a clear sign of a hack."
+msgstr ""
+
+#: admin/views/pro.php:104
+msgid "Login Anomaly Detection"
+msgstr ""
+
+#: admin/views/pro.php:105
+msgid "Flags impossible-travel logins (two far-apart locations too close in time) and sign-ins from never-before-seen devices, then alerts you."
+msgstr ""
+
+#: admin/views/pro.php:112
+msgid "Threat Intelligence Feed"
+msgstr ""
+
+#: admin/views/pro.php:113
+msgid "Checks login IPs against the AbuseIPDB reputation database and blocks addresses above your chosen confidence threshold."
+msgstr ""
+
+#: admin/views/pro.php:120
+msgid "Monitoring & Audit"
+msgstr ""
+
+#: admin/views/pro.php:126
+msgid "Audit Log Export"
+msgstr ""
+
+#: admin/views/pro.php:127
+msgid "Export the full activity log to CSV or Excel with date-range and event-type filtering. Up to 50,000 rows."
+msgstr ""
+
+#: admin/views/pro.php:134
+msgid "User Action Logging"
+msgstr ""
+
+#: admin/views/pro.php:135
+msgid "Logs security-critical WordPress actions: role changes, admin user creation, plugin installs, settings changes, and password resets."
+msgstr ""
+
+#: admin/views/pro.php:142
+msgid "Weekly Security Digest"
+msgstr ""
+
+#: admin/views/pro.php:143
+msgid "Automated weekly email with login trends, top attacking IPs, lockout summaries, and a security score overview."
+msgstr ""
+
+#: admin/views/pro.php:150
+msgid "Branded Client Reports"
+msgstr ""
+
+#: admin/views/pro.php:151
+msgid "One-click, print-ready PDF security reports for any period — white-labeled with your own agency name to hand straight to clients."
+msgstr ""
+
+#: admin/views/pro.php:158
+#: admin/views/settings.php:31
+msgid "Notifications"
+msgstr ""
+
+#: admin/views/pro.php:164
+msgid "Admin Login Notification"
+msgstr ""
+
+#: admin/views/pro.php:165
+msgid "Instant email alert whenever any administrator account logs in. Excludable usernames list."
+msgstr ""
+
+#: admin/views/pro.php:172
+#: admin/views/settings-notifications.php:91
+#: admin/views/settings-notifications.php:104
+msgid "New Country Login Alert"
+msgstr ""
+
+#: admin/views/pro.php:173
+msgid "Email alert when a user logs in from a country not seen in their login history — catches compromised accounts early."
+msgstr ""
+
+#: admin/views/pro.php:180
+msgid "Slack, Discord &amp; Webhook Alerts"
+msgstr ""
+
+#: admin/views/pro.php:181
+msgid "Route lockouts, privileged logins, anomalies, and file-integrity issues to Slack, Discord, or any HTTPS endpoint (HMAC-signed)."
+msgstr ""
+
+#: admin/views/pro.php:188
+msgid "Management"
+msgstr ""
+
+#: admin/views/pro.php:194
+msgid "Role-Based Lockout Limits"
+msgstr ""
+
+#: admin/views/pro.php:195
+msgid "Set different attempt limits and lockout durations per WordPress user role. Admins get stricter limits, subscribers get looser ones."
+msgstr ""
+
+#: admin/views/pro.php:202
+msgid "White-Label Mode"
+msgstr ""
+
+#: admin/views/pro.php:203
+msgid "Remove all SentriLog branding. Set a custom plugin name and logo. Ideal for agencies managing client sites."
+msgstr ""
+
+#: admin/views/pro.php:210
+msgid "Self-Service Lockout Recovery"
+msgstr ""
+
+#: admin/views/pro.php:211
+msgid "Locked-out users get a one-time email link to restore their own access — cutting support tickets. The link only ever goes to the real account owner."
+msgstr ""
+
+#: admin/views/pro.php:218
+msgid "Settings Export, Import &amp; Sync"
+msgstr ""
+
+#: admin/views/pro.php:219
+msgid "Export your configuration to a file, import it elsewhere, or keep sites in step by pulling a baseline from a source site over a signed endpoint."
+msgstr ""
+
+#: admin/views/pro.php:226
+msgid "Multisite Network Dashboard"
+msgstr ""
+
+#: admin/views/pro.php:227
+msgid "A Network Admin overview of lockouts, failed logins, anomalies, and file issues across every subsite — plus one-click policy push to all of them."
+msgstr ""
+
+#: admin/views/pro.php:237
+msgid "Personal"
+msgstr ""
+
+#: admin/views/pro.php:239
+msgid "1 site"
+msgstr ""
+
+#: admin/views/pro.php:243
+msgid "Business"
+msgstr ""
+
+#: admin/views/pro.php:245
+msgid "5 sites"
+msgstr ""
+
+#: admin/views/pro.php:250
+msgid "Agency"
+msgstr ""
+
+#: admin/views/pro.php:252
+msgid "20 sites"
+msgstr ""
+
+#: admin/views/pro.php:275
+msgid "Level up your site security"
+msgstr ""
+
+#: admin/views/pro.php:277
+msgid "Your free version is protecting your site. Upgrade to Pro to unlock Passkeys, 2FA, breached-password blocking, anomaly detection, country blocking, file integrity monitoring, and much more — with no monthly fees."
+msgstr ""
+
+#: admin/views/pro.php:282
+msgid "Pro features active"
+msgstr ""
+
+#: admin/views/pro.php:286
+msgid "14-day"
+msgstr ""
+
+#: admin/views/pro.php:287
+msgid "free trial"
+msgstr ""
+
+#: admin/views/pro.php:291
+msgid "No"
+msgstr ""
+
+#: admin/views/pro.php:292
+msgid "monthly fees"
+msgstr ""
+
+#: admin/views/pro.php:297
+msgid "Get SentriLog Pro"
+msgstr ""
+
+#: admin/views/pro.php:300
+msgid "14-day free trial · Annual billing · Cancel anytime"
+msgstr ""
+
+#: admin/views/pro.php:314
+msgid "Simple, transparent pricing"
+msgstr ""
+
+#: admin/views/pro.php:315
+msgid "All plans include every Pro feature — now and in future updates. Pay once per year, no hidden fees."
+msgstr ""
+
+#: admin/views/pro.php:320
+msgid "Most Popular"
+msgstr ""
+
+#: admin/views/pro.php:325
+msgid "yr"
+msgstr ""
+
+#: admin/views/pro.php:329
+msgid "Get Started"
+msgstr ""
+
+#: admin/views/pro.php:338
+msgid "Everything in Pro"
+msgstr ""
+
+#: admin/views/pro.php:339
+msgid "Every feature is included in every plan — the only difference is how many sites you can activate on."
+msgstr ""
+
+#: admin/views/pro.php:354
+msgid "Coming Soon"
+msgstr ""
+
+#: admin/views/pro.php:370
+msgid "Start your 14-day free trial today. No credit card required."
+msgstr ""
+
+#: admin/views/pro.php:372
+msgid "View Pricing & Start Free Trial"
+msgstr ""
+
+#: admin/views/settings-lockout.php:28
+msgid "Attempt Limits"
+msgstr ""
+
+#: admin/views/settings-lockout.php:29
+msgid "Configure how many failed login attempts are allowed before an IP is locked out, and for how long. Repeat offenders receive a longer lockout automatically."
+msgstr ""
+
+#: admin/views/settings-lockout.php:36
+msgid "Maximum Login Attempts"
+msgstr ""
+
+#: admin/views/settings-lockout.php:37
+msgid "Number of failed attempts before lockout is triggered. 5 is the recommended default."
+msgstr ""
+
+#: admin/views/settings-lockout.php:43
+#: admin/views/settings-lockout.php:82
+msgid "attempts"
+msgstr ""
+
+#: admin/views/settings-lockout.php:49
+msgid "Attempt Window"
+msgstr ""
+
+#: admin/views/settings-lockout.php:50
+msgid "Rolling time window in which failed attempts are counted. Attempts older than this are forgotten."
+msgstr ""
+
+#: admin/views/settings-lockout.php:56
+#: admin/views/settings-lockout.php:69
+#: admin/views/settings-lockout.php:124
+msgid "minutes"
+msgstr ""
+
+#: admin/views/settings-lockout.php:62
+#: includes/class-lsn-notifications.php:119
+msgid "Lockout Duration"
+msgstr ""
+
+#: admin/views/settings-lockout.php:63
+msgid "How long an IP is blocked after reaching the attempt limit."
+msgstr ""
+
+#: admin/views/settings-lockout.php:75
+msgid "Alert After N Failures"
+msgstr ""
+
+#: admin/views/settings-lockout.php:76
+msgid "Send an alert email after this many consecutive failures from one IP. Set to 0 to disable per-failure alerts."
+msgstr ""
+
+#: admin/views/settings-lockout.php:96
+msgid "Extended Lockout"
+msgstr ""
+
+#: admin/views/settings-lockout.php:97
+msgid "Apply a longer lockout to repeat offenders — IPs that have triggered the standard lockout multiple times. This escalating response deters persistent attackers without permanently blocking legitimate users."
+msgstr ""
+
+#: admin/views/settings-lockout.php:104
+msgid "Extended Lockout Threshold"
+msgstr ""
+
+#: admin/views/settings-lockout.php:105
+msgid "Number of lockout events from the same IP before the extended duration is applied."
+msgstr ""
+
+#: admin/views/settings-lockout.php:111
+msgid "lockouts"
+msgstr ""
+
+#: admin/views/settings-lockout.php:117
+msgid "Extended Lockout Duration"
+msgstr ""
+
+#: admin/views/settings-lockout.php:118
+msgid "The longer lockout duration applied to repeat offenders once the threshold above is reached."
+msgstr ""
+
+#: admin/views/settings-lockout.php:138
+msgid "Lockout Messages"
+msgstr ""
+
+#: admin/views/settings-lockout.php:139
+msgid "Control how much information is shown to users on the login form before and during a lockout. Showing fewer details reduces information leakage to attackers."
+msgstr ""
+
+#: admin/views/settings-lockout.php:146
+msgid "Show Remaining Attempts"
+msgstr ""
+
+#: admin/views/settings-lockout.php:147
+msgid "Display how many attempts remain before lockout is triggered. Helpful for legitimate users, but also tells attackers how close they are."
+msgstr ""
+
+#: admin/views/settings-lockout.php:159
+msgid "Show Lockout Expiry Time"
+msgstr ""
+
+#: admin/views/settings-lockout.php:160
+msgid "Include the exact expiry time in the lockout error message so users know when they can try again."
+msgstr ""
+
+#: admin/views/settings-lockout.php:174
+msgid "Save Lockout Settings"
+msgstr ""
+
+#: admin/views/settings-logging.php:28
+msgid "Log Retention"
+msgstr ""
+
+#: admin/views/settings-logging.php:29
+msgid "Older log entries are pruned automatically each day via WP-Cron to keep your database lean. 90 days is a good balance between history and performance."
+msgstr ""
+
+#: admin/views/settings-logging.php:36
+msgid "Retention Period"
+msgstr ""
+
+#: admin/views/settings-logging.php:37
+msgid "Activity log entries older than this are deleted automatically. Minimum 7 days, maximum 10 years."
+msgstr ""
+
+#: admin/views/settings-logging.php:49
+msgid "days"
+msgstr ""
+
+#: admin/views/settings-logging.php:63
+msgid "Events to Log"
+msgstr ""
+
+#: admin/views/settings-logging.php:64
+msgid "Choose which authentication events are recorded in the activity log. Keeping all of these on gives you the most complete audit trail."
+msgstr ""
+
+#: admin/views/settings-logging.php:72
+msgid "Successful Logins"
+msgstr ""
+
+#: admin/views/settings-logging.php:73
+msgid "Record every successful login with IP address, user agent, and timestamp."
+msgstr ""
+
+#: admin/views/settings-logging.php:77
+msgid "Logouts"
+msgstr ""
+
+#: admin/views/settings-logging.php:78
+msgid "Record when users log out of the site."
+msgstr ""
+
+#: admin/views/settings-logging.php:82
+msgid "Failed Login Attempts"
+msgstr ""
+
+#: admin/views/settings-logging.php:83
+msgid "Record every failed login attempt. Strongly recommended — this is the core of the activity log."
+msgstr ""
+
+#: admin/views/settings-logging.php:87
+msgid "Password Reset Requests"
+msgstr ""
+
+#: admin/views/settings-logging.php:88
+msgid "Record password reset requests and completions. Useful for detecting account takeover attempts."
+msgstr ""
+
+#: admin/views/settings-logging.php:92
+msgid "Lockout Events"
+msgstr ""
+
+#: admin/views/settings-logging.php:93
+msgid "Record when IPs are locked out. Pairs with the Lockouts page for full audit visibility."
+msgstr ""
+
+#: admin/views/settings-logging.php:117
+msgid "Save Log Settings"
+msgstr ""
+
+#: admin/views/settings-notifications.php:30
+msgid "Email Alerts"
+msgstr ""
+
+#: admin/views/settings-notifications.php:34
+#: admin/views/settings-security.php:102
+#: admin/views/settings-security.php:211
+#: admin/views/settings-security.php:315
+#: admin/views/temp-links.php:225
+msgid "Active"
+msgstr ""
+
+#: admin/views/settings-notifications.php:37
+#: admin/views/settings-security.php:214
+#: admin/views/settings-security.php:318
+msgid "Disabled"
+msgstr ""
+
+#: admin/views/settings-notifications.php:40
+msgid "Get notified by email when suspicious login activity is detected. The master switch controls all email notifications at once."
+msgstr ""
+
+#: admin/views/settings-notifications.php:47
+msgid "Enable Email Alerts"
+msgstr ""
+
+#: admin/views/settings-notifications.php:48
+msgid "Master switch. When off, no alert emails are sent regardless of other settings."
+msgstr ""
+
+#: admin/views/settings-notifications.php:60
+msgid "Alert Email Address"
+msgstr ""
+
+#: admin/views/settings-notifications.php:61
+msgid "All security alerts are sent to this address. Leave blank to use the WordPress admin email."
+msgstr ""
+
+#: admin/views/settings-notifications.php:77
+msgid "Alert on Lockout"
+msgstr ""
+
+#: admin/views/settings-notifications.php:78
+msgid "Send an email each time an IP address is locked out."
+msgstr ""
+
+#: admin/views/settings-notifications.php:92
+msgid "Alert when a user logs in from a country not previously seen in their login history — an early indicator of account compromise."
+msgstr ""
+
+#: admin/views/settings-notifications.php:105
+msgid "Alert when a user logs in from a country not previously seen in their login history."
+msgstr ""
+
+#: admin/views/settings-notifications.php:120
+msgid "Save Notification Settings"
+msgstr ""
+
+#: admin/views/settings-notifications.php:132
+msgid "Test Email Delivery"
+msgstr ""
+
+#. translators: %s: email address
+#: admin/views/settings-notifications.php:137
+#, php-format
+msgid "Send a test alert to %s to verify your email setup is working correctly before a real security event occurs."
+msgstr ""
+
+#: admin/views/settings-notifications.php:147
+msgid "Send Test Email"
+msgstr ""
+
+#: admin/views/settings-notifications.php:148
+msgid "Sends a sample lockout notification immediately so you can confirm delivery and check spam filters."
+msgstr ""
+
+#: admin/views/settings-notifications.php:156
+msgid "Send Test"
+msgstr ""
+
+#: admin/views/settings-security.php:38
+msgid "Security settings saved."
+msgstr ""
+
+#: admin/views/settings-security.php:50
+msgid "Recovery URL regenerated. The previous recovery link no longer works."
+msgstr ""
+
+#: admin/views/settings-security.php:54
+msgid "That login slug is reserved. Please choose a different one."
+msgstr ""
+
+#: admin/views/settings-security.php:62
+msgid "Login URL updated. Your new login address is:"
+msgstr ""
+
+#: admin/views/settings-security.php:66
+msgid "Custom login URL disabled. The default wp-login.php is active again."
+msgstr ""
+
+#: admin/views/settings-security.php:99
+msgid "Username Enumeration Protection"
+msgstr ""
+
+#: admin/views/settings-security.php:105
+msgid "WordPress leaks usernames in three ways by default — login error messages, author archive URLs, and the REST API. These three settings close all those leaks."
+msgstr ""
+
+#: admin/views/settings-security.php:112
+msgid "Normalise Login Error Messages"
+msgstr ""
+
+#: admin/views/settings-security.php:113
+msgid "Replace \"The password you entered for the username X is incorrect\" with a generic message. Prevents attackers from confirming whether a username exists."
+msgstr ""
+
+#: admin/views/settings-security.php:125
+msgid "Block Author URL Enumeration"
+msgstr ""
+
+#: admin/views/settings-security.php:126
+msgid "Redirects /?author=1 and /author/username/ to the homepage for non-admins. Stops automated tools from harvesting your usernames in seconds."
+msgstr ""
+
+#: admin/views/settings-security.php:138
+msgid "Restrict REST API User Endpoint"
+msgstr ""
+
+#: admin/views/settings-security.php:139
+msgid "Limits /wp-json/wp/v2/users to authenticated admins only. Without this, anyone can visit that URL and get a full list of your site's usernames."
+msgstr ""
+
+#: admin/views/settings-security.php:162
+msgid "Client IP Source"
+msgstr ""
+
+#: admin/views/settings-security.php:163
+msgid "How SentriLog determines a visitor's IP address. Every lockout, block, and log entry depends on this. Only trust a proxy header if your site is genuinely behind that proxy — otherwise attackers can spoof it to evade lockouts or get other visitors blocked."
+msgstr ""
+
+#: admin/views/settings-security.php:170
+msgid "Detect visitor IP from"
+msgstr ""
+
+#: admin/views/settings-security.php:171
+msgid "Recommended: \"Automatic (secure)\" — uses the direct connection IP and only honours a proxy header when the request actually arrives from a trusted private/proxy address."
+msgstr ""
+
+#: admin/views/settings-security.php:175
+msgid "Automatic (secure) — recommended"
+msgstr ""
+
+#: admin/views/settings-security.php:176
+msgid "Direct connection only (REMOTE_ADDR)"
+msgstr ""
+
+#: admin/views/settings-security.php:177
+msgid "Cloudflare (CF-Connecting-IP)"
+msgstr ""
+
+#: admin/views/settings-security.php:178
+msgid "Reverse proxy (X-Real-IP)"
+msgstr ""
+
+#: admin/views/settings-security.php:179
+msgid "Load balancer (X-Forwarded-For)"
+msgstr ""
+
+#. translators: %s: the IP address SentriLog currently sees for you.
+#: admin/views/settings-security.php:185
+#, php-format
+msgid "Your current detected IP: %s"
+msgstr ""
+
+#: admin/views/settings-security.php:207
+msgid "Idle Session Timeout"
+msgstr ""
+
+#: admin/views/settings-security.php:217
+msgid "Automatically log out users who have been idle for a set period. A JS heartbeat keeps the session alive while the user is actively working — timeout only triggers when the tab is idle or closed."
+msgstr ""
+
+#: admin/views/settings-security.php:224
+msgid "Enable Idle Timeout"
+msgstr ""
+
+#: admin/views/settings-security.php:225
+msgid "Master switch. When off, all users remain logged in indefinitely regardless of activity."
+msgstr ""
+
+#: admin/views/settings-security.php:237
+msgid "Timeout Duration"
+msgstr ""
+
+#: admin/views/settings-security.php:238
+msgid "Log out after this many minutes of inactivity. 30 minutes is the recommended default. Minimum is 5 minutes."
+msgstr ""
+
+#: admin/views/settings-security.php:248
+msgid "min"
+msgstr ""
+
+#: admin/views/settings-security.php:254
+msgid "Apply to Administrators"
+msgstr ""
+
+#: admin/views/settings-security.php:255
+msgid "Administrators are exempt by default — this avoids disrupting long admin tasks like bulk imports or plugin updates. Enable only if all roles including admins must be timed out."
+msgstr ""
+
+#: admin/views/settings-security.php:272
+msgid "How the heartbeat works"
+msgstr ""
+
+#. translators: 1: heartbeat ping interval in minutes, 2: idle timeout in minutes
+#: admin/views/settings-security.php:277
+#, php-format
+msgid "A JavaScript ping fires every %1$d minutes while your browser tab is active and focused. When you switch away or close the tab, the ping stops — and the session expires after %2$d minutes of true inactivity."
+msgstr ""
+
+#: admin/views/settings-security.php:293
+msgid "Save Security Settings"
+msgstr ""
+
+#: admin/views/settings-security.php:311
+msgid "Login URL Change"
+msgstr ""
+
+#: admin/views/settings-security.php:321
+msgid "Move the login form to a secret address and block the default wp-login.php. This stops the vast majority of automated brute-force bots, which only ever hit wp-login.php."
+msgstr ""
+
+#: admin/views/settings-security.php:328
+msgid "Login Slug"
+msgstr ""
+
+#: admin/views/settings-security.php:329
+msgid "Letters, numbers and hyphens only. Leave blank to disable and restore the default wp-login.php."
+msgstr ""
+
+#: admin/views/settings-security.php:342
+msgid "Redirect Blocked Visitors To"
+msgstr ""
+
+#: admin/views/settings-security.php:343
+msgid "Where anyone hitting the old wp-login.php is sent. Defaults to your homepage."
+msgstr ""
+
+#: admin/views/settings-security.php:356
+msgid "Emergency recovery URL"
+msgstr ""
+
+#: admin/views/settings-security.php:357
+msgid "Bookmark this now. If you ever forget the login slug, this link always reaches the standard login page:"
+msgstr ""
+
+#: admin/views/settings-security.php:359
+msgid "Regenerate the recovery URL? The current one will stop working."
+msgstr ""
+
+#: admin/views/settings-security.php:360
+msgid "Regenerate recovery URL"
+msgstr ""
+
+#: admin/views/settings-security.php:372
+msgid "Save Login URL"
+msgstr ""
+
+#: admin/views/settings.php:23
+msgid "Security"
+msgstr ""
+
+#: admin/views/settings.php:27
+msgid "Logging"
+msgstr ""
+
+#: admin/views/temp-links.php:20
+msgid "2 hours"
+msgstr ""
+
+#: admin/views/temp-links.php:21
+msgid "6 hours"
+msgstr ""
+
+#: admin/views/temp-links.php:22
+msgid "24 hours"
+msgstr ""
+
+#: admin/views/temp-links.php:23
+msgid "3 days"
+msgstr ""
+
+#: admin/views/temp-links.php:24
+msgid "1 week"
+msgstr ""
+
+#: admin/views/temp-links.php:25
+msgid "30 days"
+msgstr ""
+
+#: admin/views/temp-links.php:29
+msgid "Administrator"
+msgstr ""
+
+#: admin/views/temp-links.php:29
+msgid "Full access"
+msgstr ""
+
+#: admin/views/temp-links.php:30
+msgid "Editor"
+msgstr ""
+
+#: admin/views/temp-links.php:30
+msgid "Content only"
+msgstr ""
+
+#: admin/views/temp-links.php:31
+msgid "Author"
+msgstr ""
+
+#: admin/views/temp-links.php:31
+msgid "Own posts only"
+msgstr ""
+
+#: admin/views/temp-links.php:32
+msgid "Contributor"
+msgstr ""
+
+#: admin/views/temp-links.php:32
+msgid "Write, no publish"
+msgstr ""
+
+#: admin/views/temp-links.php:33
+msgid "Subscriber"
+msgstr ""
+
+#: admin/views/temp-links.php:33
+msgid "Read only"
+msgstr ""
+
+#: admin/views/temp-links.php:41
+msgid "Temporary Login Links"
+msgstr ""
+
+#: admin/views/temp-links.php:45
+msgid "active link"
+msgid_plural "active links"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/temp-links.php:57
+msgid "Generate a Magic Link"
+msgstr ""
+
+#: admin/views/temp-links.php:58
+msgid "Creates a temporary WordPress user with the role you choose. Share the link — the receiver clicks it and is instantly logged in. No account creation, no password, no friction."
+msgstr ""
+
+#: admin/views/temp-links.php:66
+#: admin/views/temp-links.php:187
+msgid "Role"
+msgstr ""
+
+#: admin/views/temp-links.php:67
+msgid "Grant only what they need. Administrator for plugin/theme work; Editor for content tasks."
+msgstr ""
+
+#: admin/views/temp-links.php:86
+msgid "Link Expires In"
+msgstr ""
+
+#: admin/views/temp-links.php:87
+msgid "The link and the temporary user account are deleted automatically after this time."
+msgstr ""
+
+#: admin/views/temp-links.php:106
+#: admin/views/temp-links.php:188
+msgid "Email"
+msgstr ""
+
+#: admin/views/temp-links.php:107
+msgid "Optional. For your records only — no email is ever sent to the receiver."
+msgstr ""
+
+#: admin/views/temp-links.php:110
+msgid "developer@example.com (optional)"
+msgstr ""
+
+#: admin/views/temp-links.php:117
+msgid "Admin Note"
+msgstr ""
+
+#: admin/views/temp-links.php:118
+msgid "Internal only. Never shown to the receiver. Appears in the Active Links table."
+msgstr ""
+
+#: admin/views/temp-links.php:121
+msgid "e.g. Fix checkout bug — Acme Dev"
+msgstr ""
+
+#: admin/views/temp-links.php:129
+msgid "Generate Magic Link"
+msgstr ""
+
+#: admin/views/temp-links.php:145
+msgid "Magic Link Ready — Copy Now"
+msgstr ""
+
+#: admin/views/temp-links.php:146
+msgid "Shown once only. Cannot be retrieved after you leave this page. Receiver clicks it — instantly logged in."
+msgstr ""
+
+#: admin/views/temp-links.php:152
+msgid "Login URL"
+msgstr ""
+
+#: admin/views/temp-links.php:159
+#: admin/views/temp-links.php:307
+msgid "Copy"
+msgstr ""
+
+#: admin/views/temp-links.php:173
+msgid "Active Links"
+msgstr ""
+
+#: admin/views/temp-links.php:180
+msgid "No active links. Generate one above to give temporary access to a developer, client, or support agent."
+msgstr ""
+
+#: admin/views/temp-links.php:186
+msgid "Note"
+msgstr ""
+
+#: admin/views/temp-links.php:190
+msgid "Status"
+msgstr ""
+
+#: admin/views/temp-links.php:223
+msgid "Expiring soon"
+msgstr ""
+
+#: admin/views/temp-links.php:230
+msgid "Revoke"
+msgstr ""
+
+#: admin/views/temp-links.php:305
+msgid "Copied!"
+msgstr ""
+
+#: admin/views/temp-links.php:313
+msgid "Revoke this link? The temporary user account will also be deleted."
+msgstr ""
+
+#: includes/class-lsn-hardening.php:128
+msgid "Error:"
+msgstr ""
+
+#: includes/class-lsn-hardening.php:129
+msgid "Incorrect username or password."
+msgstr ""
+
+#: includes/class-lsn-helpers.php:165
+msgid "Login Successful"
+msgstr ""
+
+#: includes/class-lsn-helpers.php:168
+msgid "Account Locked Out"
+msgstr ""
+
+#: includes/class-lsn-helpers.php:169
+msgid "Lockout Cleared"
+msgstr ""
+
+#: includes/class-lsn-helpers.php:170
+msgid "Password Reset Requested"
+msgstr ""
+
+#: includes/class-lsn-helpers.php:172
+msgid "2FA Verified"
+msgstr ""
+
+#: includes/class-lsn-helpers.php:173
+msgid "2FA Failed"
+msgstr ""
+
+#. translators: %d: number of minutes
+#: includes/class-lsn-helpers.php:280
+#: includes/class-lsn-helpers.php:291
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of hours
+#: includes/class-lsn-helpers.php:286
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: hours string, 2: minutes string
+#: includes/class-lsn-helpers.php:294
+#, php-format
+msgid "%1$s %2$s"
+msgstr ""
+
+#: includes/class-lsn-lockout.php:102
+msgid "<strong>Access Denied</strong>: Your IP address has been permanently blocked."
+msgstr ""
+
+#. translators: %s is the human-readable lockout duration, e.g. "30 minutes" or "2 hours".
+#: includes/class-lsn-lockout.php:115
+#, php-format
+msgid "<strong>Too many failed login attempts.</strong> Please try again in %s."
+msgstr ""
+
+#. translators: %s is the lockout expiry date and time, e.g. "2026-04-15 08:30:00".
+#: includes/class-lsn-lockout.php:123
+#, php-format
+msgid "Lockout expires at: %s"
+msgstr ""
+
+#. translators: 1: site name, 2: username
+#: includes/class-lsn-notifications.php:64
+#, php-format
+msgid "[%1$s] Security Alert: Multiple Failed Logins for \"%2$s\""
+msgstr ""
+
+#: includes/class-lsn-notifications.php:69
+msgid "Failed Login Alert"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:73
+msgid "Failed Attempts"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:77
+#: includes/class-lsn-notifications.php:123
+msgid "Time (UTC)"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:81
+msgid "Site URL"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:85
+#: includes/class-lsn-notifications.php:127
+msgid "Manage Lockouts"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:87
+msgid "View Lockouts"
+msgstr ""
+
+#. translators: 1: site name, 2: IP address
+#: includes/class-lsn-notifications.php:110
+#, php-format
+msgid "[%1$s] Security Alert: IP %2$s Has Been Locked Out"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:115
+msgid "IP Lockout Alert"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:129
+msgid "View & Clear Lockouts"
+msgstr ""
+
+#. translators: %s: site name
+#: includes/class-lsn-notifications.php:148
+#, php-format
+msgid "[%s] SentriLog — Test Email"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:151
+msgid "Test Notification"
+msgstr ""
+
+#: includes/class-lsn-notifications.php:152
+msgid "This is a test email from SentriLog. If you received this, email alerts are working correctly."
+msgstr ""
+
+#. translators: %s: plugin settings URL
+#: includes/class-lsn-notifications.php:207
+#, php-format
+msgid "This alert was sent by the SentriLog plugin. To manage notifications, visit %s."
+msgstr ""
+
+#: includes/class-lsn-notifications.php:209
+msgid "Plugin Settings"
+msgstr ""
+
+#. translators: %s: feature name
+#: includes/class-lsn-pro-bridge.php:137
+#, php-format
+msgid "%s is a Pro feature."
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:53
+msgid "Invalid role."
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:176
+#: includes/class-lsn-temp-links.php:187
+msgid "Login Link Invalid"
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:186
+msgid "Temporary user not found. The link may have already been used or expired."
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:234
+msgid "This login link is invalid or has already been used."
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:238
+msgid "This login link has expired. Please request a new one."
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:346
+msgid "Link generated. Copy it now — it cannot be retrieved later."
+msgstr ""
+
+#: includes/class-lsn-temp-links.php:357
+msgid "Link revoked and temporary user deleted."
+msgstr ""
+
+#. translators: %d: remaining attempts
+#: public/class-lsn-public.php:106
+#, php-format
+msgid "<strong>%d attempt remaining</strong> before your IP is temporarily locked out."
+msgid_plural "<strong>%d attempts remaining</strong> before your IP is temporarily locked out."
+msgstr[0] ""
+msgstr[1] ""

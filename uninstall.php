@@ -57,7 +57,7 @@ function rayetun_login_sentinel_uninstall_site( ?int $blog_id = null ): void {
 	}
 
 	// ── Delete plugin user meta ─────────────────────────────────────────────
-	foreach ( array( 'rayetun_lsn_last_activity', 'rayetun_lsn_is_temp_user', 'rayetun_lsn_temp_contact_email', 'rayetun_lsn_admin_theme' ) as $rayetun_lsn_meta_key ) {
+	foreach ( array( 'rayetun_lsn_last_activity', 'rayetun_lsn_is_temp_user', 'rayetun_lsn_temp_contact_email', 'rayetun_lsn_admin_theme', 'rayetun_lsn_2fa_secret', 'rayetun_lsn_2fa_enabled', 'rayetun_lsn_2fa_backup_codes', 'rayetun_lsn_2fa_nudge_dismissed' ) as $rayetun_lsn_meta_key ) {
 		delete_metadata( 'user', 0, $rayetun_lsn_meta_key, '', true );
 	}
 

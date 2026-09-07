@@ -1,9 +1,15 @@
 name: Update WordPress.org assets & readme
 
-# Syncs the plugin icon, banner and screenshots (from .wordpress-org/) plus
-# readme.txt to the WordPress.org directory WITHOUT a version release. Runs
-# whenever those files change on the main branch, so store-page fixes and
-# new artwork go live without bumping the plugin version.
+# Syncs the plugin icon, banner and screenshots (from .wordpress-org/) to the
+# WordPress.org directory WITHOUT a version release, whenever artwork changes on
+# main. It also pushes the current readme.txt.
+#
+# NOTE: this intentionally does NOT trigger on readme.txt changes. The readme
+# carries the "Stable tag", so auto-syncing it on every push could point the
+# live listing at a tag that doesn't exist yet during a version bump. Readme
+# updates ship with the release (the deploy workflow deploys the readme too);
+# use "Run workflow" (workflow_dispatch) for a readme-only tweak between
+# releases once the current Stable tag already exists on WordPress.org.
 
 on:
   push:
@@ -11,7 +17,7 @@ on:
       - main
     paths:
       - '.wordpress-org/**'
-      - 'readme.txt'
+  workflow_dispatch:
 
 jobs:
   assets:

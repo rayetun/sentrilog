@@ -1,0 +1,47 @@
+/**
+ * Login Sentinel — Two-Factor verification page styles.
+ * Loaded only on wp-login.php?action=rayetun_lsn_2fa_verify.
+ */
+.lsn-2fa-wrap { max-width: 360px; margin: 0 auto; }
+.lsn-2fa-icon { text-align: center; margin-bottom: 16px; }
+.lsn-2fa-icon svg { stroke: #2271b1; }
+.lsn-2fa-title { font-size: 18px; font-weight: 700; color: #1e293b; text-align: center; margin-bottom: 6px; }
+.lsn-2fa-sub { font-size: 13px; color: #64748b; text-align: center; margin-bottom: 24px; line-height: 1.5; }
+.lsn-2fa-input {
+	width: 100%;
+	padding: 14px;
+	font-size: 22px;
+	font-weight: 700;
+	text-align: center;
+	letter-spacing: 6px;
+	border: 2px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	color: #1e293b;
+	box-sizing: border-box;
+}
+.lsn-2fa-input:focus { border-color: #2271b1; outline: none; box-shadow: 0 0 0 3px rgba(34,113,177,0.15); }
+.lsn-2fa-btn {
+	width: 100%;
+	padding: 12px;
+	background: #2271b1;
+	color: #fff;
+	border: none;
+	border-radius: 7px;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	margin-top: 12px;
+}
+.lsn-2fa-btn:hover { background: #135e96; }
+.lsn-2fa-error {
+	background: #fef2f2;
+	border: 1px solid #fca5a5;
+	color: #dc2626;
+	border-radius: 7px;
+	padding: 10px 14px;
+	font-size: 13px;
+	margin-bottom: 16px;
+}
+.lsn-2fa-link { display: block; text-align: center; font-size: 12px; color: #2271b1; text-decoration: none; margin-top: 14px; }
+.lsn-2fa-link:hover { text-decoration: underline; }

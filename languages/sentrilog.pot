@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SentriLog - Limit Login Attempts, Security & Activity Log 1.0.0\n"
+"Project-Id-Version: SentriLog - Limit Login Attempts, Security & Activity Log 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sentrilog\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-31T20:12:55+00:00\n"
+"POT-Creation-Date: 2026-09-07T05:00:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sentrilog\n"
@@ -228,7 +228,7 @@ msgstr ""
 
 #: admin/views/activity-log.php:75
 #: admin/views/activity-log.php:117
-#: admin/views/dashboard.php:209
+#: admin/views/dashboard.php:216
 msgid "Event"
 msgstr ""
 
@@ -247,8 +247,8 @@ msgstr ""
 
 #: admin/views/activity-log.php:87
 #: admin/views/activity-log.php:119
-#: admin/views/dashboard.php:211
-#: admin/views/dashboard.php:279
+#: admin/views/dashboard.php:218
+#: admin/views/dashboard.php:286
 #: admin/views/lockouts.php:72
 #: includes/class-lsn-notifications.php:71
 #: includes/class-lsn-notifications.php:117
@@ -272,7 +272,7 @@ msgid "Reset"
 msgstr ""
 
 #: admin/views/activity-log.php:121
-#: admin/views/dashboard.php:213
+#: admin/views/dashboard.php:220
 msgid "Location"
 msgstr ""
 
@@ -285,7 +285,7 @@ msgid "Date / Time (UTC)"
 msgstr ""
 
 #: admin/views/activity-log.php:125
-#: admin/views/dashboard.php:281
+#: admin/views/dashboard.php:288
 #: admin/views/lockouts.php:77
 #: admin/views/temp-links.php:191
 msgid "Action"
@@ -300,7 +300,7 @@ msgstr ""
 #: admin/views/activity-log.php:174
 #: admin/views/activity-log.php:248
 #: admin/views/activity-log.php:254
-#: admin/views/dashboard.php:303
+#: admin/views/dashboard.php:310
 msgid "Block"
 msgstr ""
 
@@ -313,14 +313,14 @@ msgid "Block this IP address? It will be prevented from logging in."
 msgstr ""
 
 #: admin/views/activity-log.php:244
-#: admin/views/dashboard.php:395
-#: admin/views/dashboard.php:416
+#: admin/views/dashboard.php:402
+#: admin/views/dashboard.php:423
 msgid "Blocked"
 msgstr ""
 
 #: admin/views/activity-log.php:250
-#: admin/views/dashboard.php:400
-#: admin/views/dashboard.php:421
+#: admin/views/dashboard.php:407
+#: admin/views/dashboard.php:428
 msgid "An error occurred."
 msgstr ""
 
@@ -351,118 +351,118 @@ msgid "%1$s failed attempts and %2$s lockouts in the last 24 hours."
 msgstr ""
 
 #: admin/views/dashboard.php:63
-#: admin/views/dashboard.php:271
+#: admin/views/dashboard.php:278
 msgid "View Log"
 msgstr ""
 
-#: admin/views/dashboard.php:84
+#: admin/views/dashboard.php:91
 msgid "Logins (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:88
-#: admin/views/dashboard.php:104
+#: admin/views/dashboard.php:95
+#: admin/views/dashboard.php:111
 msgid "this week"
 msgstr ""
 
-#: admin/views/dashboard.php:100
+#: admin/views/dashboard.php:107
 msgid "Failures (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:116
+#: admin/views/dashboard.php:123
 msgid "Lockouts (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:121
-#: admin/views/dashboard.php:139
+#: admin/views/dashboard.php:128
+#: admin/views/dashboard.php:146
 msgid "Manage lockouts"
 msgstr ""
 
-#: admin/views/dashboard.php:134
-#: admin/views/dashboard.php:323
+#: admin/views/dashboard.php:141
+#: admin/views/dashboard.php:330
 msgid "Active Lockouts"
 msgstr ""
 
-#: admin/views/dashboard.php:162
+#: admin/views/dashboard.php:169
 msgid "7-Day Login Trend"
 msgstr ""
 
-#: admin/views/dashboard.php:171
+#: admin/views/dashboard.php:178
 msgid "No login activity recorded yet. The trend chart will appear once events are logged."
 msgstr ""
 
-#: admin/views/dashboard.php:180
+#: admin/views/dashboard.php:187
 msgid "Successful logins"
 msgstr ""
 
-#: admin/views/dashboard.php:182
+#: admin/views/dashboard.php:189
 msgid "Failed attempts"
 msgstr ""
 
-#: admin/views/dashboard.php:197
+#: admin/views/dashboard.php:204
 msgid "Recent Activity"
 msgstr ""
 
-#: admin/views/dashboard.php:200
+#: admin/views/dashboard.php:207
 msgid "View All"
 msgstr ""
 
-#: admin/views/dashboard.php:210
-#: admin/views/dashboard.php:338
+#: admin/views/dashboard.php:217
+#: admin/views/dashboard.php:345
 msgid "User"
 msgstr ""
 
-#: admin/views/dashboard.php:215
+#: admin/views/dashboard.php:222
 msgid "Time"
 msgstr ""
 
-#: admin/views/dashboard.php:254
+#: admin/views/dashboard.php:261
 msgid "No activity recorded yet."
 msgstr ""
 
-#: admin/views/dashboard.php:268
+#: admin/views/dashboard.php:275
 msgid "Top Attackers (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:280
+#: admin/views/dashboard.php:287
 #: admin/views/lockouts.php:74
 msgid "Attempts"
 msgstr ""
 
-#: admin/views/dashboard.php:312
+#: admin/views/dashboard.php:319
 msgid "No failed attempts in the last 24 hours."
 msgstr ""
 
-#: admin/views/dashboard.php:329
+#: admin/views/dashboard.php:336
 msgid "Manage"
 msgstr ""
 
-#: admin/views/dashboard.php:337
+#: admin/views/dashboard.php:344
 msgid "IP"
 msgstr ""
 
-#: admin/views/dashboard.php:339
+#: admin/views/dashboard.php:346
 #: admin/views/temp-links.php:189
 msgid "Expires"
 msgstr ""
 
-#: admin/views/dashboard.php:349
+#: admin/views/dashboard.php:356
 #: admin/views/lockouts.php:100
 msgid "Permanent"
 msgstr ""
 
-#: admin/views/dashboard.php:361
+#: admin/views/dashboard.php:368
 msgid "No active lockouts."
 msgstr ""
 
-#: admin/views/dashboard.php:385
+#: admin/views/dashboard.php:392
 msgid "Block this IP permanently? It will be added to your IP Blocklist."
 msgstr ""
 
-#: admin/views/dashboard.php:390
+#: admin/views/dashboard.php:397
 msgid "Blocked from dashboard"
 msgstr ""
 
-#: admin/views/dashboard.php:406
+#: admin/views/dashboard.php:413
 msgid "Lock out this IP? It will be permanently blocked from logging in."
 msgstr ""
 
@@ -519,6 +519,10 @@ msgid "Authentication"
 msgstr ""
 
 #: admin/views/pro.php:26
+#: includes/class-lsn-2fa.php:315
+#: includes/class-lsn-2fa.php:321
+#: includes/class-lsn-2fa.php:456
+#: includes/class-lsn-2fa.php:701
 msgid "Two-Factor Authentication"
 msgstr ""
 
@@ -1006,16 +1010,16 @@ msgid "Email Alerts"
 msgstr ""
 
 #: admin/views/settings-notifications.php:34
-#: admin/views/settings-security.php:102
-#: admin/views/settings-security.php:211
-#: admin/views/settings-security.php:315
+#: admin/views/settings-security.php:109
+#: admin/views/settings-security.php:218
+#: admin/views/settings-security.php:322
 #: admin/views/temp-links.php:225
 msgid "Active"
 msgstr ""
 
 #: admin/views/settings-notifications.php:37
-#: admin/views/settings-security.php:214
-#: admin/views/settings-security.php:318
+#: admin/views/settings-security.php:221
+#: admin/views/settings-security.php:325
 msgid "Disabled"
 msgstr ""
 
@@ -1101,171 +1105,171 @@ msgstr ""
 msgid "Custom login URL disabled. The default wp-login.php is active again."
 msgstr ""
 
-#: admin/views/settings-security.php:99
+#: admin/views/settings-security.php:106
 msgid "Username Enumeration Protection"
 msgstr ""
 
-#: admin/views/settings-security.php:105
+#: admin/views/settings-security.php:112
 msgid "WordPress leaks usernames in three ways by default — login error messages, author archive URLs, and the REST API. These three settings close all those leaks."
 msgstr ""
 
-#: admin/views/settings-security.php:112
+#: admin/views/settings-security.php:119
 msgid "Normalise Login Error Messages"
 msgstr ""
 
-#: admin/views/settings-security.php:113
+#: admin/views/settings-security.php:120
 msgid "Replace \"The password you entered for the username X is incorrect\" with a generic message. Prevents attackers from confirming whether a username exists."
 msgstr ""
 
-#: admin/views/settings-security.php:125
+#: admin/views/settings-security.php:132
 msgid "Block Author URL Enumeration"
 msgstr ""
 
-#: admin/views/settings-security.php:126
+#: admin/views/settings-security.php:133
 msgid "Redirects /?author=1 and /author/username/ to the homepage for non-admins. Stops automated tools from harvesting your usernames in seconds."
 msgstr ""
 
-#: admin/views/settings-security.php:138
+#: admin/views/settings-security.php:145
 msgid "Restrict REST API User Endpoint"
 msgstr ""
 
-#: admin/views/settings-security.php:139
+#: admin/views/settings-security.php:146
 msgid "Limits /wp-json/wp/v2/users to authenticated admins only. Without this, anyone can visit that URL and get a full list of your site's usernames."
 msgstr ""
 
-#: admin/views/settings-security.php:162
+#: admin/views/settings-security.php:169
 msgid "Client IP Source"
 msgstr ""
 
-#: admin/views/settings-security.php:163
+#: admin/views/settings-security.php:170
 msgid "How SentriLog determines a visitor's IP address. Every lockout, block, and log entry depends on this. Only trust a proxy header if your site is genuinely behind that proxy — otherwise attackers can spoof it to evade lockouts or get other visitors blocked."
 msgstr ""
 
-#: admin/views/settings-security.php:170
+#: admin/views/settings-security.php:177
 msgid "Detect visitor IP from"
 msgstr ""
 
-#: admin/views/settings-security.php:171
+#: admin/views/settings-security.php:178
 msgid "Recommended: \"Automatic (secure)\" — uses the direct connection IP and only honours a proxy header when the request actually arrives from a trusted private/proxy address."
 msgstr ""
 
-#: admin/views/settings-security.php:175
+#: admin/views/settings-security.php:182
 msgid "Automatic (secure) — recommended"
 msgstr ""
 
-#: admin/views/settings-security.php:176
+#: admin/views/settings-security.php:183
 msgid "Direct connection only (REMOTE_ADDR)"
 msgstr ""
 
-#: admin/views/settings-security.php:177
+#: admin/views/settings-security.php:184
 msgid "Cloudflare (CF-Connecting-IP)"
 msgstr ""
 
-#: admin/views/settings-security.php:178
+#: admin/views/settings-security.php:185
 msgid "Reverse proxy (X-Real-IP)"
 msgstr ""
 
-#: admin/views/settings-security.php:179
+#: admin/views/settings-security.php:186
 msgid "Load balancer (X-Forwarded-For)"
 msgstr ""
 
 #. translators: %s: the IP address SentriLog currently sees for you.
-#: admin/views/settings-security.php:185
+#: admin/views/settings-security.php:192
 #, php-format
 msgid "Your current detected IP: %s"
 msgstr ""
 
-#: admin/views/settings-security.php:207
+#: admin/views/settings-security.php:214
 msgid "Idle Session Timeout"
 msgstr ""
 
-#: admin/views/settings-security.php:217
+#: admin/views/settings-security.php:224
 msgid "Automatically log out users who have been idle for a set period. A JS heartbeat keeps the session alive while the user is actively working — timeout only triggers when the tab is idle or closed."
 msgstr ""
 
-#: admin/views/settings-security.php:224
+#: admin/views/settings-security.php:231
 msgid "Enable Idle Timeout"
 msgstr ""
 
-#: admin/views/settings-security.php:225
+#: admin/views/settings-security.php:232
 msgid "Master switch. When off, all users remain logged in indefinitely regardless of activity."
 msgstr ""
 
-#: admin/views/settings-security.php:237
+#: admin/views/settings-security.php:244
 msgid "Timeout Duration"
 msgstr ""
 
-#: admin/views/settings-security.php:238
+#: admin/views/settings-security.php:245
 msgid "Log out after this many minutes of inactivity. 30 minutes is the recommended default. Minimum is 5 minutes."
 msgstr ""
 
-#: admin/views/settings-security.php:248
+#: admin/views/settings-security.php:255
 msgid "min"
 msgstr ""
 
-#: admin/views/settings-security.php:254
+#: admin/views/settings-security.php:261
 msgid "Apply to Administrators"
 msgstr ""
 
-#: admin/views/settings-security.php:255
+#: admin/views/settings-security.php:262
 msgid "Administrators are exempt by default — this avoids disrupting long admin tasks like bulk imports or plugin updates. Enable only if all roles including admins must be timed out."
 msgstr ""
 
-#: admin/views/settings-security.php:272
+#: admin/views/settings-security.php:279
 msgid "How the heartbeat works"
 msgstr ""
 
 #. translators: 1: heartbeat ping interval in minutes, 2: idle timeout in minutes
-#: admin/views/settings-security.php:277
+#: admin/views/settings-security.php:284
 #, php-format
 msgid "A JavaScript ping fires every %1$d minutes while your browser tab is active and focused. When you switch away or close the tab, the ping stops — and the session expires after %2$d minutes of true inactivity."
 msgstr ""
 
-#: admin/views/settings-security.php:293
+#: admin/views/settings-security.php:300
 msgid "Save Security Settings"
 msgstr ""
 
-#: admin/views/settings-security.php:311
+#: admin/views/settings-security.php:318
 msgid "Login URL Change"
 msgstr ""
 
-#: admin/views/settings-security.php:321
+#: admin/views/settings-security.php:328
 msgid "Move the login form to a secret address and block the default wp-login.php. This stops the vast majority of automated brute-force bots, which only ever hit wp-login.php."
 msgstr ""
 
-#: admin/views/settings-security.php:328
+#: admin/views/settings-security.php:335
 msgid "Login Slug"
 msgstr ""
 
-#: admin/views/settings-security.php:329
+#: admin/views/settings-security.php:336
 msgid "Letters, numbers and hyphens only. Leave blank to disable and restore the default wp-login.php."
 msgstr ""
 
-#: admin/views/settings-security.php:342
+#: admin/views/settings-security.php:349
 msgid "Redirect Blocked Visitors To"
 msgstr ""
 
-#: admin/views/settings-security.php:343
+#: admin/views/settings-security.php:350
 msgid "Where anyone hitting the old wp-login.php is sent. Defaults to your homepage."
 msgstr ""
 
-#: admin/views/settings-security.php:356
+#: admin/views/settings-security.php:363
 msgid "Emergency recovery URL"
 msgstr ""
 
-#: admin/views/settings-security.php:357
+#: admin/views/settings-security.php:364
 msgid "Bookmark this now. If you ever forget the login slug, this link always reaches the standard login page:"
 msgstr ""
 
-#: admin/views/settings-security.php:359
+#: admin/views/settings-security.php:366
 msgid "Regenerate the recovery URL? The current one will stop working."
 msgstr ""
 
-#: admin/views/settings-security.php:360
+#: admin/views/settings-security.php:367
 msgid "Regenerate recovery URL"
 msgstr ""
 
-#: admin/views/settings-security.php:372
+#: admin/views/settings-security.php:379
 msgid "Save Login URL"
 msgstr ""
 
@@ -1435,6 +1439,7 @@ msgid "Note"
 msgstr ""
 
 #: admin/views/temp-links.php:190
+#: includes/class-lsn-2fa.php:477
 msgid "Status"
 msgstr ""
 
@@ -1452,6 +1457,134 @@ msgstr ""
 
 #: admin/views/temp-links.php:313
 msgid "Revoke this link? The temporary user account will also be deleted."
+msgstr ""
+
+#. translators: %d: number of remaining attempts
+#: includes/class-lsn-2fa.php:280
+#, php-format
+msgid "Invalid code. %d attempt remaining."
+msgid_plural "Invalid code. %d attempts remaining."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-lsn-2fa.php:322
+msgid "Open your authenticator app and enter the 6-digit code, or use one of your backup codes."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:340
+msgid "Verify & Sign In"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:343
+msgid "&larr; Back to login"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:462
+msgid "Backup Codes"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:465
+msgid "Save these backup codes somewhere safe. Each code works once and this is the only time they are shown."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:480
+msgid "Enabled — Authenticator App"
+msgstr ""
+
+#. translators: %d: number of unused backup codes
+#: includes/class-lsn-2fa.php:485
+#, php-format
+msgid "%d unused backup code remaining."
+msgid_plural "%d unused backup codes remaining."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-lsn-2fa.php:493
+msgid "Regenerate backup codes when I save this profile"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:497
+msgid "Disable two-factor authentication when I save this profile"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:501
+msgid "Not configured"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:508
+msgid "Scan QR Code"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:510
+msgid "Scan this code with your authenticator app (Google Authenticator, Authy, Microsoft Authenticator, etc.), then enter the 6-digit code below to confirm."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:513
+msgid "Can't scan? Enter this key manually"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:520
+msgid "Verify &amp; Enable"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:522
+msgid "Enter 6-digit code"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:523
+msgid "Enter the current code from your app, then save your profile to turn on two-factor authentication."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:533
+msgid "Save Two-Factor Settings"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:533
+msgid "Enable Two-Factor Authentication"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:630
+msgid "Your verification session expired. Please sign in again."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:631
+msgid "Too many incorrect verification codes. Please sign in again."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:675
+msgid "Add two-factor authentication to your account"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:676
+msgid "Protect your login with an authenticator app — it takes about a minute to set up."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:679
+msgid "Set up 2FA"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:680
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:705
+msgid "Active on your account"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:708
+msgid "Not set up"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:711
+msgid "Add a second step to your login with an authenticator app. Two-factor authentication is configured per user — each account manages its own from the profile screen."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:717
+msgid "Manage on your profile"
+msgstr ""
+
+#: includes/class-lsn-2fa.php:717
+msgid "Set up on your profile"
 msgstr ""
 
 #: includes/class-lsn-hardening.php:128

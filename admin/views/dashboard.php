@@ -72,7 +72,14 @@ $rayetun_lsn_threat_labels = array(
 	$lsn_fail_series   = array_map( 'intval', wp_list_pluck( (array) $daily_summary, 'failures' ) );
 	?>
 	<?php /* ── Stat cards ───────────────────────────────────────────────── */ ?>
-	<div class="lsn-metrics-grid">
+	<?php
+		/* Two-factor setup nudge (free 2FA only; hidden when Pro is active). */
+		if ( ! $rayetun_lsn_is_pro && class_exists( 'Rayetun_LSN_2FA' ) ) {
+			Rayetun_LSN_2FA::get_instance()->render_dashboard_nudge();
+		}
+		?>
+
+		<div class="lsn-metrics-grid">
 
 		<div class="lsn-metric-card lsn-metric-card--success">
 			<div class="lsn-metric-card__inner">

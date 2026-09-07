@@ -5,7 +5,7 @@ Tags:              limit login attempts, login security, brute force, hide login
 Requires at least: 6.0
 Tested up to:      7.1
 Requires PHP:      8.0
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,16 @@ Generate temporary, single-use, passwordless login links for support staff or cl
 **⏲️ Idle Session Timeout**
 Automatically sign out inactive users after a period you choose, so an unattended browser doesn't become an open door.
 
+= 🔐 Two-Factor Authentication =
+
+Add a second layer to any account — no external service, no account required.
+
+* 📱 **Authenticator app (TOTP)** — works with Google Authenticator, Authy, Microsoft Authenticator, 1Password, and any standard TOTP app
+* 🔳 **Local QR code** — the setup QR is drawn in your browser, so the shared secret never leaves your site
+* 🔑 **Backup codes** — single-use recovery codes for when you don't have your device
+* 🔒 **Encrypted at rest** — the 2FA secret is encrypted in the database, so a stray database dump can't expose it
+* 👤 **Opt-in per user** — each user turns it on from their own profile screen
+
 = 🧱 Login Hardening =
 
 * 🙈 **Username enumeration protection** — normalize login error messages, block `?author=N` and author-archive scans, and lock down the REST API users endpoint so attackers can't harvest valid usernames
@@ -88,6 +98,7 @@ SentriLog is built on WordPress standards and exposes hooks so you can extend it
 * `rayetun_login_sentinel_lockout_triggered( $ip, $username, $duration, $attempt_count )` — fires when an IP is locked out
 * `rayetun_login_sentinel_should_lockout( $should_check, $ip, $username )` — short-circuit the lockout check (e.g. for an allowlist)
 * `rayetun_lsn_anonymise_ip` — filter stored IP addresses for anonymization
+* `rayetun_login_sentinel_2fa_verified( $user_id )` — fires after a user passes two-factor verification
 
 == Installation ==
 
@@ -118,6 +129,10 @@ Yes. The **Change Login URL** feature moves `wp-login.php` to a secret slug you 
 = 🪄 What is Magic Login? =
 
 Magic Login creates a temporary, single-use, passwordless login link you can hand to support staff or a client. The temporary user is removed automatically when the link expires or you revoke it — no leftover accounts.
+
+= 🔐 How do I turn on two-factor authentication? =
+
+Go to **Users → Profile** and scroll to the **Two-Factor Authentication** section. Scan the QR code with any authenticator app, enter the 6-digit code to confirm, and save your profile. You'll be shown a set of backup codes once — store them somewhere safe. From then on, you'll enter a code from your app each time you log in. To turn it off, tick "Disable two-factor authentication" on the same screen and save. (Trusted devices, email codes, and requiring 2FA for whole roles are available in the Pro add-on.)
 
 = 🛡️ Does it protect XML-RPC? =
 
@@ -155,6 +170,10 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/s
 
 == Changelog ==
 
+= 1.0.1 =
+* New: Two-Factor Authentication — app-based TOTP (Google Authenticator, Authy, and any standard app) with a locally generated QR code and single-use backup codes, enabled per user from the profile screen.
+* The 2FA secret is encrypted at rest (libsodium); the QR is rendered in the browser, so nothing is sent to any third party.
+
 = 🎉 1.0.0 =
 * Initial release.
 * Limit login attempts with configurable max attempts, rolling time window, and lockout duration.
@@ -176,6 +195,9 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/s
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds optional two-factor authentication (authenticator app + backup codes). Enable it under Users → Profile.
 
 = 1.0.0 =
 Initial release. No upgrade steps needed.

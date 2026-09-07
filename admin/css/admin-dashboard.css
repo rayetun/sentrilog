@@ -1968,3 +1968,15 @@ body.lsn-theme-dark .lsn-row--active .lsn-cell-time { color: var(--lsn-grey-700)
 .lsn-topbar__toggle .lsn-icon-sun  { display: none; }
 body.lsn-theme-dark .lsn-topbar__toggle .lsn-icon-moon { display: none; }
 body.lsn-theme-dark .lsn-topbar__toggle .lsn-icon-sun  { display: block; }
+/* ── Two-factor setup nudge (dashboard) ──────────────────────────────── */
+.lsn-2fa-nudge { display:flex; align-items:center; gap:14px; padding:14px 16px; margin-bottom:20px; background:var(--lsn-surface); border:1px solid var(--lsn-border); border-left:4px solid var(--lsn-blue); border-radius:12px; }
+.lsn-2fa-nudge__icon { flex-shrink:0; width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(150deg,var(--lsn-blue),#3b9be0); color:#fff; }
+.lsn-2fa-nudge__text { flex:1; display:flex; flex-direction:column; gap:2px; min-width:0; }
+.lsn-2fa-nudge__text strong { font-size:14px; color:var(--lsn-text); }
+.lsn-2fa-nudge__text span { font-size:12.5px; color:var(--lsn-text-muted); }
+.lsn-2fa-nudge__actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.lsn-2fa-nudge__btn { background:var(--lsn-blue); color:#fff !important; padding:8px 16px; border-radius:7px; font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.lsn-2fa-nudge__btn:hover { background:var(--lsn-blue-dark); }
+.lsn-2fa-nudge__dismiss { color:var(--lsn-text-muted); text-decoration:none; font-size:20px; line-height:1; padding:0 6px; border-radius:5px; }
+.lsn-2fa-nudge__dismiss:hover { color:var(--lsn-text); background:rgba(127,127,127,0.12); }
+@media (max-width:600px){ .lsn-2fa-nudge { flex-wrap:wrap; } }

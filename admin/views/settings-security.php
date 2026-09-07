@@ -82,6 +82,13 @@ $rayetun_lsn_url_active    = $rayetun_lsn_login_url_ok && $rayetun_lsn_login_url
 $rayetun_lsn_recovery_url  = $rayetun_lsn_login_url_ok ? $rayetun_lsn_login_url->get_recovery_url() : '';
 ?>
 
+<?php
+/* ── Two-Factor Authentication pointer (free 2FA only; Pro has its own menu) ── */
+if ( ! rayetun_login_sentinel_is_pro_active() && class_exists( 'Rayetun_LSN_2FA' ) ) {
+	Rayetun_LSN_2FA::get_instance()->render_security_settings_notice();
+}
+?>
+
 <form method="post" action="">
 <?php wp_nonce_field( 'rayetun_lsn_security_settings', '_wpnonce_security' ); ?>
 

@@ -1980,3 +1980,8 @@ body.lsn-theme-dark .lsn-topbar__toggle .lsn-icon-sun  { display: block; }
 .lsn-2fa-nudge__dismiss { color:var(--lsn-text-muted); text-decoration:none; font-size:20px; line-height:1; padding:0 6px; border-radius:5px; }
 .lsn-2fa-nudge__dismiss:hover { color:var(--lsn-text); background:rgba(127,127,127,0.12); }
 @media (max-width:600px){ .lsn-2fa-nudge { flex-wrap:wrap; } }
+
+/* ── reCAPTCHA settings: version selector cards ──────────────────────── */
+.lsn-rc-version-card { display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 22px; border:2px solid var(--lsn-border); border-radius:8px; background:var(--lsn-surface); cursor:pointer; position:relative; min-width:80px; text-align:center; }
+.lsn-rc-version-card:hover { border-color:var(--lsn-blue); }
+.lsn-rc-version-card.is-selected { border-color:var(--lsn-blue); box-shadow:0 0 0 3px rgba(34,113,177,0.12); }

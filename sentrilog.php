@@ -3,7 +3,7 @@
  * Plugin Name:       SentriLog - Limit Login Attempts, Security & Activity Log
  * Plugin URI:        https://wordpress.org/plugins/sentrilog
  * Description:       Limit login attempts, log activity, and receive email alerts on suspicious logins. Keep your WordPress site secure with a lightweight, privacy-first security plugin.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Md Rayhan Uddin
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.0.1' );
+define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.1.0' );
 define( 'RAYETUN_LOGIN_SENTINEL_DB_VERSION',      '1.0.0' );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_FILE',     __FILE__ );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR',      plugin_dir_path( __FILE__ ) );
@@ -98,6 +98,7 @@ final class Rayetun_Login_Sentinel {
 		require_once RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR . 'includes/class-lsn-crypto.php';
 		require_once RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR . 'includes/class-lsn-totp.php';
 		require_once RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR . 'includes/class-lsn-2fa.php';
+		require_once RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR . 'includes/class-lsn-recaptcha.php';
 
 		if ( is_admin() ) {
 			require_once RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR . 'admin/class-lsn-admin.php';
@@ -133,6 +134,7 @@ final class Rayetun_Login_Sentinel {
 		// takes over the entire flow, so the free handler stays out of the way.
 		if ( ! rayetun_login_sentinel_is_pro_active() ) {
 			Rayetun_LSN_2FA::get_instance();
+			Rayetun_LSN_Recaptcha::get_instance();
 		}
 
 		if ( is_admin() ) {

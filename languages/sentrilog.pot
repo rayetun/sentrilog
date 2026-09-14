@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SentriLog - Limit Login Attempts, Security & Activity Log 1.0.1\n"
+"Project-Id-Version: SentriLog - Limit Login Attempts, Security & Activity Log 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sentrilog\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-07T05:00:27+00:00\n"
+"POT-Creation-Date: 2026-09-14T20:22:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sentrilog\n"
@@ -1010,6 +1010,7 @@ msgid "Email Alerts"
 msgstr ""
 
 #: admin/views/settings-notifications.php:34
+#: admin/views/settings-recaptcha.php:55
 #: admin/views/settings-security.php:109
 #: admin/views/settings-security.php:218
 #: admin/views/settings-security.php:322
@@ -1083,6 +1084,140 @@ msgstr ""
 
 #: admin/views/settings-notifications.php:156
 msgid "Send Test"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:34
+msgid "reCAPTCHA settings saved."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:52
+#: includes/class-lsn-recaptcha.php:145
+msgid "reCAPTCHA"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:57
+#: includes/class-lsn-2fa.php:501
+msgid "Not configured"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:68
+msgid "This is the only SentriLog feature that uses an external service."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:70
+msgid "When enabled, visitors load Google reCAPTCHA and the reCAPTCHA token plus the visitor IP are sent to Google for verification. Nothing is sent while reCAPTCHA is off. Get free keys at"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:71
+msgid ". By enabling it you agree to Google's"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:72
+msgid "Terms"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:73
+msgid "and"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:74
+msgid "Privacy Policy"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:90
+msgid "API Keys"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:94
+msgid "Configured"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:98
+msgid "Choose v3 (invisible, score-based) or v2 (checkbox challenge), then paste your keys."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:105
+msgid "Version"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:106
+msgid "v3 is invisible; v2 shows the \"I'm not a robot\" checkbox."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:112
+msgid "Invisible"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:117
+msgid "Checkbox"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:124
+msgid "Site Key"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:125
+msgid "Public key added to your pages. Safe to share."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:134
+msgid "Secret Key"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:135
+msgid "Private key, used server-side only. Never share this."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:152
+msgid "Score Threshold"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:153
+msgid "v3 scores each request from 0.0 (bot) to 1.0 (human). Requests below this score are blocked. 0.5 is Google's recommended default."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:159
+msgid "Minimum Score"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:160
+msgid "Raise toward 0.7 to be stricter, lower toward 0.3 to be more lenient."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:177
+msgid "Protected Forms"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:178
+msgid "Choose which WordPress forms require reCAPTCHA verification."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:184
+msgid "Login Form"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:185
+msgid "Protects wp-login.php — blocks bots before any attempt is counted."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:196
+msgid "Lost Password Form"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:197
+msgid "Stops bots from abusing password reset to probe for valid usernames."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:208
+msgid "Registration Form"
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:209
+msgid "Prevents automated sign-ups. Enable only if user registration is open."
+msgstr ""
+
+#: admin/views/settings-recaptcha.php:224
+msgid "Save reCAPTCHA Settings"
 msgstr ""
 
 #: admin/views/settings-security.php:38
@@ -1507,10 +1642,6 @@ msgstr ""
 msgid "Disable two-factor authentication when I save this profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:501
-msgid "Not configured"
-msgstr ""
-
 #: includes/class-lsn-2fa.php:508
 msgid "Scan QR Code"
 msgstr ""
@@ -1732,6 +1863,18 @@ msgstr ""
 #: includes/class-lsn-pro-bridge.php:137
 #, php-format
 msgid "%s is a Pro feature."
+msgstr ""
+
+#: includes/class-lsn-recaptcha.php:318
+msgid "<strong>Error:</strong> Please complete the reCAPTCHA verification and try again."
+msgstr ""
+
+#: includes/class-lsn-recaptcha.php:344
+msgid "<strong>Error:</strong> reCAPTCHA verification failed. Please try again."
+msgstr ""
+
+#: includes/class-lsn-recaptcha.php:351
+msgid "<strong>Error:</strong> Your request was flagged as suspicious. Please try again."
 msgstr ""
 
 #: includes/class-lsn-temp-links.php:53

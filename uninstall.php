@@ -109,6 +109,14 @@ function rayetun_login_sentinel_uninstall_site( ?int $blog_id = null ): void {
 		'rayetun_lsn_login_url_recovery_key',
 		// Client IP source.
 		'rayetun_lsn_ip_source',
+		// reCAPTCHA.
+		'rayetun_lsn_recaptcha_version',
+		'rayetun_lsn_recaptcha_site_key',
+		'rayetun_lsn_recaptcha_secret_key',
+		'rayetun_lsn_recaptcha_threshold',
+		'rayetun_lsn_recaptcha_login',
+		'rayetun_lsn_recaptcha_lostpassword',
+		'rayetun_lsn_recaptcha_register',
 	);
 
 	foreach ( $option_keys as $rayetun_lsn_option_key ) {

@@ -176,6 +176,15 @@ class Rayetun_LSN_Install {
 
 			// --- Client IP source (see Rayetun_LSN_Helpers::get_client_ip) ---
 			'rayetun_lsn_ip_source'                => 'auto',
+
+			// --- reCAPTCHA (opt-in; only calls Google once keys are entered) ---
+			'rayetun_lsn_recaptcha_version'        => 'v3',
+			'rayetun_lsn_recaptcha_site_key'       => '',
+			'rayetun_lsn_recaptcha_secret_key'     => '',
+			'rayetun_lsn_recaptcha_threshold'      => '0.5',
+			'rayetun_lsn_recaptcha_login'          => 1,
+			'rayetun_lsn_recaptcha_lostpassword'   => 1,
+			'rayetun_lsn_recaptcha_register'       => 0,
 		);
 
 		foreach ( $defaults as $key => $value ) {

@@ -105,7 +105,7 @@ $rayetun_lsn_is_pro   = rayetun_login_sentinel_is_pro_active();
 				<span class="lsn-sf__desc"><?php esc_html_e( 'Alert when a user logs in from a country not previously seen in their login history.', 'sentrilog' ); ?></span>
 			</div>
 			<div class="lsn-sf__control">
-				<a href="https://rayetun.com/login-sentinel-pro/" target="_blank" rel="noopener noreferrer" class="lsn-pro-lock-badge">
+				<a href="<?php echo esc_url( admin_url( 'admin.php?page=login-sentinel-pro' ) ); ?>" class="lsn-pro-lock-badge">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
 					Pro
 				</a>

@@ -154,7 +154,7 @@ foreach ( $rayetun_lsn_items as $rayetun_lsn_item ) {
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
 	</div>
 	<span><?php esc_html_e( 'Permanently block IPs and CIDR ranges with SentriLog Pro.', 'sentrilog' ); ?></span>
-	<a href="https://rayetun.com/login-sentinel-pro/" target="_blank" rel="noopener noreferrer" class="lsn-upsell-bar__btn">
+	<a href="<?php echo esc_url( admin_url( 'admin.php?page=login-sentinel-pro' ) ); ?>" class="lsn-upsell-bar__btn">
 		<?php esc_html_e( 'Upgrade to Pro →', 'sentrilog' ); ?>
 	</a>
 </div>

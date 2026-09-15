@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-$rayetun_lsn_upgrade_url = 'https://rayetun.com/login-sentinel-pro/';
+$rayetun_lsn_upgrade_url = 'https://checkout.freemius.com/plugin/39494/plan/67812/';
 
 // ── Feature groups matching v2.0 roadmap ─────────────────────────────────────
 $rayetun_lsn_feature_groups = array(
@@ -177,7 +177,7 @@ $rayetun_lsn_feature_groups = array(
 				'icon'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
 				'color' => '#ec4899',
 				'bg'    => '#fce7f3',
-				'title' => __( 'Slack, Discord &amp; Webhook Alerts', 'sentrilog' ),
+				'title' => __( 'Slack, Discord & Webhook Alerts', 'sentrilog' ),
 				'desc'  => __( 'Route lockouts, privileged logins, anomalies, and file-integrity issues to Slack, Discord, or any HTTPS endpoint (HMAC-signed).', 'sentrilog' ),
 				'badge' => 'Active',
 			),
@@ -215,7 +215,7 @@ $rayetun_lsn_feature_groups = array(
 				'icon'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>',
 				'color' => '#0ea5e9',
 				'bg'    => '#e0f2fe',
-				'title' => __( 'Settings Export, Import &amp; Sync', 'sentrilog' ),
+				'title' => __( 'Settings Export, Import & Sync', 'sentrilog' ),
 				'desc'  => __( 'Export your configuration to a file, import it elsewhere, or keep sites in step by pulling a baseline from a source site over a signed endpoint.', 'sentrilog' ),
 				'badge' => 'Active',
 			),
@@ -241,7 +241,7 @@ $rayetun_lsn_plans = array(
 	),
 	array(
 		'name'     => __( 'Business', 'sentrilog' ),
-		'price'    => '$79.99',
+		'price'    => '$99.99',
 		'sites'    => __( '5 sites', 'sentrilog' ),
 		'color'    => '#0ea5e9',
 		'featured' => true,
@@ -249,7 +249,7 @@ $rayetun_lsn_plans = array(
 	array(
 		'name'  => __( 'Agency', 'sentrilog' ),
 		'price' => '$149.99',
-		'sites' => __( '20 sites', 'sentrilog' ),
+		'sites' => __( '10 sites', 'sentrilog' ),
 		'color' => '#6366f1',
 	),
 );
@@ -271,7 +271,7 @@ foreach ( $rayetun_lsn_feature_groups as $rayetun_lsn_group ) {
 <?php /* ── Hero ──────────────────────────────────────────────────────────── */ ?>
 <div class="lsn-pro-hero">
 	<div class="lsn-pro-hero__content">
-		<div class="lsn-pro-hero__badge">✨ SentriLog Pro</div>
+		<div class="lsn-pro-hero__badge"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true"><path d="M3 6l4.5 4L12 4l4.5 6L21 6l-1.6 11H4.6L3 6z"/></svg> SentriLog Pro</div>
 		<h2 class="lsn-pro-hero__title"><?php esc_html_e( 'Level up your site security', 'sentrilog' ); ?></h2>
 		<p class="lsn-pro-hero__sub">
 			<?php esc_html_e( 'Your free version is protecting your site. Upgrade to Pro to unlock Passkeys, 2FA, breached-password blocking, anomaly detection, country blocking, file integrity monitoring, and much more — with no monthly fees.', 'sentrilog' ); ?>
@@ -353,7 +353,7 @@ foreach ( $rayetun_lsn_feature_groups as $rayetun_lsn_group ) {
 						<?php if ( 'Coming Soon' === $rayetun_lsn_feature['badge'] ) : ?>
 							<span class="lsn-pro-soon-badge"><?php esc_html_e( 'Coming Soon', 'sentrilog' ); ?></span>
 						<?php else : ?>
-							<span class="lsn-pro-active-badge">✓</span>
+							<span class="lsn-pro-active-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg></span>
 						<?php endif; ?>
 					</div>
 					<span><?php echo esc_html( $rayetun_lsn_feature['desc'] ); ?></span>
@@ -367,7 +367,7 @@ foreach ( $rayetun_lsn_feature_groups as $rayetun_lsn_group ) {
 
 <?php /* ── Bottom CTA ────────────────────────────────────────────────────── */ ?>
 <div class="lsn-pro-bottom-cta">
-	<p><?php esc_html_e( 'Start your 14-day free trial today. No credit card required.', 'sentrilog' ); ?></p>
+	<p><?php esc_html_e( 'Start your 14-day free trial today.', 'sentrilog' ); ?></p>
 	<a href="<?php echo esc_url( $rayetun_lsn_upgrade_url ); ?>" target="_blank" rel="noopener noreferrer" class="lsn-pro-hero__cta">
 		<?php esc_html_e( 'View Pricing & Start Free Trial', 'sentrilog' ); ?>
 		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>

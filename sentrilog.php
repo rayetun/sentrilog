@@ -30,11 +30,11 @@ define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
 /**
  * Whether to show Pro upgrade UI (the "Go Pro" button and upgrade page).
- * Kept OFF for the initial WordPress.org submission; flip to true (or define
- * it as true elsewhere) once the plugin is approved to enable upsell UI.
+ * Enabled now that SentriLog Pro is purchasable via Freemius. Only ship this
+ * as true in a release once Pro is actually live, so the checkout links work.
  */
 if ( ! defined( 'RAYETUN_LOGIN_SENTINEL_SHOW_PRO' ) ) {
-	define( 'RAYETUN_LOGIN_SENTINEL_SHOW_PRO', false );
+	define( 'RAYETUN_LOGIN_SENTINEL_SHOW_PRO', true );
 }
 
 /**

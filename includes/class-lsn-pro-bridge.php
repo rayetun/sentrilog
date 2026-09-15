@@ -126,7 +126,7 @@ class Rayetun_LSN_Pro_Bridge {
 	 * @return string HTML snippet.
 	 */
 	public static function upgrade_prompt( string $feature_name ): string {
-		$upgrade_url = add_query_arg( 'feature', rawurlencode( $feature_name ), 'https://rayetun.com/login-sentinel/' );
+		$upgrade_url = admin_url( 'admin.php?page=login-sentinel-pro' );
 		ob_start();
 		?>
 		<div class="lsn-pro-badge">

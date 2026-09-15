@@ -839,6 +839,15 @@ class Rayetun_LSN_Admin {
 			'<a href="' . esc_url( admin_url( 'admin.php?page=login-sentinel-log' ) ) . '">' . esc_html__( 'Activity Log', 'sentrilog' ) . '</a>',
 		);
 
+		// "Go Pro" link on the Plugins page — only when Pro is not active and the
+		// upsell UI is enabled. Coloured to stand out, like other freemium plugins.
+		if ( ! rayetun_login_sentinel_is_pro_active() && RAYETUN_LOGIN_SENTINEL_SHOW_PRO ) {
+			array_unshift(
+				$custom,
+				'<a href="' . esc_url( admin_url( 'admin.php?page=login-sentinel-pro' ) ) . '" style="color:#16a34a;font-weight:700;">' . esc_html__( 'Go Pro', 'sentrilog' ) . '</a>'
+			);
+		}
+
 		return array_merge( $custom, $links );
 	}
 

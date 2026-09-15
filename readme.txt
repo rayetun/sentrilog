@@ -111,6 +111,19 @@ SentriLog is built on WordPress standards and exposes hooks so you can extend it
 * `rayetun_lsn_anonymise_ip` — filter stored IP addresses for anonymization
 * `rayetun_login_sentinel_2fa_verified( $user_id )` — fires after a user passes two-factor verification
 
+== Upgrade to SentriLog Pro ==
+
+SentriLog is fully functional on its own — Pro is an optional upgrade for teams and agencies that want more. It adds, among other things:
+
+* Advanced two-factor authentication — passkeys / WebAuthn (Face ID, Touch ID, security keys), email OTP, trusted-device bypass, and per-role enforcement
+* IP allowlist & blocklist with CIDR ranges, plus country blocking with separate block and allow lists
+* Breached-password protection (Have I Been Pwned) and login anomaly detection (impossible travel + new device)
+* File integrity monitoring, threat-intelligence IP reputation, and business-hours admin access
+* Slack, Discord & webhook alert routing, self-service lockout recovery, and a weekly security digest
+* Agency tools — a multisite network dashboard, settings export/import & sync, and white-labeled client PDF reports
+
+Every plan includes a 14-day free trial. Open **SentriLog → Go Pro** in your dashboard for the full list and pricing.
+
 == Installation ==
 
 1. Upload the `sentrilog` folder to `/wp-content/plugins/`, or install directly through **Plugins → Add New**.
@@ -203,6 +216,7 @@ If you never enable reCAPTCHA, SentriLog makes no external requests at all.
 = 1.1.0 =
 * New: Optional Google reCAPTCHA (v3 invisible or v2 checkbox) on the login, lost-password, and registration forms, with per-form toggles and an adjustable v3 score threshold. Off by default — bring your own free Google keys.
 * reCAPTCHA is the plugin's only external service and is fully disclosed in the new "External Services" section; it sends data to Google only when you enable it.
+* New: SentriLog Pro is now available — an optional premium upgrade adding advanced 2FA & passkeys, IP/country rules, anomaly detection, alert routing, and agency tools. The free plugin stays fully functional; see SentriLog → Go Pro.
 
 = 1.0.1 =
 * New: Two-Factor Authentication — app-based TOTP (Google Authenticator, Authy, and any standard app) with a locally generated QR code and single-use backup codes, enabled per user from the profile screen.

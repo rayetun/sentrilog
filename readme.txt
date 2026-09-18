@@ -5,7 +5,7 @@ Tags:              limit login attempts, login security, brute force, hide login
 Requires at least: 6.0
 Tested up to:      7.1
 Requires PHP:      8.0
-Stable tag:        1.1.0
+Stable tag:        1.2.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,12 +17,12 @@ Limit login attempts, hide your login URL, log every auth event, and get email a
 
 Most attacks on WordPress start at `wp-login.php`: bots hammer it with thousands of username and password guesses. SentriLog counts every failed attempt, locks out offenders automatically, records the whole story, and lets you move the login page somewhere bots can't find it.
 
-**Everything runs on your own site by default.** SentriLog makes **no external HTTP requests** out of the box — every lockout, log entry, and setting stays in your own WordPress database. No account, no tracking. The one optional exception is the reCAPTCHA integration, which stays off until you add your own Google keys (fully disclosed under External Services below).
+**Everything runs on your own site by default.** SentriLog makes **no external HTTP requests** out of the box — every lockout, log entry, and setting stays in your own WordPress database. No account, no tracking. The one optional exception is the CAPTCHA integration (Google reCAPTCHA or Cloudflare Turnstile), which stays off until you add your own keys (fully disclosed under External Services below).
 
 = How SentriLog is built =
 
 * ⚡ **Zero-config**: protection and logging start the moment you activate — sensible defaults, nothing to set up
-* 🔒 **Privacy-first**: no data collection and no phone-home; no external calls at all unless you switch on the optional reCAPTCHA
+* 🔒 **Privacy-first**: no data collection and no phone-home; no external calls at all unless you switch on the optional CAPTCHA (reCAPTCHA or Turnstile)
 * 🪶 **Lightweight**: bot detection runs only on login/authentication events, so normal visitors are never slowed down
 * 🧩 **Works with any login form**: hooks WordPress core auth (`authenticate`, `wp_login_failed`, `wp_login`), so WooCommerce, membership, and custom login forms are all covered
 * 🌐 **Multisite compatible**: activate per-site or network-wide, each site with its own settings and log
@@ -74,16 +74,17 @@ Add a second layer to any account — no external service, no account required.
 * 🌐 **Configurable IP source** — choose exactly how visitor IPs are detected (direct connection, Cloudflare, reverse proxy, or load balancer) so a spoofed header can't defeat your lockouts
 * 🧷 **XML-RPC multicall blocking** — shut down a common amplification vector for password guessing
 
-= 🤖 reCAPTCHA (optional) =
+= 🤖 CAPTCHA (optional) =
 
-Add Google reCAPTCHA to your login, lost-password, and registration forms to stop bots before they ever reach your credentials. **Off by default** — bring your own free Google keys to switch it on.
+Add a CAPTCHA to your login, lost-password, and registration forms to stop bots before they ever reach your credentials. **Off by default** — bring your own free keys to switch it on.
 
-* 🧩 **v3 (invisible) or v2 (checkbox)** — v3 scores requests silently; v2 shows the classic "I'm not a robot" checkbox
-* 🎯 **Adjustable score threshold** for v3 — tune how strict the bot filter is
+* 🛡️ **Choose your provider** — Google reCAPTCHA or **Cloudflare Turnstile**, a privacy-first challenge that does not track users
+* 🧩 **reCAPTCHA v3 (invisible) or v2 (checkbox)** — v3 scores requests silently; v2 shows the classic "I'm not a robot" checkbox
+* 🎯 **Adjustable score threshold** for reCAPTCHA v3 — tune how strict the bot filter is
 * 🗂️ **Per-form control** — protect the login, lost-password, and/or registration forms independently
-* 🔐 **Verified server-side** with your secret key; fails open during a Google outage so you're never locked out
+* 🔐 **Verified server-side** with your secret key; fails open during a provider outage so you're never locked out
 
-reCAPTCHA is the only part of SentriLog that contacts an external service — see the **External Services** section for the full data disclosure.
+CAPTCHA is the only part of SentriLog that contacts an external service — see the **External Services** section for the full data disclosure.
 
 = 🔔 Alerts & Dashboard =
 
@@ -96,7 +97,7 @@ reCAPTCHA is the only part of SentriLog that contacts an external service — se
 
 SentriLog is built to protect your users' privacy as well as your site:
 
-* Makes **no external HTTP requests by default** — the only feature that contacts an outside service is the optional Google reCAPTCHA, which stays off until you enable it (see External Services)
+* Makes **no external HTTP requests by default** — the only feature that contacts an outside service is the optional CAPTCHA (Google reCAPTCHA or Cloudflare Turnstile), which stays off until you enable it (see External Services)
 * Stores data **only in your own database** to enforce lockouts and provide an audit trail
 * Cleans up completely on uninstall — drops its tables, deletes its options, removes any temporary Magic Login users, and clears its scheduled events
 * A `rayetun_lsn_anonymise_ip` filter is available if you want to anonymize stored IP addresses
@@ -140,7 +141,7 @@ It can, if you enter the wrong credentials too many times. If it happens, you ha
 
 = 🌐 Does it make any external requests or send my data anywhere? =
 
-By default, no — SentriLog makes **zero external HTTP requests** and stores everything in your own WordPress database. The dashboard chart uses **Chart.js**, bundled locally (MIT licensed) — no CDN. The one exception is the **optional reCAPTCHA** integration: it stays off until you add your own Google reCAPTCHA keys, and when enabled it verifies protected form submissions with Google. See the External Services section below for exactly what is sent.
+By default, no — SentriLog makes **zero external HTTP requests** and stores everything in your own WordPress database. The dashboard chart uses **Chart.js**, bundled locally (MIT licensed) — no CDN. The one exception is the **optional CAPTCHA** integration: it stays off until you add your own Google reCAPTCHA or Cloudflare Turnstile keys, and when enabled it verifies protected form submissions with your chosen provider. See the External Services section below for exactly what is sent.
 
 = 🔌 Does it work with WooCommerce, membership plugins, or custom login forms? =
 
@@ -164,11 +165,11 @@ Yes. SentriLog detects `system.multicall` brute-force patterns and blocks that r
 
 = 📜 Is it GDPR-friendly? =
 
-SentriLog stores IP addresses in your own database to enforce lockouts and keep an audit trail — IP addresses can be personal data, so you should disclose this in your site's privacy policy. Nothing is ever transmitted to us, logs are auto-deleted after your chosen retention period, and a `rayetun_lsn_anonymise_ip` filter is available if you want to anonymize stored IPs. If you enable the optional reCAPTCHA, visitor IPs are also sent to Google for verification — see External Services below.
+SentriLog stores IP addresses in your own database to enforce lockouts and keep an audit trail — IP addresses can be personal data, so you should disclose this in your site's privacy policy. Nothing is ever transmitted to us, logs are auto-deleted after your chosen retention period, and a `rayetun_lsn_anonymise_ip` filter is available if you want to anonymize stored IPs. If you enable the optional CAPTCHA, visitor IPs are also sent to your chosen provider (Google or Cloudflare) for verification — see External Services below.
 
-= 🤖 How do I enable reCAPTCHA, and is it required? =
+= 🤖 How do I enable CAPTCHA, and is it required? =
 
-It's completely optional and off by default. To turn it on, go to **SentriLog → Settings → reCAPTCHA**, create free keys at [google.com/recaptcha/admin](https://www.google.com/recaptcha/admin), choose v3 (invisible) or v2 (checkbox), paste your Site Key and Secret Key, pick which forms to protect, and save. Until you add your keys, reCAPTCHA does nothing and no data is sent anywhere. See the External Services section for exactly what is shared with Google.
+It's completely optional and off by default. To turn it on, go to **SentriLog → Settings → CAPTCHA**, pick a provider — Google reCAPTCHA ([get keys](https://www.google.com/recaptcha/admin)) or Cloudflare Turnstile ([get keys](https://dash.cloudflare.com/?to=/:account/turnstile)) — paste your Site Key and Secret Key, choose which forms to protect, and save. Until you add your keys, CAPTCHA does nothing and no data is sent anywhere. See the External Services section for exactly what is shared.
 
 = 📤 Can I export the activity log? =
 
@@ -188,18 +189,27 @@ Post in the [WordPress.org support forum](https://wordpress.org/support/plugin/s
 
 == External Services ==
 
-SentriLog is self-contained and, by default, makes no external requests. It integrates with a single optional third-party service, which is **disabled by default** and used only if you choose to turn it on:
+SentriLog is self-contained and, by default, makes no external requests. Its optional CAPTCHA feature can use **one** of two third-party providers, both **disabled by default** and used only if you choose to turn one on. You pick the provider and supply your own keys.
 
 = Google reCAPTCHA =
 
-If you enable reCAPTCHA under **SentriLog → Settings → reCAPTCHA** and enter your own Google reCAPTCHA keys, SentriLog protects the login, lost-password, and/or registration forms you select with Google reCAPTCHA, a bot-detection service provided by Google.
+If you select Google reCAPTCHA under **SentriLog → Settings → CAPTCHA** and enter your own keys, SentriLog protects the login, lost-password, and/or registration forms you select with Google reCAPTCHA, a bot-detection service provided by Google.
 
 * **When it runs:** only on the forms you choose to protect, and only while reCAPTCHA is enabled with valid keys. Visitors' browsers load the reCAPTCHA script from Google, and when a protected form is submitted the reCAPTCHA token and the visitor's IP address are sent to Google to confirm the request is human.
 * **Data sent:** the reCAPTCHA response token and the visitor's IP address. No other personal data is transmitted, and nothing is sent when reCAPTCHA is disabled.
 * **Endpoints:** the script is loaded from `https://www.google.com/recaptcha/api.js` and tokens are verified at `https://www.google.com/recaptcha/api/siteverify`.
 * **Terms:** use of Google reCAPTCHA is subject to Google's [Terms of Service](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy).
 
-If you never enable reCAPTCHA, SentriLog makes no external requests at all.
+= Cloudflare Turnstile =
+
+If you select Cloudflare Turnstile under **SentriLog → Settings → CAPTCHA** and enter your own keys, SentriLog protects the forms you select with Cloudflare Turnstile, a privacy-first bot-detection service provided by Cloudflare that does not track users or serve interactive image challenges.
+
+* **When it runs:** only on the forms you choose to protect, and only while Turnstile is enabled with valid keys. Visitors' browsers load the Turnstile script from Cloudflare, and when a protected form is submitted the Turnstile token and the visitor's IP address are sent to Cloudflare to confirm the request is human.
+* **Data sent:** the Turnstile response token and the visitor's IP address. No other personal data is transmitted, and nothing is sent when Turnstile is disabled.
+* **Endpoints:** the script is loaded from `https://challenges.cloudflare.com/turnstile/v0/api.js` and tokens are verified at `https://challenges.cloudflare.com/turnstile/v0/siteverify`.
+* **Terms:** use of Cloudflare Turnstile is subject to Cloudflare's [Website Terms of Use](https://www.cloudflare.com/website-terms/) and [Privacy Policy](https://www.cloudflare.com/privacypolicy/).
+
+If you never enable CAPTCHA, SentriLog makes no external requests at all.
 
 == Screenshots ==
 
@@ -212,6 +222,11 @@ If you never enable reCAPTCHA, SentriLog makes no external requests at all.
 7. Magic Login — generate temporary, single-use, passwordless login links.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: Cloudflare Turnstile is now a CAPTCHA option alongside Google reCAPTCHA — a privacy-first challenge that does not track visitors. Pick your provider under Settings → CAPTCHA and bring your own free keys.
+* The reCAPTCHA settings tab is now a unified "CAPTCHA" tab; your existing reCAPTCHA keys and settings are preserved.
+* The External Services section now documents Cloudflare Turnstile (endpoints, data sent, terms).
 
 = 1.1.0 =
 * New: Optional Google reCAPTCHA (v3 invisible or v2 checkbox) on the login, lost-password, and registration forms, with per-form toggles and an adjustable v3 score threshold. Off by default — bring your own free Google keys.
@@ -243,6 +258,9 @@ If you never enable reCAPTCHA, SentriLog makes no external requests at all.
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds Cloudflare Turnstile as a privacy-first alternative to Google reCAPTCHA. Your existing CAPTCHA settings are kept.
 
 = 1.1.0 =
 Adds optional Google reCAPTCHA for your login and related forms (off by default; bring your own keys).

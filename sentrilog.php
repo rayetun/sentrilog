@@ -3,7 +3,7 @@
  * Plugin Name:       SentriLog - Limit Login Attempts, Security & Activity Log
  * Plugin URI:        https://wordpress.org/plugins/sentrilog
  * Description:       Limit login attempts, log activity, and receive email alerts on suspicious logins. Keep your WordPress site secure with a lightweight, privacy-first security plugin.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Md Rayhan Uddin
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.1.0' );
+define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.2.0' );
 define( 'RAYETUN_LOGIN_SENTINEL_DB_VERSION',      '1.0.0' );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_FILE',     __FILE__ );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR',      plugin_dir_path( __FILE__ ) );
@@ -131,11 +131,17 @@ final class Rayetun_Login_Sentinel {
 		Rayetun_LSN_Pro_Bridge::get_instance();
 
 		// Basic two-factor authentication. When Pro is active, its advanced 2FA
-		// takes over the entire flow, so the free handler stays out of the way.
+		// (a superset) takes over the entire flow, so the free handler stays out
+		// of the way.
 		if ( ! rayetun_login_sentinel_is_pro_active() ) {
 			Rayetun_LSN_2FA::get_instance();
-			Rayetun_LSN_Recaptcha::get_instance();
 		}
+
+		// CAPTCHA (reCAPTCHA + Cloudflare Turnstile) is a free feature that runs
+		// for EVERYONE, Pro included — Pro must never remove a feature the free
+		// plugin offers, so it does not replace this. Pro users get every
+		// provider (including Turnstile) through this same module.
+		Rayetun_LSN_Recaptcha::get_instance();
 
 		if ( is_admin() ) {
 			Rayetun_LSN_Admin::get_instance();

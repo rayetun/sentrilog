@@ -48,7 +48,51 @@ class Rayetun_LSN_Install {
 			update_option( self::DB_VERSION_OPTION, RAYETUN_LOGIN_SENTINEL_DB_VERSION );
 		}
 		self::set_default_options();
+		self::maybe_migrate_pro_captcha();
 		self::schedule_cron_events();
+	}
+
+	/**
+	 * One-time migration for sites upgrading from an older SentriLog Pro that
+	 * shipped its own reCAPTCHA. Pro no longer includes a CAPTCHA module — the
+	 * free plugin owns CAPTCHA for everyone (and adds Turnstile) — so copy any
+	 * Pro reCAPTCHA settings into the free CAPTCHA options so nothing breaks on
+	 * upgrade. Runs at most once.
+	 */
+	private static function maybe_migrate_pro_captcha(): void {
+		if ( get_option( 'rayetun_lsn_captcha_migrated' ) ) {
+			return;
+		}
+		update_option( 'rayetun_lsn_captcha_migrated', 1 );
+
+		// Only migrate when Pro's reCAPTCHA was configured and the free CAPTCHA is not.
+		if ( '' === (string) get_option( 'rayetun_lsnp_recaptcha_site_key', '' )
+			|| '' !== (string) get_option( 'rayetun_lsn_recaptcha_site_key', '' ) ) {
+			return;
+		}
+
+		$rayetun_lsn_map = array(
+			'rayetun_lsnp_recaptcha_version'      => 'rayetun_lsn_recaptcha_version',
+			'rayetun_lsnp_recaptcha_site_key'     => 'rayetun_lsn_recaptcha_site_key',
+			'rayetun_lsnp_recaptcha_secret_key'   => 'rayetun_lsn_recaptcha_secret_key',
+			'rayetun_lsnp_recaptcha_threshold'    => 'rayetun_lsn_recaptcha_threshold',
+			'rayetun_lsnp_recaptcha_login'        => 'rayetun_lsn_recaptcha_login',
+			'rayetun_lsnp_recaptcha_lostpassword' => 'rayetun_lsn_recaptcha_lostpassword',
+			'rayetun_lsnp_recaptcha_register'     => 'rayetun_lsn_recaptcha_register',
+		);
+		foreach ( $rayetun_lsn_map as $rayetun_lsn_from => $rayetun_lsn_to ) {
+			$rayetun_lsn_val = get_option( $rayetun_lsn_from, null );
+			if ( null !== $rayetun_lsn_val ) {
+				update_option( $rayetun_lsn_to, $rayetun_lsn_val );
+			}
+		}
+
+		// Clear the old Pro reCAPTCHA keys so an older Pro build still on the
+		// site (one that predates this change) sees itself as unconfigured and
+		// stops rendering its own widget — preventing a duplicate CAPTCHA while
+		// the free and Pro plugins are on mismatched versions.
+		delete_option( 'rayetun_lsnp_recaptcha_site_key' );
+		delete_option( 'rayetun_lsnp_recaptcha_secret_key' );
 	}
 
 	private static function run_install(): void {
@@ -177,10 +221,12 @@ class Rayetun_LSN_Install {
 			// --- Client IP source (see Rayetun_LSN_Helpers::get_client_ip) ---
 			'rayetun_lsn_ip_source'                => 'auto',
 
-			// --- reCAPTCHA (opt-in; only calls Google once keys are entered) ---
+			// --- CAPTCHA (opt-in; only calls Google/Cloudflare once keys are entered) ---
 			'rayetun_lsn_recaptcha_version'        => 'v3',
 			'rayetun_lsn_recaptcha_site_key'       => '',
 			'rayetun_lsn_recaptcha_secret_key'     => '',
+			'rayetun_lsn_turnstile_site_key'       => '',
+			'rayetun_lsn_turnstile_secret_key'     => '',
 			'rayetun_lsn_recaptcha_threshold'      => '0.5',
 			'rayetun_lsn_recaptcha_login'          => 1,
 			'rayetun_lsn_recaptcha_lostpassword'   => 1,

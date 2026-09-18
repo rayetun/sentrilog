@@ -1,10 +1,21 @@
 /**
- * SentriLog — reCAPTCHA settings tab helpers.
- * Version-card selection, show/hide the v3 threshold section, and keep the
- * threshold slider and number input in sync.
+ * SentriLog — CAPTCHA settings tab helpers.
+ * Provider-card selection, show/hide the reCAPTCHA keys, Turnstile keys, and the
+ * reCAPTCHA v3 threshold section, and keep the threshold slider and number input
+ * in sync.
  */
 (function () {
   'use strict';
+
+  function applyProvider(value) {
+    var rcKeys = document.getElementById('lsn-rc-keys');
+    var tsKeys = document.getElementById('lsn-ts-keys');
+    var thresh = document.getElementById('lsn-rc-threshold');
+    var isTs = value === 'turnstile';
+    if (rcKeys) { rcKeys.style.display = isTs ? 'none' : ''; }
+    if (tsKeys) { tsKeys.style.display = isTs ? '' : 'none'; }
+    if (thresh) { thresh.style.display = value === 'v3' ? '' : 'none'; }
+  }
 
   document.querySelectorAll('.lsn-rc-version-card__radio').forEach(function (radio) {
     radio.addEventListener('change', function () {
@@ -13,8 +24,7 @@
       });
       var card = this.closest('.lsn-rc-version-card');
       if (card) { card.classList.add('is-selected'); }
-      var section = document.getElementById('lsn-rc-threshold');
-      if (section) { section.style.display = this.value === 'v3' ? '' : 'none'; }
+      applyProvider(this.value);
     });
   });
 

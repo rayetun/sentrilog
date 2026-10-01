@@ -18,6 +18,44 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Rayetun_LSN_Helpers {
 
 	/**
+	 * Allowlist of inline-SVG child elements for wp_kses(). The outer <svg>
+	 * wrapper (with its viewBox) must be printed directly by the renderer, never
+	 * passed through kses: wp_kses lowercases attribute names, turning viewBox
+	 * into the invalid viewbox and breaking icon scaling. Pair this with
+	 * self::svg_inner() and a hardcoded wrapper.
+	 *
+	 * @return array
+	 */
+	public static function svg_kses(): array {
+		return array(
+			'path'     => array( 'd' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true ),
+			'polyline' => array( 'points' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true ),
+			'polygon'  => array( 'points' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+			'line'     => array( 'x1' => true, 'y1' => true, 'x2' => true, 'y2' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true ),
+			'circle'   => array( 'cx' => true, 'cy' => true, 'r' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+			'rect'     => array( 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true, 'ry' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+			'ellipse'  => array( 'cx' => true, 'cy' => true, 'rx' => true, 'ry' => true, 'fill' => true, 'stroke' => true ),
+			'g'        => array( 'fill' => true, 'stroke' => true, 'stroke-width' => true ),
+		);
+	}
+
+	/**
+	 * Extract the inner markup of an inline-SVG icon string (everything between
+	 * <svg …> and </svg>). Falls back to the whole string when no wrapper is
+	 * present. Render as: a hardcoded <svg viewBox="0 0 24 24"> wrapper around
+	 * wp_kses( self::svg_inner( $icon ), self::svg_kses() ).
+	 *
+	 * @param string $icon Full inline-SVG markup.
+	 * @return string Inner markup only.
+	 */
+	public static function svg_inner( string $icon ): string {
+		if ( preg_match( '#<svg[^>]*>(.*)</svg>#is', (string) $icon, $rayetun_lsn_m ) ) {
+			return $rayetun_lsn_m[1];
+		}
+		return (string) $icon;
+	}
+
+	/**
 	 * Retrieve the real client IP address.
 	 *
 	 * SECURITY: Proxy headers (X-Forwarded-For, X-Real-IP, CF-Connecting-IP)

@@ -5,7 +5,7 @@ Tags:              limit login attempts, login security, brute force, hide login
 Requires at least: 6.0
 Tested up to:      7.1
 Requires PHP:      8.0
-Stable tag:        1.2.0
+Stable tag:        1.2.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,9 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 
 == Changelog ==
 
+= 1.2.1 =
+* Fix: settings sub-navigation icons rendered oversized (or missing) on the tabbed Settings pages — the icon markup was over-sanitized, which stripped the SVG's size and viewBox. Icons now render correctly.
+
 = 1.2.0 =
 * New: Cloudflare Turnstile is now a CAPTCHA option alongside Google reCAPTCHA — a privacy-first challenge that does not track visitors. Pick your provider under Settings → CAPTCHA and bring your own free keys.
 * The reCAPTCHA settings tab is now a unified "CAPTCHA" tab; your existing reCAPTCHA keys and settings are preserved.
@@ -258,6 +261,9 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Fixes oversized/missing icons in the Settings tab navigation.
 
 = 1.2.0 =
 Adds Cloudflare Turnstile as a privacy-first alternative to Google reCAPTCHA. Your existing CAPTCHA settings are kept.

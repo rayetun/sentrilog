@@ -61,7 +61,7 @@ if ( ! array_key_exists( $rayetun_lsn_active_tab, $rayetun_lsn_all_tabs ) ) {
 			href="<?php echo esc_url( add_query_arg( array( 'page' => 'login-sentinel-settings', 'tab' => $rayetun_lsn_tab_slug ), admin_url( 'admin.php' ) ) ); ?>"
 			class="lsn-sub-nav__item <?php echo $rayetun_lsn_active_tab === $rayetun_lsn_tab_slug ? 'is-active' : ''; ?>"
 		>
-			<?php echo wp_kses_post( $rayetun_lsn_tab_data['icon'] ?? '' ); ?>
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true"><?php echo wp_kses( Rayetun_LSN_Helpers::svg_inner( $rayetun_lsn_tab_data['icon'] ?? '' ), Rayetun_LSN_Helpers::svg_kses() ); ?></svg>
 			<?php echo esc_html( $rayetun_lsn_tab_data['label'] ); ?>
 		</a>
 	<?php endforeach; ?>

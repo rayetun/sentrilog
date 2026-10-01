@@ -74,7 +74,7 @@
 	transition: all var(--lsn-transition); white-space: nowrap;
 	border: 1px solid transparent;
 }
-.lsn-sub-nav__item svg { flex-shrink: 0; opacity: 0.6; transition: opacity var(--lsn-transition); }
+.lsn-sub-nav__item svg { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.6; transition: opacity var(--lsn-transition); }
 .lsn-sub-nav__item:hover { color: var(--lsn-text) !important; background: var(--lsn-grey-100); }
 .lsn-sub-nav__item:hover svg { opacity: 0.9; }
 .lsn-sub-nav__item.is-active {

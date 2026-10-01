@@ -3,7 +3,7 @@
  * Plugin Name:       SentriLog - Limit Login Attempts, Security & Activity Log
  * Plugin URI:        https://wordpress.org/plugins/sentrilog
  * Description:       Limit login attempts, log activity, and receive email alerts on suspicious logins. Keep your WordPress site secure with a lightweight, privacy-first security plugin.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Md Rayhan Uddin
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.2.0' );
+define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.2.1' );
 define( 'RAYETUN_LOGIN_SENTINEL_DB_VERSION',      '1.0.0' );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_FILE',     __FILE__ );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR',      plugin_dir_path( __FILE__ ) );

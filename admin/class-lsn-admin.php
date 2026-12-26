@@ -175,17 +175,169 @@ class Rayetun_LSN_Admin {
 			)
 		) ?: array();
 
-		$daily_summary   = $rayetun_lsn_log->get_daily_summary( 7 );
+		$stats['lockouts_week']   = $rayetun_lsn_log->count_events_in_period( 'lockout', 168 );
+		$stats['permanent_locks'] = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			'SELECT COUNT(*) FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_lockouts' ) . '` WHERE is_permanent = 1' // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		);
+
+		$daily_summary   = $this->fill_daily_summary( $rayetun_lsn_log->get_daily_summary( 7 ), 7 );
 		$active_items    = $rayetun_lsn_lockout->get_active_lockouts( 5 );
 		$recent_lockouts = array(
 			'items' => $active_items,
 			'total' => $stats['active_lockouts'],
 		);
-		$recent_log      = $rayetun_lsn_log->get_logs( array( 'per_page' => 10 ) );
+
+		// Fetch extra rows so that, after collapsing repeats, the table still
+		// shows up to 10 lines.
+		$recent_log           = $rayetun_lsn_log->get_logs( array( 'per_page' => 40 ) );
+		$recent_log['groups'] = array_slice( self::group_consecutive_events( (array) $recent_log['items'] ), 0, 10 );
+
+		$protection = $this->get_protection_status();
 
 		$this->render_view( 'dashboard', compact(
-			'stats', 'daily_summary', 'recent_lockouts', 'recent_log', 'top_attackers'
+			'stats', 'daily_summary', 'recent_lockouts', 'recent_log', 'top_attackers', 'protection'
 		) );
+	}
+
+	/**
+	 * Return one row per day for the last $days days (oldest first), filling
+	 * days with no events with zeros so the chart has no gaps.
+	 *
+	 * @param array $rows Rows from get_daily_summary() keyed by UTC date.
+	 * @param int   $days Number of days, ending today (UTC).
+	 * @return array<int, array{date:string, logins:int, failures:int, lockouts:int}>
+	 */
+	private function fill_daily_summary( array $rows, int $days ): array {
+		$by_date = array();
+		foreach ( $rows as $row ) {
+			$by_date[ (string) $row['date'] ] = $row;
+		}
+
+		$out = array();
+		for ( $i = $days - 1; $i >= 0; $i-- ) {
+			$date  = gmdate( 'Y-m-d', time() - $i * DAY_IN_SECONDS );
+			$row   = $by_date[ $date ] ?? array();
+			$out[] = array(
+				'date'     => $date,
+				'logins'   => (int) ( $row['logins'] ?? 0 ),
+				'failures' => (int) ( $row['failures'] ?? 0 ),
+				'lockouts' => (int) ( $row['lockouts'] ?? 0 ),
+			);
+		}
+		return $out;
+	}
+
+	/**
+	 * Collapse back-to-back log entries with the same event, user and IP into
+	 * one row with a count (e.g. a bot retrying the same username).
+	 *
+	 * @param array $items Log rows, newest first.
+	 * @return array<int, array{entry:object, count:int}>
+	 */
+	public static function group_consecutive_events( array $items ): array {
+		$groups = array();
+		$last   = null;
+		foreach ( $items as $item ) {
+			$key = $item->event_type . '|' . $item->username . '|' . $item->ip_address;
+			if ( null !== $last && $key === $last ) {
+				++$groups[ count( $groups ) - 1 ]['count'];
+				continue;
+			}
+			$groups[] = array(
+				'entry' => $item,
+				'count' => 1,
+			);
+			$last = $key;
+		}
+		return $groups;
+	}
+
+	/**
+	 * Which protections are switched on, for the dashboard's Protection card.
+	 *
+	 * @return array<int, array{key:string, label:string, on:bool, detail:string, url:string, cta:string}>
+	 */
+	private function get_protection_status(): array {
+		$settings = Rayetun_LSN_Settings::get_instance();
+		$settings_url = static function ( string $tab ): string {
+			return add_query_arg( array( 'page' => 'login-sentinel-settings', 'tab' => $tab ), admin_url( 'admin.php' ) );
+		};
+
+		// Two-factor on the current admin's own account (free or Pro module).
+		$user_id = get_current_user_id();
+		$tfa_on  = false;
+		$tfa_url = admin_url( 'profile.php#rayetun-lsn-2fa' );
+		if ( rayetun_login_sentinel_is_pro_active() && class_exists( 'Rayetun_LSNP_2FA' ) && method_exists( 'Rayetun_LSNP_2FA', 'get_user_2fa_settings' ) ) {
+			$row     = Rayetun_LSNP_2FA::get_instance()->get_user_2fa_settings( $user_id );
+			$tfa_on  = $row && 'none' !== $row->method && ! empty( $row->is_verified );
+			$tfa_url = admin_url( 'profile.php#lsnp-2fa-profile' );
+		} elseif ( class_exists( 'Rayetun_LSN_2FA' ) ) {
+			$tfa_on = Rayetun_LSN_2FA::get_instance()->is_enabled( $user_id );
+		}
+		/**
+		 * Filter whether the current user has two-factor authentication on.
+		 *
+		 * @param bool $tfa_on  Whether 2FA is active for the user.
+		 * @param int  $user_id Current user ID.
+		 */
+		$tfa_on = (bool) apply_filters( 'rayetun_lsn_dashboard_user_2fa_enabled', $tfa_on, $user_id );
+
+		$captcha    = Rayetun_LSN_Recaptcha::get_instance();
+		$captcha_on = $captcha->is_configured() && $captcha->protect_login();
+		$provider   = $captcha->is_turnstile() ? __( 'Cloudflare Turnstile', 'sentrilog' ) : __( 'Google reCAPTCHA', 'sentrilog' );
+
+		$login_url    = Rayetun_LSN_Login_URL::get_instance();
+		$login_url_on = $login_url->is_active();
+
+		$alerts_on = $settings->email_alerts_enabled();
+
+		return array(
+			array(
+				'key'    => 'lockout',
+				'label'  => __( 'Login lockouts', 'sentrilog' ),
+				'on'     => true,
+				'detail' => sprintf(
+					/* translators: 1: lockout duration such as "20 minutes", 2: max failed attempts */
+					__( 'Locked out for %1$s after %2$d failed tries', 'sentrilog' ),
+					Rayetun_LSN_Helpers::minutes_to_human( $settings->get_lockout_duration() ),
+					$settings->get_max_attempts()
+				),
+				'url'    => $settings_url( 'lockout' ),
+				'cta'    => __( 'Adjust', 'sentrilog' ),
+			),
+			array(
+				'key'    => '2fa',
+				'label'  => __( 'Two-factor login', 'sentrilog' ),
+				'on'     => $tfa_on,
+				'detail' => $tfa_on ? __( 'On for your account', 'sentrilog' ) : __( 'Not set up on your account', 'sentrilog' ),
+				'url'    => $tfa_url,
+				'cta'    => __( 'Set up 2FA', 'sentrilog' ),
+			),
+			array(
+				'key'    => 'captcha',
+				'label'  => __( 'CAPTCHA', 'sentrilog' ),
+				'on'     => $captcha_on,
+				'detail' => $captcha_on ? $provider : __( 'Turnstile or reCAPTCHA, off', 'sentrilog' ),
+				'url'    => $settings_url( 'recaptcha' ),
+				'cta'    => __( 'Add CAPTCHA', 'sentrilog' ),
+			),
+			array(
+				'key'    => 'login_url',
+				'label'  => __( 'Custom login URL', 'sentrilog' ),
+				'on'     => $login_url_on,
+				'detail' => $login_url_on ? '/' . $login_url->get_slug() . '/' : __( 'Bots can find wp-login.php', 'sentrilog' ),
+				'url'    => $settings_url( 'security' ),
+				'cta'    => __( 'Hide login', 'sentrilog' ),
+			),
+			array(
+				'key'    => 'alerts',
+				'label'  => __( 'Email alerts', 'sentrilog' ),
+				'on'     => $alerts_on,
+				'detail' => $alerts_on ? __( 'Suspicious logins are emailed to you', 'sentrilog' ) : __( 'No alerts are sent', 'sentrilog' ),
+				'url'    => $settings_url( 'notifications' ),
+				'cta'    => __( 'Turn on', 'sentrilog' ),
+			),
+		);
 	}
 
 	/**
@@ -677,7 +829,11 @@ class Rayetun_LSN_Admin {
 			Rayetun_LSN_Lockout::get_instance()->clear_lockout( $ip, $username );
 		}
 
-		wp_safe_redirect( add_query_arg( 'cleared', '1', admin_url( 'admin.php?page=login-sentinel-lockouts' ) ) );
+		// The dashboard's Active Lockouts card sends people back to the dashboard.
+		$return = isset( $_POST['lsn_return'] ) ? sanitize_key( wp_unslash( $_POST['lsn_return'] ) ) : '';
+		$page   = 'dashboard' === $return ? 'login-sentinel' : 'login-sentinel-lockouts';
+
+		wp_safe_redirect( add_query_arg( 'cleared', '1', admin_url( 'admin.php?page=' . $page ) ) );
 		exit;
 	}
 

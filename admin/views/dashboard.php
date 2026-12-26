@@ -30,6 +30,11 @@ $rayetun_lsn_threat_labels = array(
 
 <div class="lsn-dashboard">
 
+	<?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag set by our own redirect.
+	if ( isset( $_GET['cleared'] ) ) : ?>
+		<div class="lsn-notice lsn-notice--success" role="status"><?php esc_html_e( 'Lockout removed. That IP can try to log in again.', 'sentrilog' ); ?></div>
+	<?php endif; ?>
+
 	<?php /* ── Security status banner ─────────────────────────────────── */ ?>
 	<div class="lsn-status-banner lsn-status-banner--<?php echo esc_attr( $rayetun_lsn_threat_level ); ?>">
 		<div class="lsn-status-banner__icon">
@@ -68,17 +73,66 @@ $rayetun_lsn_threat_labels = array(
 
 	<?php
 	/* 7-day series for card sparklines (real data from the daily summary). */
-	$lsn_logins_series = array_map( 'intval', wp_list_pluck( (array) $daily_summary, 'logins' ) );
-	$lsn_fail_series   = array_map( 'intval', wp_list_pluck( (array) $daily_summary, 'failures' ) );
-	?>
-	<?php /* ── Stat cards ───────────────────────────────────────────────── */ ?>
-	<?php
-		/* Two-factor setup nudge (free 2FA only; hidden when Pro is active). */
-		if ( ! $rayetun_lsn_is_pro && class_exists( 'Rayetun_LSN_2FA' ) ) {
-			Rayetun_LSN_2FA::get_instance()->render_dashboard_nudge();
-		}
-		?>
+	$lsn_logins_series  = array_map( 'intval', wp_list_pluck( (array) $daily_summary, 'logins' ) );
+	$lsn_fail_series    = array_map( 'intval', wp_list_pluck( (array) $daily_summary, 'failures' ) );
+	$lsn_lockout_series = array_map( 'intval', wp_list_pluck( (array) $daily_summary, 'lockouts' ) );
 
+	$rayetun_lsn_prot_on    = count( array_filter( wp_list_pluck( $protection, 'on' ) ) );
+	$rayetun_lsn_prot_total = count( $protection );
+	$rayetun_lsn_prot_pct   = $rayetun_lsn_prot_total ? (int) round( 100 * $rayetun_lsn_prot_on / $rayetun_lsn_prot_total ) : 0;
+	$rayetun_lsn_prot_icons = array(
+		'lockout'   => '<rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+		'2fa'       => '<rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line>',
+		'captcha'   => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline>',
+		'login_url' => '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>',
+		'alerts'    => '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline>',
+	);
+	?>
+
+	<?php /* ── Protection status ─────────────────────────────────────────── */ ?>
+	<div class="lsn-panel lsn-protection">
+		<div class="lsn-panel__header">
+			<div class="lsn-panel__title">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+				<?php esc_html_e( 'Protection status', 'sentrilog' ); ?>
+			</div>
+			<div class="lsn-protection__score">
+				<span>
+					<?php
+					printf(
+						/* translators: 1: protections switched on, 2: total protections */
+						esc_html__( '%1$d of %2$d on', 'sentrilog' ),
+						(int) $rayetun_lsn_prot_on,
+						(int) $rayetun_lsn_prot_total
+					);
+					?>
+				</span>
+				<span class="lsn-protection__meter" role="progressbar" aria-valuemin="0" aria-valuemax="<?php echo esc_attr( $rayetun_lsn_prot_total ); ?>" aria-valuenow="<?php echo esc_attr( $rayetun_lsn_prot_on ); ?>" aria-label="<?php esc_attr_e( 'Protections switched on', 'sentrilog' ); ?>">
+					<span style="width:<?php echo esc_attr( $rayetun_lsn_prot_pct ); ?>%"></span>
+				</span>
+			</div>
+		</div>
+		<ul class="lsn-protection__grid">
+			<?php foreach ( $protection as $rayetun_lsn_item ) : ?>
+			<li class="lsn-protection__item <?php echo $rayetun_lsn_item['on'] ? 'is-on' : 'is-off'; ?>">
+				<span class="lsn-protection__icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><?php echo $rayetun_lsn_prot_icons[ $rayetun_lsn_item['key'] ] ?? ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG markup defined above. ?></svg>
+				</span>
+				<span class="lsn-protection__text">
+					<strong><?php echo esc_html( $rayetun_lsn_item['label'] ); ?></strong>
+					<span><?php echo esc_html( $rayetun_lsn_item['detail'] ); ?></span>
+				</span>
+				<?php if ( $rayetun_lsn_item['on'] ) : ?>
+					<span class="lsn-protection__state"><?php esc_html_e( 'On', 'sentrilog' ); ?></span>
+				<?php else : ?>
+					<a class="lsn-protection__cta" href="<?php echo esc_url( $rayetun_lsn_item['url'] ); ?>"><?php echo esc_html( $rayetun_lsn_item['cta'] ); ?> &rarr;</a>
+				<?php endif; ?>
+			</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+
+	<?php /* ── Stat cards ───────────────────────────────────────────────── */ ?>
 		<div class="lsn-metrics-grid">
 
 		<div class="lsn-metric-card lsn-metric-card--success">
@@ -124,10 +178,9 @@ $rayetun_lsn_threat_labels = array(
 				</div>
 			</div>
 			<div class="lsn-metric-card__footer">
-				<a href="<?php echo esc_url( admin_url( 'admin.php?page=login-sentinel-lockouts' ) ); ?>">
-					<?php esc_html_e( 'Manage lockouts', 'sentrilog' ); ?> →
-				</a>
+				<span><?php echo esc_html( number_format_i18n( $stats['lockouts_week'] ) ); ?> <?php esc_html_e( 'this week', 'sentrilog' ); ?></span>
 			</div>
+			<?php echo Rayetun_LSN_Helpers::sparkline( $lsn_lockout_series ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- returns pre-escaped SVG. ?>
 		</div>
 
 		<?php /* 4th card: Active Lockouts (replaces Failures 7-day which duplicated failures_today) */ ?>
@@ -141,9 +194,18 @@ $rayetun_lsn_threat_labels = array(
 					<div class="lsn-metric-card__label"><?php esc_html_e( 'Active Lockouts', 'sentrilog' ); ?></div>
 				</div>
 			</div>
-			<div class="lsn-metric-card__footer">
+			<div class="lsn-metric-card__footer lsn-metric-card__footer--split">
+				<span>
+					<?php
+					printf(
+						/* translators: %s: number of permanent lockouts */
+						esc_html__( '%s permanent', 'sentrilog' ),
+						esc_html( number_format_i18n( $stats['permanent_locks'] ) )
+					);
+					?>
+				</span>
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=login-sentinel-lockouts' ) ); ?>">
-					<?php esc_html_e( 'Manage lockouts', 'sentrilog' ); ?> →
+					<?php esc_html_e( 'Manage', 'sentrilog' ); ?> →
 				</a>
 			</div>
 		</div>
@@ -162,6 +224,21 @@ $rayetun_lsn_threat_labels = array(
 		$rayetun_lsn_chart_failures[] = (int) $rayetun_lsn_day['failures'];
 	}
 	?>
+	<?php $rayetun_lsn_has_data = ! empty( $recent_log['total'] ); ?>
+	<?php if ( ! $rayetun_lsn_has_data ) : ?>
+	<div class="lsn-panel lsn-welcome">
+		<div class="lsn-welcome__icon" aria-hidden="true">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+		</div>
+		<div class="lsn-welcome__text">
+			<h2><?php esc_html_e( 'SentriLog is already protecting your login', 'sentrilog' ); ?></h2>
+			<p><?php esc_html_e( 'Failed logins are counted and repeat offenders are locked out automatically. Every login, failure and lockout will show up here as it happens: a 7-day trend, the IPs attacking you, and who is locked out right now.', 'sentrilog' ); ?></p>
+			<?php if ( $rayetun_lsn_prot_on < $rayetun_lsn_prot_total ) : ?>
+			<p class="lsn-welcome__next"><?php esc_html_e( 'Next step: switch on the protections marked above that are still off. Each takes about a minute.', 'sentrilog' ); ?></p>
+			<?php endif; ?>
+		</div>
+	</div>
+	<?php else : ?>
 	<div class="lsn-panel" style="margin-bottom:20px;">
 		<div class="lsn-panel__header">
 			<div class="lsn-panel__title">
@@ -170,30 +247,40 @@ $rayetun_lsn_threat_labels = array(
 			</div>
 		</div>
 		<div class="lsn-panel__body">
-			<?php if ( ! empty( $rayetun_lsn_chart_labels ) ) : ?>
-				<div style="position:relative;height:260px;">
-					<canvas id="lsn-trend-chart"></canvas>
-				</div>
-			<?php else : ?>
-				<p class="lsn-cell-time" style="text-align:center;padding:24px 0;"><?php esc_html_e( 'No login activity recorded yet. The trend chart will appear once events are logged.', 'sentrilog' ); ?></p>
-			<?php endif; ?>
+			<div class="lsn-trend-chart">
+				<canvas id="lsn-trend-chart" role="img" aria-label="<?php esc_attr_e( 'Failed attempts and successful logins per day for the last 7 days', 'sentrilog' ); ?>"></canvas>
+			</div>
 		</div>
 	</div>
 	<?php
-	if ( ! empty( $rayetun_lsn_chart_labels ) && wp_script_is( 'rayetun-lsn-chartjs', 'enqueued' ) ) {
+	if ( wp_script_is( 'rayetun-lsn-chartjs', 'enqueued' ) ) {
+		// Failed attempts are bars on the left axis; successful logins are a
+		// line on their own right axis, so a busy attack week does not flatten
+		// the logins line to zero.
 		$rayetun_lsn_chart_init = sprintf(
-			'(function(){var el=document.getElementById("lsn-trend-chart");if(!el||typeof Chart==="undefined"){return;}new Chart(el,{type:"line",data:{labels:%1$s,datasets:[{label:%2$s,data:%3$s,borderColor:"#16a34a",backgroundColor:"rgba(22,163,74,0.12)",tension:0.3,fill:true,borderWidth:2,pointRadius:3},{label:%4$s,data:%5$s,borderColor:"#dc2626",backgroundColor:"rgba(220,38,38,0.12)",tension:0.3,fill:true,borderWidth:2,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom"}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});})();',
+			'(function(){var el=document.getElementById("lsn-trend-chart");if(!el||typeof Chart==="undefined"){return;}'
+			. 'var dark=document.body.classList.contains("lsn-theme-dark");var grid=dark?"rgba(148,163,184,0.12)":"rgba(15,23,42,0.06)";var tick=dark?"#93a4bf":"#64748b";'
+			. 'new Chart(el,{data:{labels:%1$s,datasets:['
+			. '{type:"bar",label:%2$s,data:%3$s,yAxisID:"y",backgroundColor:"rgba(220,38,38,0.78)",hoverBackgroundColor:"#dc2626",borderRadius:5,maxBarThickness:38,order:2},'
+			. '{type:"line",label:%4$s,data:%5$s,yAxisID:"y1",borderColor:"#16a34a",backgroundColor:"#16a34a",tension:0.35,borderWidth:2.5,pointRadius:3.5,pointHoverRadius:5,order:1}'
+			. ']},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},'
+			. 'plugins:{legend:{position:"top",align:"end",labels:{usePointStyle:true,pointStyle:"circle",boxWidth:8,boxHeight:8,color:tick}}},'
+			. 'scales:{x:{grid:{display:false},ticks:{color:tick}},'
+			. 'y:{beginAtZero:true,position:"left",grid:{color:grid},border:{display:false},ticks:{precision:0,color:"#dc2626"},title:{display:true,text:%2$s,color:"#dc2626"}},'
+			. 'y1:{beginAtZero:true,position:"right",grid:{drawOnChartArea:false},border:{display:false},suggestedMax:5,ticks:{precision:0,color:"#16a34a"},title:{display:true,text:%4$s,color:"#16a34a"}}}}});})();',
 			wp_json_encode( $rayetun_lsn_chart_labels ),
-			wp_json_encode( __( 'Successful logins', 'sentrilog' ) ),
-			wp_json_encode( $rayetun_lsn_chart_logins ),
 			wp_json_encode( __( 'Failed attempts', 'sentrilog' ) ),
-			wp_json_encode( $rayetun_lsn_chart_failures )
+			wp_json_encode( $rayetun_lsn_chart_failures ),
+			wp_json_encode( __( 'Successful logins', 'sentrilog' ) ),
+			wp_json_encode( $rayetun_lsn_chart_logins )
 		);
 		wp_add_inline_script( 'rayetun-lsn-chartjs', $rayetun_lsn_chart_init, 'after' );
 	}
 	?>
+	<?php endif; ?>
 
-	<?php /* ── Main content grid ────────────────────────────────────────── */ ?>
+	<?php /* ── Main content grid (hidden on a fresh install: the welcome panel covers it) ── */ ?>
+	<?php if ( $rayetun_lsn_has_data ) : ?>
 	<div class="lsn-dashboard-grid">
 
 		<?php /* Recent Activity */ ?>
@@ -209,7 +296,7 @@ $rayetun_lsn_threat_labels = array(
 				</a>
 			</div>
 			<div class="lsn-panel__body lsn-panel__body--flush">
-				<?php if ( ! empty( $recent_log['items'] ) ) : ?>
+				<?php if ( ! empty( $recent_log['groups'] ) ) : ?>
 					<table class="lsn-data-table">
 						<thead>
 							<tr>
@@ -223,12 +310,19 @@ $rayetun_lsn_threat_labels = array(
 							</tr>
 						</thead>
 						<tbody>
-							<?php foreach ( $recent_log['items'] as $rayetun_lsn_entry ) : ?>
+							<?php
+							foreach ( $recent_log['groups'] as $rayetun_lsn_group ) :
+								$rayetun_lsn_entry = $rayetun_lsn_group['entry'];
+								$rayetun_lsn_ts    = strtotime( $rayetun_lsn_entry->event_time . ' UTC' );
+								?>
 							<tr class="lsn-sev-<?php echo esc_attr( Rayetun_LSN_Helpers::get_event_severity( $rayetun_lsn_entry->event_type ) ); ?>">
 								<td>
 									<span class="lsn-badge <?php echo esc_attr( Rayetun_LSN_Helpers::get_event_badge_class( $rayetun_lsn_entry->event_type ) ); ?>">
 										<?php echo esc_html( Rayetun_LSN_Helpers::get_event_label( $rayetun_lsn_entry->event_type ) ); ?>
 									</span>
+									<?php if ( $rayetun_lsn_group['count'] > 1 ) : ?>
+										<span class="lsn-repeat-count" title="<?php echo esc_attr( sprintf( /* translators: %d: number of identical events in a row */ _n( '%d time in a row', '%d times in a row', $rayetun_lsn_group['count'], 'sentrilog' ), $rayetun_lsn_group['count'] ) ); ?>">&times;<?php echo esc_html( number_format_i18n( $rayetun_lsn_group['count'] ) ); ?></span>
+									<?php endif; ?>
 								</td>
 								<td class="lsn-cell-mono"><?php echo esc_html( $rayetun_lsn_entry->username ?: '—' ); ?></td>
 								<td>
@@ -250,7 +344,17 @@ $rayetun_lsn_threat_labels = array(
 									<?php endif; ?>
 								</td>
 								<?php endif; ?>
-								<td class="lsn-cell-time"><?php echo esc_html( Rayetun_LSN_Helpers::format_datetime( $rayetun_lsn_entry->event_time ) ); ?></td>
+								<td class="lsn-cell-time">
+									<time datetime="<?php echo esc_attr( gmdate( 'c', (int) $rayetun_lsn_ts ) ); ?>" title="<?php echo esc_attr( Rayetun_LSN_Helpers::format_datetime( $rayetun_lsn_entry->event_time ) ); ?>">
+										<?php
+										printf(
+											/* translators: %s: human-readable time difference, e.g. "5 mins" */
+											esc_html__( '%s ago', 'sentrilog' ),
+											esc_html( human_time_diff( (int) $rayetun_lsn_ts, time() ) )
+										);
+										?>
+									</time>
+								</td>
 							</tr>
 							<?php endforeach; ?>
 						</tbody>
@@ -328,8 +432,8 @@ $rayetun_lsn_threat_labels = array(
 					<div class="lsn-panel__title">
 						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
 						<?php esc_html_e( 'Active Lockouts', 'sentrilog' ); ?>
-						<?php if ( ! empty( $recent_lockouts['items'] ) ) : ?>
-							<span class="lsn-count-badge"><?php echo esc_html( count( $recent_lockouts['items'] ) ); ?></span>
+						<?php if ( ! empty( $recent_lockouts['total'] ) ) : ?>
+							<span class="lsn-count-badge"><?php echo esc_html( number_format_i18n( $recent_lockouts['total'] ) ); ?></span>
 						<?php endif; ?>
 					</div>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=login-sentinel-lockouts' ) ); ?>" class="lsn-panel__action">
@@ -341,22 +445,34 @@ $rayetun_lsn_threat_labels = array(
 						<table class="lsn-data-table">
 							<thead>
 								<tr>
-									<th><?php esc_html_e( 'IP', 'sentrilog' ); ?></th>
-									<th><?php esc_html_e( 'User', 'sentrilog' ); ?></th>
+									<th><?php esc_html_e( 'IP / User', 'sentrilog' ); ?></th>
 									<th><?php esc_html_e( 'Expires', 'sentrilog' ); ?></th>
+									<th><span class="screen-reader-text"><?php esc_html_e( 'Action', 'sentrilog' ); ?></span></th>
 								</tr>
 							</thead>
 							<tbody>
 								<?php foreach ( $recent_lockouts['items'] as $rayetun_lsn_lockout ) : ?>
 								<tr>
-									<td class="lsn-cell-mono"><?php echo esc_html( $rayetun_lsn_lockout->ip_address ); ?></td>
-									<td class="lsn-cell-mono"><?php echo esc_html( $rayetun_lsn_lockout->username ?: '—' ); ?></td>
+									<td class="lsn-lock-who">
+										<span class="lsn-cell-mono"><?php echo esc_html( $rayetun_lsn_lockout->ip_address ); ?></span>
+										<span class="lsn-lock-who__user"><?php echo esc_html( $rayetun_lsn_lockout->username ?: '—' ); ?></span>
+									</td>
 									<td>
 										<?php if ( $rayetun_lsn_lockout->is_permanent ) : ?>
 											<span class="lsn-badge lsn-badge--danger"><?php esc_html_e( 'Permanent', 'sentrilog' ); ?></span>
 										<?php else : ?>
-											<span class="lsn-countdown lsn-cell-time" data-until="<?php echo esc_attr( strtotime( $rayetun_lsn_lockout->lockout_until ) ); ?>"></span>
+											<span class="lsn-countdown lsn-cell-time" data-until="<?php echo esc_attr( strtotime( $rayetun_lsn_lockout->lockout_until . ' UTC' ) ); ?>"></span>
 										<?php endif; ?>
+									</td>
+									<td class="lsn-lock-action">
+										<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+											<?php wp_nonce_field( 'rayetun_lsn_clear_lockout' ); ?>
+											<input type="hidden" name="action" value="rayetun_lsn_clear_lockout">
+											<input type="hidden" name="lsn_return" value="dashboard">
+											<input type="hidden" name="ip" value="<?php echo esc_attr( $rayetun_lsn_lockout->ip_address ); ?>">
+											<input type="hidden" name="username" value="<?php echo esc_attr( $rayetun_lsn_lockout->username ); ?>">
+											<button type="submit" class="lsn-clear-btn lsn-confirm-clear-one"><?php esc_html_e( 'Unlock', 'sentrilog' ); ?></button>
+										</form>
 									</td>
 								</tr>
 								<?php endforeach; ?>
@@ -373,6 +489,7 @@ $rayetun_lsn_threat_labels = array(
 
 		</div>
 	</div>
+	<?php endif; ?>
 
 </div><!-- .lsn-dashboard -->
 

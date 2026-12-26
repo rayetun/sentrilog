@@ -292,7 +292,8 @@ class Rayetun_LSN_Activity_Log {
 				"SELECT
 					DATE(event_time) AS date,
 					SUM( CASE WHEN event_type = 'login_success' THEN 1 ELSE 0 END ) AS logins,
-					SUM( CASE WHEN event_type = 'login_failed'  THEN 1 ELSE 0 END ) AS failures
+					SUM( CASE WHEN event_type = 'login_failed'  THEN 1 ELSE 0 END ) AS failures,
+					SUM( CASE WHEN event_type = 'lockout'       THEN 1 ELSE 0 END ) AS lockouts
 				FROM {$wpdb->prefix}rayetun_lsn_activity_log
 				WHERE event_time >= %s
 				GROUP BY DATE(event_time)

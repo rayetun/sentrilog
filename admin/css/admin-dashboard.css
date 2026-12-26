@@ -1996,3 +1996,49 @@ body.lsn-theme-dark .lsn-topbar__toggle .lsn-icon-sun  { display: block; }
 .lsn-rc-version-card { display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 22px; border:2px solid var(--lsn-border); border-radius:8px; background:var(--lsn-surface); cursor:pointer; position:relative; min-width:80px; text-align:center; }
 .lsn-rc-version-card:hover { border-color:var(--lsn-blue); }
 .lsn-rc-version-card.is-selected { border-color:var(--lsn-blue); box-shadow:0 0 0 3px rgba(34,113,177,0.12); }
+
+/* ==========================================================================
+   1.3.0 Dashboard — Protection status, chart, grouped activity, lockouts
+   ========================================================================== */
+.lsn-protection { margin-bottom: 20px; }
+.lsn-protection__score { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: var(--lsn-text-muted); }
+.lsn-protection__meter { position: relative; display: block; width: 120px; height: 6px; border-radius: 99px; background: var(--lsn-grey-200); overflow: hidden; }
+.lsn-protection__meter > span { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: linear-gradient(90deg, var(--lsn-success), #22c55e); }
+.lsn-protection__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 0; padding: 0; list-style: none; }
+.lsn-protection__item { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 16px 18px; border-right: 1px solid var(--lsn-border); min-width: 0; }
+.lsn-protection__item:last-child { border-right: 0; }
+.lsn-protection__icon { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; }
+.lsn-protection__item.is-on  .lsn-protection__icon { background: #dcfce7; color: var(--lsn-success); }
+.lsn-protection__item.is-off .lsn-protection__icon { background: var(--lsn-grey-100); color: var(--lsn-text-faint); }
+.lsn-protection__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lsn-protection__text strong { font-size: 13px; color: var(--lsn-text); }
+.lsn-protection__text span { font-size: 12px; line-height: 1.45; color: var(--lsn-text-muted); overflow-wrap: anywhere; }
+.lsn-protection__state { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--lsn-success); text-transform: uppercase; letter-spacing: .05em; }
+.lsn-protection__state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.lsn-protection__cta { margin-top: auto; align-self: flex-start; font-size: 12.5px; font-weight: 600; color: var(--lsn-blue) !important; text-decoration: none; padding: 5px 10px; border-radius: 6px; background: var(--lsn-blue-light); }
+.lsn-protection__cta:hover { background: var(--lsn-blue); color: #fff !important; }
+@media (max-width: 782px) {
+	.lsn-protection__grid { grid-template-columns: 1fr; }
+	.lsn-protection__item { flex-direction: row; align-items: center; border-right: 0; }
+	.lsn-protection__state, .lsn-protection__cta { margin: 0 0 0 auto; align-self: center; }
+}
+
+.lsn-trend-chart { position: relative; height: 220px; }
+
+.lsn-welcome { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; margin-bottom: 20px; border-left: 4px solid var(--lsn-success); }
+.lsn-welcome__icon { flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #dcfce7; color: var(--lsn-success); }
+.lsn-welcome__text h2 { margin: 2px 0 6px; font-size: 17px; color: var(--lsn-text); }
+.lsn-welcome__text p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--lsn-text-muted); max-width: 760px; }
+.lsn-welcome__text .lsn-welcome__next { color: var(--lsn-text); font-weight: 600; }
+
+.lsn-metric-card__footer--split { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.lsn-repeat-count { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 700; color: var(--lsn-text-muted); background: var(--lsn-grey-100); border: 1px solid var(--lsn-border); vertical-align: middle; }
+
+.lsn-lock-who > span { display: block; }
+.lsn-lock-who__user { font-size: 11.5px; color: var(--lsn-text-muted); }
+.lsn-lock-action { text-align: right; }
+.lsn-lock-action form { margin: 0; }
+
+body.lsn-theme-dark .lsn-protection__item.is-on .lsn-protection__icon,
+body.lsn-theme-dark .lsn-welcome__icon { background: rgba(22, 163, 74, 0.16); }

@@ -5,7 +5,7 @@ Tags:              limit login attempts, login security, brute force, two factor
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.2.2
+Stable tag:        1.3.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -224,6 +224,14 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 
 == Changelog ==
 
+= 1.3.0 =
+* New: a Protection status card on the dashboard shows which protections are on (lockouts, two-factor, CAPTCHA, custom login URL, email alerts), with a one-click link to set up each one that is off.
+* New: a welcome panel on fresh installs explains what the dashboard will show.
+* New: an Unlock button on the dashboard's Active Lockouts card.
+* Improved: the 7-day chart shows failed attempts as bars and successful logins as a line on its own axis, so logins no longer flatten to zero during an attack. Days with no events now show as zero instead of being skipped.
+* Improved: Recent Activity collapses back-to-back repeats into one row ("×4") and shows times as "5 mins ago", with the full date on hover.
+* Improved: the Lockouts (24h) card now has a weekly total and sparkline, and Active Lockouts shows how many are permanent.
+
 = 1.2.2 =
 * Fix: on WordPress 7.2, navigation icons in the top bar and Settings tabs showed only part of their shape. Icon markup now survives the stricter sanitizer.
 * Fix: the dashboard's "Active Lockouts" card listed expired lockouts too; it now shows only lockouts still in force.
@@ -271,6 +279,9 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+A clearer dashboard: see which protections are on at a glance, unlock IPs in one click, and a chart that stays readable during attacks.
 
 = 1.2.2 =
 Fixes partly drawn icons on WordPress 7.2 and lockout counts that could be off on hosts whose database clock is not UTC.

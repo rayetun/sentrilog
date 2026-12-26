@@ -519,7 +519,7 @@ class Rayetun_LSN_2FA {
 			<tr>
 				<th><?php esc_html_e( 'Verify &amp; Enable', 'sentrilog' ); ?></th>
 				<td>
-					<input type="text" name="rayetun_lsn_2fa_verify_code" placeholder="<?php esc_attr_e( 'Enter 6-digit code', 'sentrilog' ); ?>" style="width:200px;font-size:16px;letter-spacing:4px;text-align:center;" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
+					<input type="text" name="rayetun_lsn_2fa_verify_code" placeholder="000000" aria-label="<?php esc_attr_e( 'Enter 6-digit code', 'sentrilog' ); ?>" style="width:200px;font-size:16px;letter-spacing:4px;text-align:center;" maxlength="6" inputmode="numeric" autocomplete="one-time-code">
 					<p class="description"><?php esc_html_e( 'Enter the current code from your app, then save your profile to turn on two-factor authentication.', 'sentrilog' ); ?></p>
 				</td>
 			</tr>

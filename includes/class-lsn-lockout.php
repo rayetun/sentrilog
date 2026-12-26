@@ -365,6 +365,32 @@ class Rayetun_LSN_Lockout {
 		return compact( 'items', 'total' );
 	}
 
+	/**
+	 * Get lockouts that are in force right now (permanent, or not yet expired),
+	 * newest first. lockout_until is stored in UTC, so compare against a UTC
+	 * timestamp from PHP rather than the database server's local NOW().
+	 *
+	 * @param int $limit Maximum rows.
+	 * @return object[]
+	 */
+	public function get_active_lockouts( int $limit = 5 ): array {
+		global $wpdb;
+
+		$lockouts_table = esc_sql( $wpdb->prefix . 'rayetun_lsn_lockouts' );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$items = $wpdb->get_results(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT * FROM `{$lockouts_table}` WHERE is_permanent = 1 OR lockout_until > %s ORDER BY last_attempt DESC LIMIT %d",
+				gmdate( 'Y-m-d H:i:s' ),
+				max( 1, $limit )
+			)
+		);
+
+		return $items ?: array();
+	}
+
 	// -------------------------------------------------------------------------
 	// Admin actions
 	// -------------------------------------------------------------------------

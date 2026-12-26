@@ -287,13 +287,24 @@ class Rayetun_LSN_Temp_Links {
 
 	public function cleanup_expired(): void {
 		global $wpdb;
+		// expires_at is stored in UTC: compare against a UTC time from PHP, not
+		// the database server's local NOW().
+		$rayetun_lsn_now = gmdate( 'Y-m-d H:i:s' );
 		$expired = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			'SELECT id, user_id FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_temp_links' ) . '` WHERE expires_at < NOW()' // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				'SELECT id, user_id FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_temp_links' ) . '` WHERE expires_at < %s', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$rayetun_lsn_now
+			)
 		) ?: array();
 		foreach ( $expired as $row ) {
 			$this->delete_temp_user( (int) $row->user_id );
 		}
-		$wpdb->query( 'DELETE FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_temp_links' ) . '` WHERE expires_at < NOW()' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				'DELETE FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_temp_links' ) . '` WHERE expires_at < %s', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$rayetun_lsn_now
+			)
+		);
 	}
 
 	// ── Hide temp users ───────────────────────────────────────────────────

@@ -817,6 +817,11 @@
 }
 .lsn-dashboard-sidebar { display: flex; flex-direction: column; gap: 16px; }
 .lsn-dashboard-sidebar .lsn-panel { margin-bottom: 0; }
+/* The sidebar cards are narrow: tighter cells keep the last column (e.g. a
+   "Permanent" badge) inside the card instead of running off its right edge. */
+.lsn-dashboard-sidebar .lsn-data-table th,
+.lsn-dashboard-sidebar .lsn-data-table td { padding-left: 12px; padding-right: 12px; }
+.lsn-dashboard-sidebar .lsn-data-table .lsn-badge { white-space: nowrap; }
 
 /* ==========================================================================
    20. Dashboard — Feature List (Protection Status)

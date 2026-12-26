@@ -13,6 +13,9 @@
 # Brand/asset design sources (GitHub only, never shipped to wp.org)
 /design
 
+# Live Preview seed + blueprint builder (GitHub only; the seed is inlined into the blueprint)
+/tools
+
 # This file itself
 /.distignore
 

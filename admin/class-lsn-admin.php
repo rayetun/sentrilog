@@ -149,9 +149,14 @@ class Rayetun_LSN_Admin {
 			'lockouts_today'       => $rayetun_lsn_log->count_events_in_period( 'lockout', 24 ),
 			'logins_week'          => $rayetun_lsn_log->count_events_in_period( 'login_success', 168 ),
 			'failures_week'        => $rayetun_lsn_log->count_events_in_period( 'login_failed', 168 ),
+			// lockout_until / event_time are stored in UTC, so compare against a UTC
+			// timestamp from PHP, not the database server's local NOW().
 			'active_lockouts'      => (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-				"SELECT COUNT(*) FROM `" . esc_sql( $wpdb->prefix . 'rayetun_lsn_lockouts' ) . "`
-				WHERE lockout_until > NOW() OR is_permanent = 1" // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$wpdb->prepare(
+					'SELECT COUNT(*) FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_lockouts' ) . '`
+					WHERE lockout_until > %s OR is_permanent = 1', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+					gmdate( 'Y-m-d H:i:s' )
+				)
 			),
 		);
 
@@ -161,16 +166,21 @@ class Rayetun_LSN_Admin {
 				'SELECT ip_address, COUNT(*) as cnt
 				FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_activity_log' ) . '`
 				WHERE event_type = %s
-				AND event_time >= DATE_SUB(NOW(), INTERVAL 24 HOUR)
+				AND event_time >= %s
 				GROUP BY ip_address
 				ORDER BY cnt DESC
 				LIMIT 5',
-				'login_failed'
+				'login_failed',
+				gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS )
 			)
 		) ?: array();
 
 		$daily_summary   = $rayetun_lsn_log->get_daily_summary( 7 );
-		$recent_lockouts = $rayetun_lsn_lockout->get_lockouts( 5, 1 );
+		$active_items    = $rayetun_lsn_lockout->get_active_lockouts( 5 );
+		$recent_lockouts = array(
+			'items' => $active_items,
+			'total' => $stats['active_lockouts'],
+		);
 		$recent_log      = $rayetun_lsn_log->get_logs( array( 'per_page' => 10 ) );
 
 		$this->render_view( 'dashboard', compact(
@@ -519,8 +529,11 @@ class Rayetun_LSN_Admin {
 		// Cheap live signals: active-lockout count drives the badge and status pill.
 		global $wpdb;
 		$active_lockouts = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			"SELECT COUNT(*) FROM `" . esc_sql( $wpdb->prefix . 'rayetun_lsn_lockouts' ) . "`
-			WHERE lockout_until > NOW() OR is_permanent = 1" // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$wpdb->prepare(
+				'SELECT COUNT(*) FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_lockouts' ) . '`
+				WHERE lockout_until > %s OR is_permanent = 1', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				gmdate( 'Y-m-d H:i:s' )
+			)
 		);
 		$is_pro = rayetun_login_sentinel_is_pro_active();
 
@@ -561,7 +574,7 @@ class Rayetun_LSN_Admin {
 			<nav class="lsn-topbar__nav" aria-label="<?php esc_attr_e( 'SentriLog', 'sentrilog' ); ?>">
 				<?php foreach ( $nav as $slug => $item ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . $slug ) ); ?>" class="lsn-topbar__link <?php echo $current === $slug ? 'is-active' : ''; ?>">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><?php echo wp_kses( $item['icon'], $rayetun_lsn_svg_allowed ); ?></svg>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><?php echo wp_kses( Rayetun_LSN_Helpers::svg_inner( $item['icon'] ), $rayetun_lsn_svg_allowed ); ?></svg>
 						<?php echo esc_html( $item['label'] ); ?>
 						<?php if ( 'login-sentinel-lockouts' === $slug && $active_lockouts > 0 ) : ?>
 							<span class="lsn-topbar__badge"><?php echo esc_html( number_format_i18n( $active_lockouts ) ); ?></span>
@@ -772,6 +785,7 @@ class Rayetun_LSN_Admin {
 				'confirmClearAll' => __( 'Are you sure you want to clear ALL lockouts? This cannot be undone.', 'sentrilog' ),
 				'confirmClearOne' => __( 'Clear this lockout?', 'sentrilog' ),
 				'error'           => __( 'An error occurred. Please try again.', 'sentrilog' ),
+				'expired'         => __( 'Expired', 'sentrilog' ),
 			),
 		) );
 

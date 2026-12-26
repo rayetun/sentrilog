@@ -41,18 +41,29 @@ class Rayetun_LSN_Helpers {
 
 	/**
 	 * Extract the inner markup of an inline-SVG icon string (everything between
-	 * <svg …> and </svg>). Falls back to the whole string when no wrapper is
-	 * present. Render as: a hardcoded <svg viewBox="0 0 24 24"> wrapper around
+	 * <svg …> and </svg>; the whole string when there is no wrapper) and write
+	 * every shape with an explicit closing tag. Render as: a hardcoded
+	 * <svg viewBox="0 0 24 24"> wrapper around
 	 * wp_kses( self::svg_inner( $icon ), self::svg_kses() ).
 	 *
-	 * @param string $icon Full inline-SVG markup.
-	 * @return string Inner markup only.
+	 * The closing tags matter: since WordPress 7.2, wp_kses() drops the slash
+	 * from self-closing tags, so `<rect …/>` comes out as `<rect …>`. Inside an
+	 * SVG an unclosed shape swallows the shapes after it, and only the first one
+	 * renders. `<rect …></rect>` survives kses on every version.
+	 *
+	 * @param string $icon Inline-SVG markup, with or without the <svg> wrapper.
+	 * @return string Inner markup with explicitly closed shapes.
 	 */
 	public static function svg_inner( string $icon ): string {
-		if ( preg_match( '#<svg[^>]*>(.*)</svg>#is', (string) $icon, $rayetun_lsn_m ) ) {
-			return $rayetun_lsn_m[1];
+		$rayetun_lsn_inner = (string) $icon;
+		if ( preg_match( '#<svg[^>]*>(.*)</svg>#is', $rayetun_lsn_inner, $rayetun_lsn_m ) ) {
+			$rayetun_lsn_inner = $rayetun_lsn_m[1];
 		}
-		return (string) $icon;
+		return (string) preg_replace(
+			'#<(path|rect|line|circle|polyline|polygon|ellipse)\b([^>]*?)\s*/?>(?!\s*</\1>)#i',
+			'<$1$2></$1>',
+			$rayetun_lsn_inner
+		);
 	}
 
 	/**

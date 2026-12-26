@@ -1,15 +1,15 @@
-=== SentriLog - Limit Login Attempts, Security & Activity Log ===
+=== SentriLog - Limit Login Attempts, 2FA & Magic Login ===
 Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
-Tags:              limit login attempts, login security, brute force, hide login url, activity log
+Tags:              limit login attempts, login security, brute force, two factor authentication, cloudflare turnstile
 Requires at least: 6.0
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.2.1
+Stable tag:        1.2.2
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Limit login attempts, hide your login URL, log every auth event, and get email alerts — a lightweight, privacy-first login security plugin.
+Limit login attempts, add 2FA, Cloudflare Turnstile or reCAPTCHA, hide your login URL, and log every login. One light, privacy-first plugin.
 
 == Description ==
 
@@ -213,15 +213,25 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 
 == Screenshots ==
 
-1. Dashboard — at-a-glance stats for logins, failures, and lockouts over 24 hours and 7 days, with a 7-day trend chart.
-2. Activity Log — filterable, badge-coded table of every authentication event with IP, username, and timestamp.
-3. Lockouts Manager — view active lockouts with live countdown timers and clear them individually or all at once.
-4. Settings — Lockout: configure attempt limits, time window, lockout duration, and progressive escalation.
-5. Settings — Security: change the login URL, harden against username enumeration, and set the client IP source.
-6. Settings — Notifications: choose the alert email and the conditions that trigger it.
-7. Magic Login — generate temporary, single-use, passwordless login links.
+1. Dashboard — failed logins, lockouts, top attacking IPs and active lockouts at a glance, with a 7-day trend chart.
+2. Activity Log — every login, logout, failure and lockout with IP and user agent; filter by event, user, IP or date, block an IP, export to CSV.
+3. Lockouts — brute-force IPs locked out automatically, with live countdowns, permanent bans and one-click clearing.
+4. CAPTCHA — Cloudflare Turnstile or Google reCAPTCHA (v3 or v2) on the login, lost-password and registration forms.
+5. Two-factor authentication — each user sets up an authenticator app from their profile with a QR code.
+6. Magic Login — temporary passwordless login links with a role and an expiry, listed with who they are for.
+7. Security — hide wp-login.php behind your own login URL and close the three username-enumeration leaks.
+8. Notifications — email alerts on lockouts and repeated failures, with a test-email button.
 
 == Changelog ==
+
+= 1.2.2 =
+* Fix: on WordPress 7.2, navigation icons in the top bar and Settings tabs showed only part of their shape. Icon markup now survives the stricter sanitizer.
+* Fix: the dashboard's "Active Lockouts" card listed expired lockouts too; it now shows only lockouts still in force.
+* Fix: active-lockout counts, top attackers and Magic Login link cleanup compared UTC times with the database server's local time, which could be off by hours on some hosts.
+* Fix: the "Permanent" badge no longer overflows the dashboard's Active Lockouts card.
+* Tweak: the 2FA code box on the profile screen shows a 000000 placeholder instead of cut-off text.
+* Tested with WordPress 7.2.
+* Tweak: new plugin name, "SentriLog - Limit Login Attempts, 2FA & Magic Login", and an updated short description. Nothing changes for existing installs.
 
 = 1.2.1 =
 * Fix: settings sub-navigation icons rendered oversized (or missing) on the tabbed Settings pages — the icon markup was over-sanitized, which stripped the SVG's size and viewBox. Icons now render correctly.
@@ -261,6 +271,9 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.2.2 =
+Fixes partly drawn icons on WordPress 7.2 and lockout counts that could be off on hosts whose database clock is not UTC.
 
 = 1.2.1 =
 Fixes oversized/missing icons in the Settings tab navigation.

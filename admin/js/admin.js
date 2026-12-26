@@ -82,7 +82,7 @@
     function tick() {
       var diff = until - Math.floor(Date.now() / 1000);
       if (diff <= 0) {
-        $el.text(rayetunLsnAdmin.i18n.expired || 'Expired');
+        $el.text((window.rayetunLsnAdmin && rayetunLsnAdmin.strings && rayetunLsnAdmin.strings.expired) || 'Expired');
         return;
       }
       var h = Math.floor(diff / 3600);

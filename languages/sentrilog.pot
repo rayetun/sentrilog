@@ -2,21 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SentriLog - Limit Login Attempts, Security & Activity Log 1.2.0\n"
+"Project-Id-Version: SentriLog - Limit Login Attempts, 2FA & Magic Login 1.3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sentrilog\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-18T08:04:11+00:00\n"
+"POT-Creation-Date: 2026-12-27T06:11:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sentrilog\n"
 
 #. Plugin Name of the plugin
 #: sentrilog.php
-msgid "SentriLog - Limit Login Attempts, Security & Activity Log"
+msgid "SentriLog - Limit Login Attempts, 2FA & Magic Login"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: sentrilog.php
-msgid "Limit login attempts, log activity, and receive email alerts on suspicious logins. Keep your WordPress site secure with a lightweight, privacy-first security plugin."
+msgid "Limit login attempts, add 2FA, Cloudflare Turnstile or reCAPTCHA, hide your login URL, and log every login. One light, privacy-first plugin."
 msgstr ""
 
 #. Author of the plugin
@@ -41,9 +41,9 @@ msgstr ""
 
 #: admin/class-lsn-admin.php:52
 #: admin/class-lsn-admin.php:53
-#: admin/class-lsn-admin.php:556
-#: admin/class-lsn-admin.php:561
-#: admin/class-lsn-admin.php:805
+#: admin/class-lsn-admin.php:721
+#: admin/class-lsn-admin.php:726
+#: admin/class-lsn-admin.php:975
 msgid "SentriLog"
 msgstr ""
 
@@ -52,7 +52,7 @@ msgid "Dashboard — SentriLog"
 msgstr ""
 
 #: admin/class-lsn-admin.php:65
-#: admin/class-lsn-admin.php:498
+#: admin/class-lsn-admin.php:660
 msgid "Dashboard"
 msgstr ""
 
@@ -61,9 +61,9 @@ msgid "Activity Log — SentriLog"
 msgstr ""
 
 #: admin/class-lsn-admin.php:75
-#: admin/class-lsn-admin.php:502
-#: admin/class-lsn-admin.php:812
-#: admin/class-lsn-admin.php:839
+#: admin/class-lsn-admin.php:664
+#: admin/class-lsn-admin.php:982
+#: admin/class-lsn-admin.php:1009
 #: admin/views/activity-log.php:56
 msgid "Activity Log"
 msgstr ""
@@ -73,8 +73,8 @@ msgid "Lockouts — SentriLog"
 msgstr ""
 
 #: admin/class-lsn-admin.php:85
-#: admin/class-lsn-admin.php:506
-#: admin/class-lsn-admin.php:819
+#: admin/class-lsn-admin.php:668
+#: admin/class-lsn-admin.php:989
 #: admin/views/lockouts.php:31
 msgid "Lockouts"
 msgstr ""
@@ -84,7 +84,7 @@ msgid "Magic Login — SentriLog"
 msgstr ""
 
 #: admin/class-lsn-admin.php:95
-#: admin/class-lsn-admin.php:510
+#: admin/class-lsn-admin.php:672
 msgid "Magic Login"
 msgstr ""
 
@@ -93,9 +93,9 @@ msgid "Settings — SentriLog"
 msgstr ""
 
 #: admin/class-lsn-admin.php:105
-#: admin/class-lsn-admin.php:514
-#: admin/class-lsn-admin.php:826
-#: admin/class-lsn-admin.php:838
+#: admin/class-lsn-admin.php:676
+#: admin/class-lsn-admin.php:996
+#: admin/class-lsn-admin.php:1008
 #: admin/views/settings.php:52
 msgid "Settings"
 msgstr ""
@@ -105,84 +105,173 @@ msgid "Upgrade to Pro — SentriLog"
 msgstr ""
 
 #: admin/class-lsn-admin.php:117
-#: admin/class-lsn-admin.php:586
-#: admin/class-lsn-admin.php:847
+#: admin/class-lsn-admin.php:751
+#: admin/class-lsn-admin.php:1017
 msgid "Go Pro"
 msgstr ""
 
 #: admin/class-lsn-admin.php:138
-#: admin/class-lsn-admin.php:186
-#: admin/class-lsn-admin.php:221
-#: admin/class-lsn-admin.php:239
-#: admin/class-lsn-admin.php:254
-#: admin/class-lsn-admin.php:261
+#: admin/class-lsn-admin.php:348
+#: admin/class-lsn-admin.php:383
+#: admin/class-lsn-admin.php:401
+#: admin/class-lsn-admin.php:416
+#: admin/class-lsn-admin.php:423
 msgid "You do not have permission to view this page."
 msgstr ""
 
-#: admin/class-lsn-admin.php:275
-#: admin/class-lsn-admin.php:317
+#: admin/class-lsn-admin.php:287
+#: admin/views/settings-recaptcha.php:83
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+#: admin/class-lsn-admin.php:287
+#: admin/views/settings-recaptcha.php:79
+msgid "Google reCAPTCHA"
+msgstr ""
+
+#: admin/class-lsn-admin.php:297
+msgid "Login lockouts"
+msgstr ""
+
+#. translators: 1: lockout duration such as "20 minutes", 2: max failed attempts
+#: admin/class-lsn-admin.php:301
+#, php-format
+msgid "Locked out for %1$s after %2$d failed tries"
+msgstr ""
+
+#: admin/class-lsn-admin.php:306
+msgid "Adjust"
+msgstr ""
+
+#: admin/class-lsn-admin.php:310
+msgid "Two-factor login"
+msgstr ""
+
+#: admin/class-lsn-admin.php:312
+msgid "On for your account"
+msgstr ""
+
+#: admin/class-lsn-admin.php:312
+msgid "Not set up on your account"
+msgstr ""
+
+#: admin/class-lsn-admin.php:314
+#: includes/class-lsn-2fa.php:679
+msgid "Set up 2FA"
+msgstr ""
+
+#: admin/class-lsn-admin.php:318
+#: admin/views/settings-recaptcha.php:59
+#: includes/class-lsn-recaptcha.php:179
+msgid "CAPTCHA"
+msgstr ""
+
+#: admin/class-lsn-admin.php:320
+msgid "Turnstile or reCAPTCHA, off"
+msgstr ""
+
+#: admin/class-lsn-admin.php:322
+msgid "Add CAPTCHA"
+msgstr ""
+
+#: admin/class-lsn-admin.php:326
+msgid "Custom login URL"
+msgstr ""
+
+#: admin/class-lsn-admin.php:328
+msgid "Bots can find wp-login.php"
+msgstr ""
+
+#: admin/class-lsn-admin.php:330
+msgid "Hide login"
+msgstr ""
+
+#: admin/class-lsn-admin.php:334
+msgid "Email alerts"
+msgstr ""
+
+#: admin/class-lsn-admin.php:336
+msgid "Suspicious logins are emailed to you"
+msgstr ""
+
+#: admin/class-lsn-admin.php:336
+msgid "No alerts are sent"
+msgstr ""
+
+#: admin/class-lsn-admin.php:338
+msgid "Turn on"
+msgstr ""
+
+#: admin/class-lsn-admin.php:437
+#: admin/class-lsn-admin.php:479
 msgid "Security check failed."
 msgstr ""
 
-#: admin/class-lsn-admin.php:279
-#: admin/class-lsn-admin.php:321
-#: admin/class-lsn-admin.php:369
-#: admin/class-lsn-admin.php:657
-#: admin/class-lsn-admin.php:678
-#: admin/class-lsn-admin.php:694
-#: includes/class-lsn-temp-links.php:324
+#: admin/class-lsn-admin.php:441
+#: admin/class-lsn-admin.php:483
+#: admin/class-lsn-admin.php:531
+#: admin/class-lsn-admin.php:822
+#: admin/class-lsn-admin.php:847
+#: admin/class-lsn-admin.php:863
+#: includes/class-lsn-temp-links.php:412
 msgid "Permission denied."
 msgstr ""
 
-#: admin/class-lsn-admin.php:283
-#: admin/class-lsn-admin.php:325
+#: admin/class-lsn-admin.php:445
+#: admin/class-lsn-admin.php:487
 msgid "Invalid IP address."
 msgstr ""
 
 #. translators: %s: IP address
-#: admin/class-lsn-admin.php:303
+#: admin/class-lsn-admin.php:465
 #, php-format
 msgid "%s has been permanently blocked."
 msgstr ""
 
-#: admin/class-lsn-admin.php:330
+#: admin/class-lsn-admin.php:492
 msgid "Blocked from activity log"
 msgstr ""
 
 #. translators: %s: IP address
-#: admin/class-lsn-admin.php:354
+#: admin/class-lsn-admin.php:516
 #, php-format
 msgid "%s has been blocked."
 msgstr ""
 
 #. translators: %s: view filename
-#: admin/class-lsn-admin.php:471
+#: admin/class-lsn-admin.php:633
 #, php-format
 msgid "View file not found: %s"
 msgstr ""
 
-#: admin/class-lsn-admin.php:575
+#: admin/class-lsn-admin.php:740
 msgid "Monitoring"
 msgstr ""
 
-#: admin/class-lsn-admin.php:577
+#: admin/class-lsn-admin.php:742
 msgid "Protected"
 msgstr ""
 
-#: admin/class-lsn-admin.php:579
+#: admin/class-lsn-admin.php:744
 msgid "Toggle dark mode"
 msgstr ""
 
-#: admin/class-lsn-admin.php:772
+#: admin/class-lsn-admin.php:941
 msgid "Are you sure you want to clear ALL lockouts? This cannot be undone."
 msgstr ""
 
-#: admin/class-lsn-admin.php:773
+#: admin/class-lsn-admin.php:942
 msgid "Clear this lockout?"
 msgstr ""
 
-#: admin/class-lsn-admin.php:774
+#: admin/class-lsn-admin.php:943
 msgid "An error occurred. Please try again."
+msgstr ""
+
+#: admin/class-lsn-admin.php:944
+#: admin/views/lockouts.php:106
+#: admin/views/temp-links.php:221
+msgid "Expired"
 msgstr ""
 
 #: admin/views/activity-log.php:21
@@ -190,12 +279,12 @@ msgid "Login Success"
 msgstr ""
 
 #: admin/views/activity-log.php:22
-#: includes/class-lsn-helpers.php:166
+#: includes/class-lsn-helpers.php:215
 msgid "Login Failed"
 msgstr ""
 
 #: admin/views/activity-log.php:23
-#: includes/class-lsn-helpers.php:167
+#: includes/class-lsn-helpers.php:216
 msgid "Logout"
 msgstr ""
 
@@ -209,7 +298,7 @@ msgid "Password Reset"
 msgstr ""
 
 #: admin/views/activity-log.php:26
-#: includes/class-lsn-helpers.php:171
+#: includes/class-lsn-helpers.php:220
 msgid "Password Changed"
 msgstr ""
 
@@ -229,7 +318,7 @@ msgstr ""
 
 #: admin/views/activity-log.php:75
 #: admin/views/activity-log.php:117
-#: admin/views/dashboard.php:216
+#: admin/views/dashboard.php:303
 msgid "Event"
 msgstr ""
 
@@ -248,8 +337,8 @@ msgstr ""
 
 #: admin/views/activity-log.php:87
 #: admin/views/activity-log.php:119
-#: admin/views/dashboard.php:218
-#: admin/views/dashboard.php:286
+#: admin/views/dashboard.php:305
+#: admin/views/dashboard.php:390
 #: admin/views/lockouts.php:72
 #: includes/class-lsn-notifications.php:71
 #: includes/class-lsn-notifications.php:117
@@ -273,7 +362,7 @@ msgid "Reset"
 msgstr ""
 
 #: admin/views/activity-log.php:121
-#: admin/views/dashboard.php:220
+#: admin/views/dashboard.php:307
 msgid "Location"
 msgstr ""
 
@@ -286,7 +375,8 @@ msgid "Date / Time (UTC)"
 msgstr ""
 
 #: admin/views/activity-log.php:125
-#: admin/views/dashboard.php:288
+#: admin/views/dashboard.php:392
+#: admin/views/dashboard.php:450
 #: admin/views/lockouts.php:77
 #: admin/views/temp-links.php:191
 msgid "Action"
@@ -301,7 +391,7 @@ msgstr ""
 #: admin/views/activity-log.php:174
 #: admin/views/activity-log.php:248
 #: admin/views/activity-log.php:254
-#: admin/views/dashboard.php:310
+#: admin/views/dashboard.php:414
 msgid "Block"
 msgstr ""
 
@@ -314,14 +404,14 @@ msgid "Block this IP address? It will be prevented from logging in."
 msgstr ""
 
 #: admin/views/activity-log.php:244
-#: admin/views/dashboard.php:402
-#: admin/views/dashboard.php:423
+#: admin/views/dashboard.php:519
+#: admin/views/dashboard.php:540
 msgid "Blocked"
 msgstr ""
 
 #: admin/views/activity-log.php:250
-#: admin/views/dashboard.php:407
-#: admin/views/dashboard.php:428
+#: admin/views/dashboard.php:524
+#: admin/views/dashboard.php:545
 msgid "An error occurred."
 msgstr ""
 
@@ -341,129 +431,183 @@ msgstr ""
 msgid "Under Attack"
 msgstr ""
 
-#: admin/views/dashboard.php:49
+#: admin/views/dashboard.php:35
+msgid "Lockout removed. That IP can try to log in again."
+msgstr ""
+
+#: admin/views/dashboard.php:54
 msgid "No significant login threats detected in the last 24 hours."
 msgstr ""
 
 #. translators: 1: failure count, 2: lockout count
-#: admin/views/dashboard.php:53
+#: admin/views/dashboard.php:58
 #, php-format
 msgid "%1$s failed attempts and %2$s lockouts in the last 24 hours."
 msgstr ""
 
-#: admin/views/dashboard.php:63
-#: admin/views/dashboard.php:278
+#: admin/views/dashboard.php:68
+#: admin/views/dashboard.php:382
 msgid "View Log"
 msgstr ""
 
-#: admin/views/dashboard.php:91
+#: admin/views/dashboard.php:97
+msgid "Protection status"
+msgstr ""
+
+#. translators: 1: protections switched on, 2: total protections
+#: admin/views/dashboard.php:104
+#, php-format
+msgid "%1$d of %2$d on"
+msgstr ""
+
+#: admin/views/dashboard.php:110
+msgid "Protections switched on"
+msgstr ""
+
+#: admin/views/dashboard.php:126
+msgid "On"
+msgstr ""
+
+#: admin/views/dashboard.php:145
 msgid "Logins (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:95
-#: admin/views/dashboard.php:111
+#: admin/views/dashboard.php:149
+#: admin/views/dashboard.php:165
+#: admin/views/dashboard.php:181
 msgid "this week"
 msgstr ""
 
-#: admin/views/dashboard.php:107
+#: admin/views/dashboard.php:161
 msgid "Failures (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:123
+#: admin/views/dashboard.php:177
 msgid "Lockouts (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:128
-#: admin/views/dashboard.php:146
-msgid "Manage lockouts"
-msgstr ""
-
-#: admin/views/dashboard.php:141
-#: admin/views/dashboard.php:330
+#: admin/views/dashboard.php:194
+#: admin/views/dashboard.php:434
 msgid "Active Lockouts"
 msgstr ""
 
-#: admin/views/dashboard.php:169
+#. translators: %s: number of permanent lockouts
+#: admin/views/dashboard.php:202
+#, php-format
+msgid "%s permanent"
+msgstr ""
+
+#: admin/views/dashboard.php:208
+#: admin/views/dashboard.php:440
+msgid "Manage"
+msgstr ""
+
+#: admin/views/dashboard.php:234
+msgid "SentriLog is already protecting your login"
+msgstr ""
+
+#: admin/views/dashboard.php:235
+msgid "Failed logins are counted and repeat offenders are locked out automatically. Every login, failure and lockout will show up here as it happens: a 7-day trend, the IPs attacking you, and who is locked out right now."
+msgstr ""
+
+#: admin/views/dashboard.php:237
+msgid "Next step: switch on the protections marked above that are still off. Each takes about a minute."
+msgstr ""
+
+#: admin/views/dashboard.php:246
 msgid "7-Day Login Trend"
 msgstr ""
 
-#: admin/views/dashboard.php:178
-msgid "No login activity recorded yet. The trend chart will appear once events are logged."
+#: admin/views/dashboard.php:251
+msgid "Failed attempts and successful logins per day for the last 7 days"
 msgstr ""
 
-#: admin/views/dashboard.php:187
-msgid "Successful logins"
-msgstr ""
-
-#: admin/views/dashboard.php:189
+#: admin/views/dashboard.php:272
 msgid "Failed attempts"
 msgstr ""
 
-#: admin/views/dashboard.php:204
+#: admin/views/dashboard.php:274
+msgid "Successful logins"
+msgstr ""
+
+#: admin/views/dashboard.php:291
 msgid "Recent Activity"
 msgstr ""
 
-#: admin/views/dashboard.php:207
+#: admin/views/dashboard.php:294
 msgid "View All"
 msgstr ""
 
-#: admin/views/dashboard.php:217
-#: admin/views/dashboard.php:345
+#: admin/views/dashboard.php:304
 msgid "User"
 msgstr ""
 
-#: admin/views/dashboard.php:222
+#: admin/views/dashboard.php:309
 msgid "Time"
 msgstr ""
 
-#: admin/views/dashboard.php:261
+#. translators: %d: number of identical events in a row
+#: admin/views/dashboard.php:324
+#, php-format
+msgid "%d time in a row"
+msgid_plural "%d times in a row"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: human-readable time difference, e.g. "5 mins"
+#: admin/views/dashboard.php:352
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: admin/views/dashboard.php:365
 msgid "No activity recorded yet."
 msgstr ""
 
-#: admin/views/dashboard.php:275
+#: admin/views/dashboard.php:379
 msgid "Top Attackers (24h)"
 msgstr ""
 
-#: admin/views/dashboard.php:287
+#: admin/views/dashboard.php:391
 #: admin/views/lockouts.php:74
 msgid "Attempts"
 msgstr ""
 
-#: admin/views/dashboard.php:319
+#: admin/views/dashboard.php:423
 msgid "No failed attempts in the last 24 hours."
 msgstr ""
 
-#: admin/views/dashboard.php:336
-msgid "Manage"
+#: admin/views/dashboard.php:448
+msgid "IP / User"
 msgstr ""
 
-#: admin/views/dashboard.php:344
-msgid "IP"
-msgstr ""
-
-#: admin/views/dashboard.php:346
+#: admin/views/dashboard.php:449
 #: admin/views/temp-links.php:189
 msgid "Expires"
 msgstr ""
 
-#: admin/views/dashboard.php:356
+#: admin/views/dashboard.php:462
 #: admin/views/lockouts.php:100
 msgid "Permanent"
 msgstr ""
 
-#: admin/views/dashboard.php:368
+#: admin/views/dashboard.php:474
+msgid "Unlock"
+msgstr ""
+
+#: admin/views/dashboard.php:484
 msgid "No active lockouts."
 msgstr ""
 
-#: admin/views/dashboard.php:392
+#: admin/views/dashboard.php:509
 msgid "Block this IP permanently? It will be added to your IP Blocklist."
 msgstr ""
 
-#: admin/views/dashboard.php:397
+#: admin/views/dashboard.php:514
 msgid "Blocked from dashboard"
 msgstr ""
 
-#: admin/views/dashboard.php:413
+#: admin/views/dashboard.php:530
 msgid "Lock out this IP? It will be permanently blocked from logging in."
 msgstr ""
 
@@ -495,11 +639,6 @@ msgstr ""
 
 #: admin/views/lockouts.php:90
 msgid "Currently blocked"
-msgstr ""
-
-#: admin/views/lockouts.php:106
-#: admin/views/temp-links.php:221
-msgid "Expired"
 msgstr ""
 
 #: admin/views/lockouts.php:116
@@ -1015,7 +1154,7 @@ msgstr ""
 #: admin/views/settings-security.php:109
 #: admin/views/settings-security.php:218
 #: admin/views/settings-security.php:322
-#: admin/views/temp-links.php:225
+#: admin/views/temp-links.php:227
 msgid "Active"
 msgstr ""
 
@@ -1091,11 +1230,6 @@ msgstr ""
 msgid "CAPTCHA settings saved."
 msgstr ""
 
-#: admin/views/settings-recaptcha.php:59
-#: includes/class-lsn-recaptcha.php:179
-msgid "CAPTCHA"
-msgstr ""
-
 #: admin/views/settings-recaptcha.php:64
 #: includes/class-lsn-2fa.php:501
 msgid "Not configured"
@@ -1113,10 +1247,6 @@ msgstr ""
 msgid "Get free keys:"
 msgstr ""
 
-#: admin/views/settings-recaptcha.php:79
-msgid "Google reCAPTCHA"
-msgstr ""
-
 #: admin/views/settings-recaptcha.php:80
 #: admin/views/settings-recaptcha.php:84
 msgid "Terms"
@@ -1129,10 +1259,6 @@ msgstr ""
 
 #: admin/views/settings-recaptcha.php:82
 msgid "or"
-msgstr ""
-
-#: admin/views/settings-recaptcha.php:83
-msgid "Cloudflare Turnstile"
 msgstr ""
 
 #: admin/views/settings-recaptcha.php:86
@@ -1598,7 +1724,7 @@ msgid "Login URL"
 msgstr ""
 
 #: admin/views/temp-links.php:159
-#: admin/views/temp-links.php:307
+#: admin/views/temp-links.php:309
 msgid "Copy"
 msgstr ""
 
@@ -1620,18 +1746,22 @@ msgid "Status"
 msgstr ""
 
 #: admin/views/temp-links.php:223
+msgid "Used, access until expiry"
+msgstr ""
+
+#: admin/views/temp-links.php:225
 msgid "Expiring soon"
 msgstr ""
 
-#: admin/views/temp-links.php:230
+#: admin/views/temp-links.php:232
 msgid "Revoke"
 msgstr ""
 
-#: admin/views/temp-links.php:305
+#: admin/views/temp-links.php:307
 msgid "Copied!"
 msgstr ""
 
-#: admin/views/temp-links.php:313
+#: admin/views/temp-links.php:315
 msgid "Revoke this link? The temporary user account will also be deleted."
 msgstr ""
 
@@ -1731,10 +1861,6 @@ msgstr ""
 msgid "Protect your login with an authenticator app — it takes about a minute to set up."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:679
-msgid "Set up 2FA"
-msgstr ""
-
 #: includes/class-lsn-2fa.php:680
 msgid "Dismiss"
 msgstr ""
@@ -1767,33 +1893,33 @@ msgstr ""
 msgid "Incorrect username or password."
 msgstr ""
 
-#: includes/class-lsn-helpers.php:165
+#: includes/class-lsn-helpers.php:214
 msgid "Login Successful"
 msgstr ""
 
-#: includes/class-lsn-helpers.php:168
+#: includes/class-lsn-helpers.php:217
 msgid "Account Locked Out"
 msgstr ""
 
-#: includes/class-lsn-helpers.php:169
+#: includes/class-lsn-helpers.php:218
 msgid "Lockout Cleared"
 msgstr ""
 
-#: includes/class-lsn-helpers.php:170
+#: includes/class-lsn-helpers.php:219
 msgid "Password Reset Requested"
 msgstr ""
 
-#: includes/class-lsn-helpers.php:172
+#: includes/class-lsn-helpers.php:221
 msgid "2FA Verified"
 msgstr ""
 
-#: includes/class-lsn-helpers.php:173
+#: includes/class-lsn-helpers.php:222
 msgid "2FA Failed"
 msgstr ""
 
 #. translators: %d: number of minutes
-#: includes/class-lsn-helpers.php:280
-#: includes/class-lsn-helpers.php:291
+#: includes/class-lsn-helpers.php:329
+#: includes/class-lsn-helpers.php:340
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -1801,7 +1927,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hours
-#: includes/class-lsn-helpers.php:286
+#: includes/class-lsn-helpers.php:335
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -1809,23 +1935,23 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: hours string, 2: minutes string
-#: includes/class-lsn-helpers.php:294
+#: includes/class-lsn-helpers.php:343
 #, php-format
 msgid "%1$s %2$s"
 msgstr ""
 
-#: includes/class-lsn-lockout.php:102
+#: includes/class-lsn-lockout.php:113
 msgid "<strong>Access Denied</strong>: Your IP address has been permanently blocked."
 msgstr ""
 
 #. translators: %s is the human-readable lockout duration, e.g. "30 minutes" or "2 hours".
-#: includes/class-lsn-lockout.php:115
+#: includes/class-lsn-lockout.php:126
 #, php-format
 msgid "<strong>Too many failed login attempts.</strong> Please try again in %s."
 msgstr ""
 
 #. translators: %s is the lockout expiry date and time, e.g. "2026-04-15 08:30:00".
-#: includes/class-lsn-lockout.php:123
+#: includes/class-lsn-lockout.php:134
 #, php-format
 msgid "Lockout expires at: %s"
 msgstr ""
@@ -1918,37 +2044,39 @@ msgstr ""
 msgid "<strong>Error:</strong> Your request was flagged as suspicious. Please try again."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:53
+#: includes/class-lsn-temp-links.php:54
 msgid "Invalid role."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:176
-#: includes/class-lsn-temp-links.php:187
+#: includes/class-lsn-temp-links.php:182
+#: includes/class-lsn-temp-links.php:193
 msgid "Login Link Invalid"
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:186
+#: includes/class-lsn-temp-links.php:192
 msgid "Temporary user not found. The link may have already been used or expired."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:234
+#: includes/class-lsn-temp-links.php:249
+#: includes/class-lsn-temp-links.php:253
+#: includes/class-lsn-temp-links.php:272
 msgid "This login link is invalid or has already been used."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:238
+#: includes/class-lsn-temp-links.php:257
 msgid "This login link has expired. Please request a new one."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:346
+#: includes/class-lsn-temp-links.php:434
 msgid "Link generated. Copy it now — it cannot be retrieved later."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:357
+#: includes/class-lsn-temp-links.php:445
 msgid "Link revoked and temporary user deleted."
 msgstr ""
 
 #. translators: %d: remaining attempts
-#: public/class-lsn-public.php:106
+#: public/class-lsn-public.php:93
 #, php-format
 msgid "<strong>%d attempt remaining</strong> before your IP is temporarily locked out."
 msgid_plural "<strong>%d attempts remaining</strong> before your IP is temporarily locked out."

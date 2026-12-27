@@ -5,7 +5,7 @@ Tags:              limit login attempts, login security, brute force, two factor
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.3.0
+Stable tag:        1.3.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,7 +33,7 @@ Lock out attackers automatically, without locking out your real users.
 
 * 🔢 **Limit login attempts** — lock an IP after a configurable number of failed tries within a rolling time window
 * 📈 **Progressive lockout escalation** — repeat offenders are locked out for longer, automatically
-* 👥 **Per-IP + username tracking** — attempts are counted per IP and username pair, so one attacker can't lock out everyone
+* 👥 **Per-IP tracking** — failed attempts from one IP are counted across every username it tries, so a bot that rotates usernames is still locked out, and only the offending IP is blocked, never your users
 * 🧮 **Remaining-attempts hint** — optionally tell users how many tries remain before a lockout
 * 🧷 **XML-RPC protection** — detects and blocks `system.multicall` brute-force patterns
 * 🗂️ **Lockout manager** — view every active lockout with a live countdown, and clear one or all in a click
@@ -224,6 +224,14 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 
 == Changelog ==
 
+= 1.3.1 =
+* Fix: failed attempts are now counted per IP across all usernames. Before, they were counted per IP and username pair, so a bot that tried a different username each time was never locked out.
+* Fix: the Block button on the dashboard and in the Activity Log now really blocks the IP. Before, the block was saved but never applied.
+* Fix: with username enumeration protection on (the default), a locked-out or blocked visitor saw "Incorrect username or password." instead of the lockout message. The lockout message is shown again; it reveals nothing about accounts.
+* Fix: Magic Login temporary users are deleted when their link expires, also after the link has been used. Before, a used link's temporary user (possibly an administrator) was never deleted. Temporary users left over from earlier versions are removed by the hourly cleanup.
+* Fix: a Magic Login session now ends when the link expires, and a used link stays listed under Active Links (marked as used) so you can still revoke it.
+* Tweak: attempts made while an IP is already locked out no longer extend the lockout or send another lockout email.
+
 = 1.3.0 =
 * New: a Protection status card on the dashboard shows which protections are on (lockouts, two-factor, CAPTCHA, custom login URL, email alerts), with a one-click link to set up each one that is off.
 * New: a welcome panel on fresh installs explains what the dashboard will show.
@@ -277,6 +285,9 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+Security fixes: lockouts now count attempts per IP across all usernames, the Block button works, lockout messages show again, and used Magic Login temporary users are deleted when their link expires.
 
 = 1.3.0 =
 A clearer dashboard (see which protections are on, unlock IPs in one click), plus fixes for partly drawn icons on WordPress 7.2 and lockout counts that could be off on some hosts.

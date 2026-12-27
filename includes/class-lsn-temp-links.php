@@ -17,6 +17,7 @@ class Rayetun_LSN_Temp_Links {
 
 	const TOKEN_PARAM    = 'rayetun_lsn_tl';
 	const TEMP_USER_META = 'rayetun_lsn_is_temp_user';
+	const EXPIRES_META   = 'rayetun_lsn_temp_expires';
 	const CRON_HOOK      = 'rayetun_login_sentinel_temp_links_cleanup';
 
 	public static function get_instance(): Rayetun_LSN_Temp_Links {
@@ -122,7 +123,12 @@ class Rayetun_LSN_Temp_Links {
 
 		$plain_token = wp_generate_password( 40, false );
 		$token_hash  = hash( 'sha256', $plain_token );
-		$expires_at  = gmdate( 'Y-m-d H:i:s', time() + $expires_in );
+		$expires_ts  = time() + $expires_in;
+		$expires_at  = gmdate( 'Y-m-d H:i:s', $expires_ts );
+
+		// Keep the expiry on the user too, so cleanup can find and delete the
+		// temporary user even if the link row is gone.
+		update_user_meta( $user_id, self::EXPIRES_META, $expires_ts );
 
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prefix . 'rayetun_lsn_temp_links',
@@ -189,10 +195,19 @@ class Rayetun_LSN_Temp_Links {
 			);
 		}
 
+		// The session must not outlive the link's expiry: the temporary user is
+		// deleted then, and the auth cookie expires at the same moment.
+		$rayetun_lsn_cookie_ttl = max( MINUTE_IN_SECONDS, strtotime( $result->expires_at . ' UTC' ) - time() );
+		$rayetun_lsn_cookie_cb  = static function () use ( $rayetun_lsn_cookie_ttl ) {
+			return $rayetun_lsn_cookie_ttl;
+		};
+
 		// Login sequence — mirrors exactly what wp-login.php does.
 		wp_clear_auth_cookie();
 		wp_set_current_user( $user_id );
+		add_filter( 'auth_cookie_expiration', $rayetun_lsn_cookie_cb, PHP_INT_MAX );
 		wp_set_auth_cookie( $user_id, false, is_ssl() );
+		remove_filter( 'auth_cookie_expiration', $rayetun_lsn_cookie_cb, PHP_INT_MAX );
 
 		// Fire the WordPress core login hook, exactly as wp-login.php does, so
 		// other plugins treat this as a normal authenticated login.
@@ -234,12 +249,28 @@ class Rayetun_LSN_Temp_Links {
 			return new WP_Error( 'rayetun_lsn_invalid', __( 'This login link is invalid or has already been used.', 'sentrilog' ) );
 		}
 
-		if ( strtotime( $row->expires_at ) < time() ) {
+		if ( (int) $row->use_count > 0 ) {
+			return new WP_Error( 'rayetun_lsn_invalid', __( 'This login link is invalid or has already been used.', 'sentrilog' ) );
+		}
+
+		if ( strtotime( $row->expires_at . ' UTC' ) < time() ) {
 			return new WP_Error( 'rayetun_lsn_expired', __( 'This login link has expired. Please request a new one.', 'sentrilog' ) );
 		}
 
-		// Delete token immediately — always single-use in Option A.
-		$wpdb->delete( $wpdb->prefix . 'rayetun_lsn_temp_links', array( 'id' => $row->id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		// Mark the token used (single-use). The row is kept until it expires so
+		// the hourly cleanup can delete the temporary user, and so the admin can
+		// still see and revoke it. The use_count = 0 condition makes the claim
+		// atomic: two simultaneous clicks cannot both log in.
+		$rayetun_lsn_claimed = $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				'UPDATE `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_temp_links' ) . '` SET use_count = use_count + 1 WHERE id = %d AND use_count = 0', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				$row->id
+			)
+		);
+
+		if ( 1 !== (int) $rayetun_lsn_claimed ) {
+			return new WP_Error( 'rayetun_lsn_invalid', __( 'This login link is invalid or has already been used.', 'sentrilog' ) );
+		}
 
 		return $row;
 	}
@@ -305,6 +336,52 @@ class Rayetun_LSN_Temp_Links {
 				$rayetun_lsn_now
 			)
 		);
+
+		$this->cleanup_orphaned_temp_users();
+	}
+
+	/**
+	 * Delete temporary users that no link row points to any more.
+	 *
+	 * Before 1.3.1 a link row was deleted as soon as the link was used, so the
+	 * row-based cleanup above never saw that user again. Users created since
+	 * 1.3.1 carry their own expiry and are deleted once it passes. Older ones
+	 * have no expiry stored: they are deleted once they are older than the
+	 * longest link lifetime (30 days, plus a day of margin).
+	 */
+	private function cleanup_orphaned_temp_users(): void {
+		global $wpdb;
+
+		$rayetun_lsn_users = get_users( array(
+			'meta_key'   => self::TEMP_USER_META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_value' => '1', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'fields'     => array( 'ID', 'user_registered' ),
+			'number'     => 500,
+		) );
+
+		$rayetun_lsn_legacy_cutoff = time() - ( 31 * DAY_IN_SECONDS );
+
+		foreach ( $rayetun_lsn_users as $rayetun_lsn_user ) {
+			$rayetun_lsn_uid     = (int) $rayetun_lsn_user->ID;
+			$rayetun_lsn_expires = (int) get_user_meta( $rayetun_lsn_uid, self::EXPIRES_META, true );
+
+			if ( $rayetun_lsn_expires > 0 ) {
+				$rayetun_lsn_delete = $rayetun_lsn_expires < time();
+			} else {
+				$rayetun_lsn_has_row = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+					$wpdb->prepare(
+						'SELECT COUNT(*) FROM `' . esc_sql( $wpdb->prefix . 'rayetun_lsn_temp_links' ) . '` WHERE user_id = %d', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+						$rayetun_lsn_uid
+					)
+				);
+				$rayetun_lsn_delete = 0 === $rayetun_lsn_has_row
+					&& strtotime( $rayetun_lsn_user->user_registered . ' UTC' ) < $rayetun_lsn_legacy_cutoff;
+			}
+
+			if ( $rayetun_lsn_delete ) {
+				$this->delete_temp_user( $rayetun_lsn_uid );
+			}
+		}
 	}
 
 	// ── Hide temp users ───────────────────────────────────────────────────

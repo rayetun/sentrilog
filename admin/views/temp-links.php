@@ -219,6 +219,8 @@ $rayetun_lsn_roles = array(
 					<td>
 						<?php if ( $rayetun_lsn_is_expired ) : ?>
 							<span class="lsn-badge lsn-badge--default"><?php esc_html_e( 'Expired', 'sentrilog' ); ?></span>
+						<?php elseif ( (int) $rayetun_lsn_link->use_count > 0 ) : ?>
+							<span class="lsn-badge lsn-badge--info"><?php esc_html_e( 'Used, access until expiry', 'sentrilog' ); ?></span>
 						<?php elseif ( $rayetun_lsn_expires_in < HOUR_IN_SECONDS ) : ?>
 							<span class="lsn-badge lsn-badge--warning"><?php esc_html_e( 'Expiring soon', 'sentrilog' ); ?></span>
 						<?php else : ?>

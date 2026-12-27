@@ -3,7 +3,7 @@
  * Plugin Name:       SentriLog - Limit Login Attempts, 2FA & Magic Login
  * Plugin URI:        https://wordpress.org/plugins/sentrilog
  * Description:       Limit login attempts, add 2FA, Cloudflare Turnstile or reCAPTCHA, hide your login URL, and log every login. One light, privacy-first plugin.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.0
  * Requires PHP:      8.0
  * Author:            Md Rayhan Uddin
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Plugin constants.
-define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.3.0' );
+define( 'RAYETUN_LOGIN_SENTINEL_VERSION',         '1.3.1' );
 define( 'RAYETUN_LOGIN_SENTINEL_DB_VERSION',      '1.0.0' );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_FILE',     __FILE__ );
 define( 'RAYETUN_LOGIN_SENTINEL_PLUGIN_DIR',      plugin_dir_path( __FILE__ ) );

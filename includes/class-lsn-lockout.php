@@ -13,9 +13,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Class Rayetun_LSN_Lockout
  *
- * Counts failed login attempts per IP+username pair,
- * triggers lockouts, and blocks further attempts while
- * a lockout is active.
+ * Counts failed login attempts per IP address (across every
+ * username tried from it), triggers lockouts, and blocks further
+ * attempts from that IP while a lockout is active.
+ *
+ * Lockout rows still carry a username column: it holds the last
+ * username tried, for display on the Lockouts screen.
  */
 class Rayetun_LSN_Lockout {
 
@@ -49,10 +52,15 @@ class Rayetun_LSN_Lockout {
 		$this->activity_log  = Rayetun_LSN_Activity_Log::get_instance();
 		$this->notifications = Rayetun_LSN_Notifications::get_instance();
 
-		// Intercept authentication before WordPress processes credentials.
-		add_filter( 'authenticate',       array( $this, 'check_lockout_before_auth' ), 1, 2 );
+		// Enforce lockouts on 'authenticate' AFTER core's credential checks
+		// (priority 20). Core's wp_authenticate_username_password() ignores a
+		// WP_Error handed to it and returns the WP_User when the password is
+		// right, so an error returned earlier would be overwritten. Priority 30
+		// also runs before two-factor (50), so a locked-out IP is never asked
+		// for a code.
+		add_filter( 'authenticate',       array( $this, 'check_lockout_before_auth' ), 30, 2 );
 		// Count failures after WordPress processes the attempt.
-		add_action( 'wp_login_failed',    array( $this, 'record_failed_attempt' ) );
+		add_action( 'wp_login_failed',    array( $this, 'record_failed_attempt' ), 10, 2 );
 		// Cron: clean expired lockout rows.
 		add_action( 'rayetun_login_sentinel_cleanup_expired_lockouts', array( $this, 'cleanup_expired_lockouts' ) );
 	}
@@ -62,16 +70,19 @@ class Rayetun_LSN_Lockout {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Hook on 'authenticate' — if the IP is locked out, return a WP_Error
-	 * immediately so WordPress never attempts credential verification.
+	 * Hook on 'authenticate' — if the IP is locked out or blocked, return a
+	 * WP_Error, whatever the credential check before it decided, so a correct
+	 * password does not get a locked-out IP in.
 	 *
 	 * @param WP_User|WP_Error|null $user     Result so far.
 	 * @param string                $username Submitted username.
 	 * @return WP_User|WP_Error|null
 	 */
-	public function check_lockout_before_auth( $user, string $username ) {
-		// Don't block if already a WP_Error from another filter.
-		if ( is_wp_error( $user ) ) {
+	public function check_lockout_before_auth( $user, $username ) {
+		$username = (string) $username;
+
+		// Nothing was submitted (e.g. a plain visit to wp-login.php): leave it.
+		if ( null === $user && '' === $username ) {
 			return $user;
 		}
 
@@ -89,15 +100,15 @@ class Rayetun_LSN_Lockout {
 			return $user;
 		}
 
-		$lockout = $this->get_active_lockout( $ip, $username );
+		$lockout = $this->get_active_lockout( $ip );
 
 		if ( null === $lockout ) {
 			return $user;
 		}
 
-		// Permanent lockout (Pro: blocklist).
+		// Permanent lockout (the Block button, or Pro's blocklist).
 		if ( (bool) $lockout->is_permanent ) {
-			return new WP_Error(
+			return $this->lockout_error(
 				'rayetun_lsn_lockout_permanent',
 				__( '<strong>Access Denied</strong>: Your IP address has been permanently blocked.', 'sentrilog' )
 			);
@@ -125,26 +136,105 @@ class Rayetun_LSN_Lockout {
 				) . '</small>';
 			}
 
-			return new WP_Error( 'rayetun_lsn_lockout_active', $message );
+			return $this->lockout_error( 'rayetun_lsn_lockout_active', $message );
 		}
 
-		// Lockout has expired in the DB but row not yet cleaned — allow through.
-		$this->clear_lockout( $ip, $username );
 		return $user;
+	}
+
+	/**
+	 * Build a lockout WP_Error and make sure the login screen shows its message.
+	 *
+	 * Username-enumeration protection replaces every login error with a
+	 * generic "Incorrect username or password." A lockout message reveals
+	 * nothing about which accounts exist, so it is shown as it is, through a
+	 * late login_errors filter (the same approach the CAPTCHA module uses).
+	 *
+	 * @param string $code    Error code.
+	 * @param string $message Error message (trusted HTML).
+	 * @return WP_Error
+	 */
+	private function lockout_error( string $code, string $message ): WP_Error {
+		$rayetun_lsn_allowed = array(
+			'strong' => array(),
+			'br'     => array(),
+			'small'  => array(),
+		);
+		add_filter(
+			'login_errors',
+			static function () use ( $message, $rayetun_lsn_allowed ) {
+				return wp_kses( $message, $rayetun_lsn_allowed );
+			},
+			100
+		);
+
+		return new WP_Error( $code, $message );
+	}
+
+	/**
+	 * Count the failed attempts from an IP that still count towards a lockout:
+	 * those inside the rolling window and after the end of the IP's last
+	 * lockout, so an expired lockout gives a fresh allowance.
+	 *
+	 * @param string $ip Client IP.
+	 * @return int
+	 */
+	private function count_recent_failures( string $ip ): int {
+		global $wpdb;
+
+		$window = $this->settings->get_attempt_window(); // minutes
+		$now    = current_time( 'mysql', true );
+		$since  = gmdate( 'Y-m-d H:i:s', time() - ( $window * MINUTE_IN_SECONDS ) );
+
+		$last_end = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT MAX(lockout_until) FROM {$wpdb->prefix}rayetun_lsn_lockouts
+				WHERE ip_address = %s
+				AND   is_permanent = 0
+				AND   lockout_until <= %s",
+				sanitize_text_field( $ip ),
+				$now
+			)
+		);
+
+		if ( $last_end && $last_end > $since ) {
+			$since = $last_end;
+		}
+
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}rayetun_lsn_failed_logins
+				WHERE ip_address = %s
+				AND   attempt_time >= %s",
+				sanitize_text_field( $ip ),
+				$since
+			)
+		);
 	}
 
 	/**
 	 * Called on 'wp_login_failed' — record the attempt and trigger a lockout
 	 * if the threshold is reached.
 	 *
-	 * @param string $username Attempted username.
+	 * Attempts are counted per IP, across every username tried from it, so
+	 * a bot that rotates usernames is locked out like any other.
+	 *
+	 * @param string        $username Attempted username.
+	 * @param WP_Error|null $error    Why the login failed (WordPress 5.4+).
 	 */
-	public function record_failed_attempt( string $username ): void {
+	public function record_failed_attempt( string $username, $error = null ): void {
 		global $wpdb;
 
-		$ip     = Rayetun_LSN_Helpers::get_client_ip();
-		$window = $this->settings->get_attempt_window();  // minutes
-		$max    = $this->settings->get_max_attempts();
+		// An attempt refused because the IP is already locked out or blocked
+		// is not a new failure: counting it would extend the lockout and send
+		// a lockout email on every retry.
+		if ( is_wp_error( $error )
+			&& array_intersect( $error->get_error_codes(), array( 'rayetun_lsn_lockout_active', 'rayetun_lsn_lockout_permanent' ) ) ) {
+			return;
+		}
+
+		$ip  = Rayetun_LSN_Helpers::get_client_ip();
+		$max = $this->settings->get_max_attempts();
 
 		// Insert a raw failed-login record.
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
@@ -157,19 +247,8 @@ class Rayetun_LSN_Lockout {
 			array( '%s', '%s', '%s' )
 		);
 
-		// Count attempts within the rolling window.
-		$window_start   = gmdate( 'Y-m-d H:i:s', time() - ( $window * MINUTE_IN_SECONDS ) );
-		$attempt_count  = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}rayetun_lsn_failed_logins
-				WHERE ip_address = %s
-				AND username     = %s
-				AND attempt_time >= %s",
-				$ip,
-				sanitize_user( $username, true ),
-				$window_start
-			)
-		);
+		// Count this IP's attempts within the rolling window, any username.
+		$attempt_count = $this->count_recent_failures( $ip );
 
 		// Send alert email after configured number of failures.
 		$notify_after = $this->settings->get_notify_after();
@@ -184,13 +263,13 @@ class Rayetun_LSN_Lockout {
 	}
 
 	/**
-	 * Create or renew a lockout record for a given IP+username.
+	 * Create or renew the lockout record for an IP.
 	 *
 	 * Checks how many previous lockouts have occurred to escalate to
 	 * the extended duration if the threshold is met.
 	 *
 	 * @param string $ip            Client IP address.
-	 * @param string $username      Username being locked out.
+	 * @param string $username      Last username tried (shown on the Lockouts screen).
 	 * @param int    $attempt_count Current attempt count.
 	 */
 	private function trigger_lockout( string $ip, string $username, int $attempt_count ): void {
@@ -200,15 +279,32 @@ class Rayetun_LSN_Lockout {
 		$extended_duration = $this->settings->get_extended_lockout();
 		$ext_threshold     = $this->settings->get_extended_threshold();
 
-		// Retrieve existing lockout record to check repeat count.
+		$username = sanitize_user( $username, true );
+
+		// Retrieve this IP's existing (non-permanent) lockout record to check
+		// the repeat count. Before 1.3.1 an IP could have one row per username:
+		// keep the newest and drop the rest, so the username can be updated
+		// without hitting the (ip_address, username) unique key.
 		$existing = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT * FROM {$wpdb->prefix}rayetun_lsn_lockouts
-				WHERE ip_address = %s AND username = %s",
-				$ip,
-				sanitize_user( $username, true )
+				WHERE ip_address = %s AND is_permanent = 0
+				ORDER BY last_attempt DESC, id DESC
+				LIMIT 1",
+				$ip
 			)
 		);
+
+		if ( $existing ) {
+			$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare(
+					"DELETE FROM {$wpdb->prefix}rayetun_lsn_lockouts
+					WHERE ip_address = %s AND is_permanent = 0 AND id <> %d",
+					$ip,
+					(int) $existing->id
+				)
+			);
+		}
 
 		$lockout_count    = $existing ? (int) $existing->attempt_count : 0;
 		$new_lockout_count = $lockout_count + $attempt_count;
@@ -222,20 +318,21 @@ class Rayetun_LSN_Lockout {
 			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$wpdb->prefix . 'rayetun_lsn_lockouts',
 				array(
+					'username'      => $username,
 					'attempt_count' => $new_lockout_count,
 					'lockout_until' => $lockout_until,
 					'last_attempt'  => current_time( 'mysql', true ),
 				),
-				array( 'ip_address' => $ip, 'username' => sanitize_user( $username, true ) ),
-				array( '%d', '%s', '%s' ),
-				array( '%s', '%s' )
+				array( 'id' => (int) $existing->id ),
+				array( '%s', '%d', '%s', '%s' ),
+				array( '%d' )
 			);
 		} else {
 			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$wpdb->prefix . 'rayetun_lsn_lockouts',
 				array(
 					'ip_address'    => sanitize_text_field( $ip ),
-					'username'      => sanitize_user( $username, true ),
+					'username'      => $username,
 					'attempt_count' => $attempt_count,
 					'lockout_until' => $lockout_until,
 					'last_attempt'  => current_time( 'mysql', true ),
@@ -279,57 +376,42 @@ class Rayetun_LSN_Lockout {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Retrieve an active lockout record for an IP+username pair.
+	 * Retrieve the active lockout record for an IP, whatever username it was
+	 * recorded with. A permanent block wins over a temporary lockout.
 	 *
 	 * Returns null if no active lockout exists.
 	 *
 	 * @param string $ip       Client IP.
-	 * @param string $username Username.
+	 * @param string $username Unused since 1.3.1 (lockouts are per IP); kept
+	 *                         for backward compatibility.
 	 * @return object|null
 	 */
-	public function get_active_lockout( string $ip, string $username ): ?object {
+	public function get_active_lockout( string $ip, string $username = '' ): ?object { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
 		global $wpdb;
 
 		return $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT * FROM {$wpdb->prefix}rayetun_lsn_lockouts
 				WHERE ip_address = %s
-				AND   username   = %s
-				AND   ( is_permanent = 1 OR lockout_until > %s )",
+				AND   ( is_permanent = 1 OR lockout_until > %s )
+				ORDER BY is_permanent DESC, lockout_until DESC
+				LIMIT 1",
 				sanitize_text_field( $ip ),
-				sanitize_user( $username, true ),
 				current_time( 'mysql', true )
 			)
 		);
 	}
 
 	/**
-	 * How many failed attempts remain before a lockout?
+	 * How many failed attempts does this IP have left before a lockout?
 	 *
 	 * @param string $ip       Client IP.
-	 * @param string $username Username.
+	 * @param string $username Unused since 1.3.1 (attempts are counted per IP);
+	 *                         kept for backward compatibility.
 	 * @return int Remaining attempts (0 means already locked out).
 	 */
-	public function get_remaining_attempts( string $ip, string $username ): int {
-		global $wpdb;
-
-		$max    = $this->settings->get_max_attempts();
-		$window = $this->settings->get_attempt_window();
-		$since  = gmdate( 'Y-m-d H:i:s', time() - ( $window * MINUTE_IN_SECONDS ) );
-
-		$count = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}rayetun_lsn_failed_logins
-				WHERE ip_address = %s
-				AND   username   = %s
-				AND   attempt_time >= %s",
-				sanitize_text_field( $ip ),
-				sanitize_user( $username, true ),
-				$since
-			)
-		);
-
-		return max( 0, $max - $count );
+	public function get_remaining_attempts( string $ip, string $username = '' ): int { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+		return max( 0, $this->settings->get_max_attempts() - $this->count_recent_failures( $ip ) );
 	}
 
 	/**
@@ -396,31 +478,29 @@ class Rayetun_LSN_Lockout {
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Clear a lockout record for an IP+username.
+	 * Clear the lockouts of an IP, and its failed-attempt counter.
+	 *
+	 * Lockouts are per IP since 1.3.1, so every lockout row of the IP is
+	 * removed, a permanent block included (the Lockouts screen's Clear
+	 * button is how a block is lifted).
 	 *
 	 * @param string $ip       Client IP.
-	 * @param string $username Username.
+	 * @param string $username Username shown on the row (used for the log entry).
 	 */
-	public function clear_lockout( string $ip, string $username ): void {
+	public function clear_lockout( string $ip, string $username = '' ): void {
 		global $wpdb;
 
 		$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prefix . 'rayetun_lsn_lockouts',
-			array(
-				'ip_address' => sanitize_text_field( $ip ),
-				'username'   => sanitize_user( $username, true ),
-			),
-			array( '%s', '%s' )
+			array( 'ip_address' => sanitize_text_field( $ip ) ),
+			array( '%s' )
 		);
 
-		// Also purge the attempt counter records for this pair.
+		// Also purge the attempt counter records for this IP.
 		$wpdb->delete( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prefix . 'rayetun_lsn_failed_logins',
-			array(
-				'ip_address' => sanitize_text_field( $ip ),
-				'username'   => sanitize_user( $username, true ),
-			),
-			array( '%s', '%s' )
+			array( 'ip_address' => sanitize_text_field( $ip ) ),
+			array( '%s' )
 		);
 
 		$this->activity_log->log_event( 'lockout_cleared', 0, $username, array( 'ip' => $ip ) );

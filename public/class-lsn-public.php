@@ -72,30 +72,17 @@ class Rayetun_LSN_Public {
 
 		$ip = Rayetun_LSN_Helpers::get_client_ip();
 
-		// Don't attempt to determine a username here — we only have the IP.
-		// We use '*' as a placeholder to check the overall IP lockout state
-		// by looking up the most recent failed-login username for this IP.
-		global $wpdb;
-		$last_username = $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
-			$wpdb->prepare(
-				"SELECT username FROM {$wpdb->prefix}rayetun_lsn_failed_logins
-				WHERE ip_address = %s
-				ORDER BY attempt_time DESC
-				LIMIT 1",
-				sanitize_text_field( $ip )
-			)
-		);
-
-		if ( ! $last_username ) {
-			return $error;
-		}
-
-		$active_lockout = $this->lockout->get_active_lockout( $ip, $last_username );
-		if ( $active_lockout ) {
+		// Attempts are counted per IP, across all usernames.
+		if ( $this->lockout->get_active_lockout( $ip ) ) {
 			return $error; // Error message already set by the lockout filter.
 		}
 
-		$remaining = $this->lockout->get_remaining_attempts( $ip, $last_username );
+		// Only hint after this IP has actually failed (not on other errors
+		// such as an empty form).
+		$remaining = $this->lockout->get_remaining_attempts( $ip );
+		if ( $remaining >= $this->settings->get_max_attempts() ) {
+			return $error;
+		}
 
 		if ( $remaining <= 0 ) {
 			return $error;

@@ -228,10 +228,11 @@ class Rayetun_LSN_Lockout {
 		// An attempt refused because the IP is already locked out or blocked
 		// is not a new failure: counting it would extend the lockout and send
 		// a lockout email on every retry. Nor is a correct password refused
-		// over XML-RPC/REST only because the account uses 2FA: a phone app
+		// over XML-RPC/REST only because the account uses 2FA (or must set it
+		// up first, with SentriLog Pro): a phone app
 		// retrying it would otherwise lock out the user's whole network.
 		if ( is_wp_error( $error )
-			&& array_intersect( $error->get_error_codes(), array( 'rayetun_lsn_lockout_active', 'rayetun_lsn_lockout_permanent', 'rayetun_lsn_2fa_api_password', 'rayetun_lsnp_2fa_api_password' ) ) ) {
+			&& array_intersect( $error->get_error_codes(), array( 'rayetun_lsn_lockout_active', 'rayetun_lsn_lockout_permanent', 'rayetun_lsn_2fa_api_password', 'rayetun_lsnp_2fa_api_password', 'rayetun_lsnp_2fa_setup_required' ) ) ) {
 			return;
 		}
 

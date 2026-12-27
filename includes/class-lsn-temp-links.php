@@ -38,7 +38,10 @@ class Rayetun_LSN_Temp_Links {
 		add_action( 'wp_ajax_rayetun_lsn_revoke_temp_link',   array( $this, 'ajax_revoke' ) );
 		add_action( self::CRON_HOOK,                  array( $this, 'cleanup_expired' ) );
 
-		if ( ! wp_next_scheduled( self::CRON_HOOK ) ) {
+		// Hourly, so a temporary user is removed soon after its link expires.
+		// Before 1.3.1 the installer scheduled this daily: move such sites over.
+		if ( 'hourly' !== wp_get_schedule( self::CRON_HOOK ) ) {
+			wp_clear_scheduled_hook( self::CRON_HOOK );
 			wp_schedule_event( time(), 'hourly', self::CRON_HOOK );
 		}
 

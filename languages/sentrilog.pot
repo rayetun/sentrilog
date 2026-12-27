@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T06:11:59+00:00\n"
+"POT-Creation-Date: 2026-12-27T06:22:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sentrilog\n"
@@ -156,13 +156,13 @@ msgid "Not set up on your account"
 msgstr ""
 
 #: admin/class-lsn-admin.php:314
-#: includes/class-lsn-2fa.php:679
+#: includes/class-lsn-2fa.php:716
 msgid "Set up 2FA"
 msgstr ""
 
 #: admin/class-lsn-admin.php:318
 #: admin/views/settings-recaptcha.php:59
-#: includes/class-lsn-recaptcha.php:179
+#: includes/class-lsn-recaptcha.php:183
 msgid "CAPTCHA"
 msgstr ""
 
@@ -213,7 +213,7 @@ msgstr ""
 #: admin/class-lsn-admin.php:822
 #: admin/class-lsn-admin.php:847
 #: admin/class-lsn-admin.php:863
-#: includes/class-lsn-temp-links.php:412
+#: includes/class-lsn-temp-links.php:415
 msgid "Permission denied."
 msgstr ""
 
@@ -659,10 +659,10 @@ msgid "Authentication"
 msgstr ""
 
 #: admin/views/pro.php:26
-#: includes/class-lsn-2fa.php:315
-#: includes/class-lsn-2fa.php:321
-#: includes/class-lsn-2fa.php:456
-#: includes/class-lsn-2fa.php:701
+#: includes/class-lsn-2fa.php:352
+#: includes/class-lsn-2fa.php:358
+#: includes/class-lsn-2fa.php:493
+#: includes/class-lsn-2fa.php:738
 msgid "Two-Factor Authentication"
 msgstr ""
 
@@ -1231,7 +1231,7 @@ msgid "CAPTCHA settings saved."
 msgstr ""
 
 #: admin/views/settings-recaptcha.php:64
-#: includes/class-lsn-2fa.php:501
+#: includes/class-lsn-2fa.php:538
 msgid "Not configured"
 msgstr ""
 
@@ -1741,7 +1741,7 @@ msgid "Note"
 msgstr ""
 
 #: admin/views/temp-links.php:190
-#: includes/class-lsn-2fa.php:477
+#: includes/class-lsn-2fa.php:514
 msgid "Status"
 msgstr ""
 
@@ -1765,131 +1765,135 @@ msgstr ""
 msgid "Revoke this link? The temporary user account will also be deleted."
 msgstr ""
 
+#: includes/class-lsn-2fa.php:290
+msgid "Invalid two-factor code."
+msgstr ""
+
 #. translators: %d: number of remaining attempts
-#: includes/class-lsn-2fa.php:280
+#: includes/class-lsn-2fa.php:311
 #, php-format
 msgid "Invalid code. %d attempt remaining."
 msgid_plural "Invalid code. %d attempts remaining."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-lsn-2fa.php:322
+#: includes/class-lsn-2fa.php:359
 msgid "Open your authenticator app and enter the 6-digit code, or use one of your backup codes."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:340
+#: includes/class-lsn-2fa.php:377
 msgid "Verify & Sign In"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:343
+#: includes/class-lsn-2fa.php:380
 msgid "&larr; Back to login"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:462
+#: includes/class-lsn-2fa.php:499
 msgid "Backup Codes"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:465
+#: includes/class-lsn-2fa.php:502
 msgid "Save these backup codes somewhere safe. Each code works once and this is the only time they are shown."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:480
+#: includes/class-lsn-2fa.php:517
 msgid "Enabled — Authenticator App"
 msgstr ""
 
 #. translators: %d: number of unused backup codes
-#: includes/class-lsn-2fa.php:485
+#: includes/class-lsn-2fa.php:522
 #, php-format
 msgid "%d unused backup code remaining."
 msgid_plural "%d unused backup codes remaining."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-lsn-2fa.php:493
+#: includes/class-lsn-2fa.php:530
 msgid "Regenerate backup codes when I save this profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:497
+#: includes/class-lsn-2fa.php:534
 msgid "Disable two-factor authentication when I save this profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:508
+#: includes/class-lsn-2fa.php:545
 msgid "Scan QR Code"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:510
+#: includes/class-lsn-2fa.php:547
 msgid "Scan this code with your authenticator app (Google Authenticator, Authy, Microsoft Authenticator, etc.), then enter the 6-digit code below to confirm."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:513
+#: includes/class-lsn-2fa.php:550
 msgid "Can't scan? Enter this key manually"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:520
+#: includes/class-lsn-2fa.php:557
 msgid "Verify &amp; Enable"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:522
+#: includes/class-lsn-2fa.php:559
 msgid "Enter 6-digit code"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:523
+#: includes/class-lsn-2fa.php:560
 msgid "Enter the current code from your app, then save your profile to turn on two-factor authentication."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:533
+#: includes/class-lsn-2fa.php:570
 msgid "Save Two-Factor Settings"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:533
+#: includes/class-lsn-2fa.php:570
 msgid "Enable Two-Factor Authentication"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:630
+#: includes/class-lsn-2fa.php:667
 msgid "Your verification session expired. Please sign in again."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:631
+#: includes/class-lsn-2fa.php:668
 msgid "Too many incorrect verification codes. Please sign in again."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:675
+#: includes/class-lsn-2fa.php:712
 msgid "Add two-factor authentication to your account"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:676
+#: includes/class-lsn-2fa.php:713
 msgid "Protect your login with an authenticator app — it takes about a minute to set up."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:680
+#: includes/class-lsn-2fa.php:717
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:705
+#: includes/class-lsn-2fa.php:742
 msgid "Active on your account"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:708
+#: includes/class-lsn-2fa.php:745
 msgid "Not set up"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:711
+#: includes/class-lsn-2fa.php:748
 msgid "Add a second step to your login with an authenticator app. Two-factor authentication is configured per user — each account manages its own from the profile screen."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:717
+#: includes/class-lsn-2fa.php:754
 msgid "Manage on your profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:717
+#: includes/class-lsn-2fa.php:754
 msgid "Set up on your profile"
 msgstr ""
 
-#: includes/class-lsn-hardening.php:128
+#: includes/class-lsn-hardening.php:132
 msgid "Error:"
 msgstr ""
 
-#: includes/class-lsn-hardening.php:129
+#: includes/class-lsn-hardening.php:133
 msgid "Incorrect username or password."
 msgstr ""
 
@@ -2032,46 +2036,46 @@ msgstr ""
 msgid "%s is a Pro feature."
 msgstr ""
 
-#: includes/class-lsn-recaptcha.php:394
+#: includes/class-lsn-recaptcha.php:406
 msgid "<strong>Error:</strong> Please complete the CAPTCHA verification and try again."
 msgstr ""
 
-#: includes/class-lsn-recaptcha.php:420
+#: includes/class-lsn-recaptcha.php:432
 msgid "<strong>Error:</strong> CAPTCHA verification failed. Please try again."
 msgstr ""
 
-#: includes/class-lsn-recaptcha.php:428
+#: includes/class-lsn-recaptcha.php:440
 msgid "<strong>Error:</strong> Your request was flagged as suspicious. Please try again."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:54
+#: includes/class-lsn-temp-links.php:57
 msgid "Invalid role."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:182
-#: includes/class-lsn-temp-links.php:193
+#: includes/class-lsn-temp-links.php:185
+#: includes/class-lsn-temp-links.php:196
 msgid "Login Link Invalid"
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:192
+#: includes/class-lsn-temp-links.php:195
 msgid "Temporary user not found. The link may have already been used or expired."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:249
-#: includes/class-lsn-temp-links.php:253
-#: includes/class-lsn-temp-links.php:272
+#: includes/class-lsn-temp-links.php:252
+#: includes/class-lsn-temp-links.php:256
+#: includes/class-lsn-temp-links.php:275
 msgid "This login link is invalid or has already been used."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:257
+#: includes/class-lsn-temp-links.php:260
 msgid "This login link has expired. Please request a new one."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:434
+#: includes/class-lsn-temp-links.php:437
 msgid "Link generated. Copy it now — it cannot be retrieved later."
 msgstr ""
 
-#: includes/class-lsn-temp-links.php:445
+#: includes/class-lsn-temp-links.php:448
 msgid "Link revoked and temporary user deleted."
 msgstr ""
 

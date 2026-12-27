@@ -77,8 +77,12 @@ class Rayetun_LSN_Recaptcha {
 		if ( $this->protect_login() ) {
 			add_action( 'login_form', array( $this, 'render_widget' ) );
 			add_action( 'login_enqueue_scripts', array( $this, 'enqueue_script' ) );
-			// Priority 0 — before the free plugin's lockout check (priority 1).
-			add_filter( 'authenticate', array( $this, 'verify_on_login' ), 0, 1 );
+			// Priority 25: after core's credential checks (priority 20), which
+			// ignore an earlier WP_Error and return the WP_User when the
+			// password is right; an error returned before them would be
+			// overwritten and the CAPTCHA bypassed. Before the lockout check
+			// (30), so a lockout message still wins, and before 2FA (50).
+			add_filter( 'authenticate', array( $this, 'verify_on_login' ), 25, 1 );
 		}
 
 		if ( $this->protect_lost_password() ) {
@@ -296,16 +300,14 @@ class Rayetun_LSN_Recaptcha {
 	// ── Backend verification ──────────────────────────────────────────────
 
 	/**
-	 * Verify the CAPTCHA on the 'authenticate' filter, before credentials are checked.
+	 * Verify the CAPTCHA on the 'authenticate' filter, after core has checked
+	 * the credentials. A failed CAPTCHA replaces the result, so a correct
+	 * password without a valid CAPTCHA does not log in.
 	 *
 	 * @param WP_User|WP_Error|null $user Current auth result.
 	 * @return WP_User|WP_Error|null
 	 */
 	public function verify_on_login( $user ) {
-		if ( is_wp_error( $user ) ) {
-			return $user;
-		}
-
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
 		if ( 'POST' !== $method ) {
 			return $user;
@@ -319,20 +321,28 @@ class Rayetun_LSN_Recaptcha {
 
 		$error = $this->verify_token();
 		if ( is_wp_error( $error ) ) {
-			// Show the CAPTCHA-specific message even when username-enumeration
-			// protection would otherwise genericise every login error. A CAPTCHA
-			// prompt reveals nothing about which accounts exist, so this is safe.
-			$rayetun_lsn_rc_msg = $error->get_error_message();
-			add_filter(
-				'login_errors',
-				static function () use ( $rayetun_lsn_rc_msg ) {
-					return $rayetun_lsn_rc_msg;
-				},
-				100
-			);
+			$this->show_message_on_login_screen( $error );
 			return $error;
 		}
 		return $user;
+	}
+
+	/**
+	 * Show the CAPTCHA-specific message even when username-enumeration
+	 * protection would otherwise genericise every login-screen error. A CAPTCHA
+	 * prompt reveals nothing about which accounts exist, so this is safe.
+	 *
+	 * @param WP_Error $error CAPTCHA error.
+	 */
+	private function show_message_on_login_screen( WP_Error $error ): void {
+		$rayetun_lsn_rc_msg = $error->get_error_message();
+		add_filter(
+			'login_errors',
+			static function () use ( $rayetun_lsn_rc_msg ) {
+				return $rayetun_lsn_rc_msg;
+			},
+			100
+		);
 	}
 
 	/**
@@ -343,6 +353,7 @@ class Rayetun_LSN_Recaptcha {
 	public function verify_on_lostpassword( WP_Error $errors ): void {
 		$error = $this->verify_token();
 		if ( is_wp_error( $error ) ) {
+			$this->show_message_on_login_screen( $error );
 			$errors->add( $error->get_error_code(), $error->get_error_message() );
 		}
 	}
@@ -356,6 +367,7 @@ class Rayetun_LSN_Recaptcha {
 	public function verify_on_register( WP_Error $errors ): WP_Error {
 		$error = $this->verify_token();
 		if ( is_wp_error( $error ) ) {
+			$this->show_message_on_login_screen( $error );
 			$errors->add( $error->get_error_code(), $error->get_error_message() );
 		}
 		return $errors;

@@ -63,6 +63,9 @@ class Rayetun_LSN_2FA {
 	/** Number of backup codes generated per set. */
 	const BACKUP_COUNT = 8;
 
+	/** User meta: last TOTP time step accepted at login (replay protection). */
+	const META_LAST_STEP = 'rayetun_lsn_2fa_last_step';
+
 	/** User meta: whether the dashboard "set up 2FA" nudge was dismissed. */
 	const META_NUDGE_DISMISSED = 'rayetun_lsn_2fa_nudge_dismissed';
 
@@ -252,13 +255,41 @@ class Rayetun_LSN_2FA {
 		$code        = isset( $_POST['rayetun_lsn_2fa_code'] ) ? sanitize_text_field( wp_unslash( $_POST['rayetun_lsn_2fa_code'] ) ) : '';
 		$redirect_to = isset( $_GET['redirect_to'] ) ? esc_url_raw( wp_unslash( $_GET['redirect_to'] ) ) : admin_url(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-		// Accept either a TOTP code or a single-use backup code.
-		$verified = Rayetun_LSN_TOTP::verify( $this->get_secret( $user->ID ), $code );
+		// A locked-out IP may not keep guessing codes on a pending session it
+		// opened before the lockout.
+		$rayetun_lsn_ip = Rayetun_LSN_Helpers::get_client_ip();
+		if ( class_exists( 'Rayetun_LSN_Lockout' )
+			&& Rayetun_LSN_Lockout::get_instance()->is_locked_out( $rayetun_lsn_ip, $user->user_login ) ) {
+			delete_transient( self::TRANSIENT_PREFIX . $token );
+			delete_transient( self::ATTEMPTS_PREFIX . $token );
+			wp_safe_redirect( add_query_arg( 'rayetun_lsn_2fa_error', 'locked', wp_login_url() ) );
+			exit;
+		}
+
+		// Accept either a TOTP code or a single-use backup code. A TOTP code
+		// is accepted once: a code at or before the last accepted time step
+		// is refused, so an intercepted code cannot be replayed.
+		$verified         = false;
+		$rayetun_lsn_step = Rayetun_LSN_TOTP::match_step( $this->get_secret( $user->ID ), $code );
+		if ( null !== $rayetun_lsn_step
+			&& $rayetun_lsn_step > (int) get_user_meta( $user->ID, self::META_LAST_STEP, true ) ) {
+			update_user_meta( $user->ID, self::META_LAST_STEP, $rayetun_lsn_step );
+			$verified = true;
+		}
 		if ( ! $verified ) {
 			$verified = $this->verify_backup_code( $user->ID, $code );
 		}
 
 		if ( ! $verified ) {
+			// Count a wrong code like a failed login, so the IP lockout also
+			// limits guessing of second-factor codes.
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- wp_login_failed is a WordPress core hook.
+			do_action(
+				'wp_login_failed',
+				$user->user_login,
+				new WP_Error( 'rayetun_lsn_2fa_invalid', __( 'Invalid two-factor code.', 'sentrilog' ) )
+			);
+
 			$attempts_key = self::ATTEMPTS_PREFIX . $token;
 			$attempts     = (int) get_transient( $attempts_key ) + 1;
 
@@ -288,7 +319,13 @@ class Rayetun_LSN_2FA {
 		delete_transient( self::TRANSIENT_PREFIX . $token );
 		delete_transient( self::ATTEMPTS_PREFIX . $token );
 
+		wp_set_current_user( $user->ID );
 		wp_set_auth_cookie( $user->ID, ! empty( $pending['remember'] ) );
+
+		// The password step exited before wp_signon() could fire wp_login, so
+		// fire it now: the activity log, alerts and other plugins see this as
+		// a normal successful login.
+		do_action( 'wp_login', $user->user_login, $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 		/**
 		 * Fires after a successful second-factor verification.

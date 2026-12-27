@@ -124,9 +124,9 @@ class Rayetun_LSN_Login_URL {
 	 * when someone hits the default login endpoint without authorisation.
 	 */
 	public function route_request(): void {
-		// Never interfere with the admin area, AJAX, cron, CLI, or REST — those
-		// are governed by capability checks and the rewritten login_url filter.
-		if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+		// Never interfere with AJAX, cron, CLI, or REST — those are governed by
+		// capability checks and the rewritten login_url filter.
+		if ( wp_doing_ajax() || wp_doing_cron() ) {
 			return;
 		}
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
@@ -136,8 +136,30 @@ class Rayetun_LSN_Login_URL {
 			return;
 		}
 
-		$slug     = $this->get_slug();
 		$req_path = $this->current_request_path();
+
+		// A logged-out visit to wp-admin would be sent to wp_login_url(), which
+		// is the custom slug: that would reveal it. Send it to the redirect
+		// target instead. admin-post.php keeps working for its nopriv actions.
+		if ( is_admin() ) {
+			$rayetun_lsn_script = isset( $GLOBALS['pagenow'] ) ? (string) $GLOBALS['pagenow'] : '';
+			if ( ! is_user_logged_in() && 'admin-post.php' !== $rayetun_lsn_script ) {
+				nocache_headers();
+				wp_safe_redirect( $this->get_redirect_url(), 302 );
+				exit;
+			}
+			return;
+		}
+
+		// Single site: wp-signup.php and wp-register.php only redirect to the
+		// registration page, which is on the custom slug. Hide them too.
+		if ( ! is_multisite() && in_array( $req_path, array( 'wp-signup.php', 'wp-register.php' ), true ) ) {
+			nocache_headers();
+			wp_safe_redirect( $this->get_redirect_url(), 302 );
+			exit;
+		}
+
+		$slug = $this->get_slug();
 
 		// 1) Request to the custom slug → serve the login page.
 		// The login form's own URLs are produced by the filtered site_url(),

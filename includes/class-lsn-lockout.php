@@ -403,6 +403,22 @@ class Rayetun_LSN_Lockout {
 	}
 
 	/**
+	 * Whether an IP is locked out or blocked right now, honouring the
+	 * rayetun_login_sentinel_should_lockout filter (e.g. Pro's allowlist).
+	 *
+	 * @param string $ip       Client IP.
+	 * @param string $username Submitted username, if known (passed to the filter).
+	 * @return bool
+	 */
+	public function is_locked_out( string $ip, string $username = '' ): bool {
+		/** This filter is documented in check_lockout_before_auth(). */
+		if ( ! apply_filters( 'rayetun_login_sentinel_should_lockout', true, $ip, $username ) ) {
+			return false;
+		}
+		return null !== $this->get_active_lockout( $ip );
+	}
+
+	/**
 	 * How many failed attempts does this IP have left before a lockout?
 	 *
 	 * @param string $ip       Client IP.

@@ -248,7 +248,7 @@ class Rayetun_LSN_Install {
 			wp_schedule_event( time(), 'hourly', 'rayetun_login_sentinel_cleanup_expired_lockouts' );
 		}
 		if ( ! wp_next_scheduled( 'rayetun_login_sentinel_temp_links_cleanup' ) ) {
-			wp_schedule_event( time(), 'daily', 'rayetun_login_sentinel_temp_links_cleanup' );
+			wp_schedule_event( time(), 'hourly', 'rayetun_login_sentinel_temp_links_cleanup' );
 		}
 	}
 }

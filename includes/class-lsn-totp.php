@@ -53,16 +53,30 @@ class Rayetun_LSN_TOTP {
 	 * @return bool
 	 */
 	public static function verify( string $secret, string $code ): bool {
+		return null !== self::match_step( $secret, $code );
+	}
+
+	/**
+	 * Verify a code and return the time step it matched, so callers can
+	 * refuse a code that was already used (replay protection).
+	 *
+	 * @since 1.3.1
+	 *
+	 * @param string $secret Base32-encoded secret.
+	 * @param string $code   Submitted code.
+	 * @return int|null Matched time step, or null if the code is not valid.
+	 */
+	public static function match_step( string $secret, string $code ): ?int {
 		// Sanitise: strip spaces, ensure numeric.
 		$code = preg_replace( '/\D/', '', $code );
 
 		if ( strlen( $code ) !== self::DIGITS ) {
-			return false;
+			return null;
 		}
 
 		$secret_bytes = self::base32_decode( $secret );
 		if ( false === $secret_bytes ) {
-			return false;
+			return null;
 		}
 
 		$time_step = (int) floor( time() / self::TIME_STEP );
@@ -70,11 +84,11 @@ class Rayetun_LSN_TOTP {
 		for ( $i = -self::DRIFT; $i <= self::DRIFT; $i++ ) {
 			$generated = self::generate_otp( $secret_bytes, $time_step + $i );
 			if ( hash_equals( $generated, $code ) ) {
-				return true;
+				return $time_step + $i;
 			}
 		}
 
-		return false;
+		return null;
 	}
 
 	/**

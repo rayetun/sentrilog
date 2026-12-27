@@ -230,6 +230,12 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 * Fix: with username enumeration protection on (the default), a locked-out or blocked visitor saw "Incorrect username or password." instead of the lockout message. The lockout message is shown again; it reveals nothing about accounts.
 * Fix: Magic Login temporary users are deleted when their link expires, also after the link has been used. Before, a used link's temporary user (possibly an administrator) was never deleted. Temporary users left over from earlier versions are removed by the hourly cleanup.
 * Fix: a Magic Login session now ends when the link expires, and a used link stays listed under Active Links (marked as used) so you can still revoke it.
+* Fix: a lockout or block now also stops a login with the correct password. Before, WordPress's own password check overrode it.
+* Fix: the CAPTCHA (Turnstile or reCAPTCHA) is now enforced even when the password is right. Before, a correct password logged in without a valid CAPTCHA. The CAPTCHA message also shows on the lost-password and registration forms.
+* Fix: two-factor codes can be used only once, wrong codes count towards the IP lockout, and a locked-out IP cannot keep guessing codes. Two-factor logins are now recorded in the Activity Log.
+* Fix: with a custom login URL, visiting /wp-admin/ or /wp-signup.php while logged out no longer redirects to (and reveals) the secret login address.
+* Fix: the idle session timeout now logs out idle users on admin pages. Before, every admin page load counted as activity first, so the timeout never fired there. WordPress's own background heartbeat no longer keeps an idle session alive.
+* Fix: the Magic Login cleanup now runs hourly as intended (it was scheduled daily).
 * Tweak: attempts made while an IP is already locked out no longer extend the lockout or send another lockout email.
 
 = 1.3.0 =
@@ -287,7 +293,7 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 == Upgrade Notice ==
 
 = 1.3.1 =
-Security fixes: lockouts now count attempts per IP across all usernames, the Block button works, lockout messages show again, and used Magic Login temporary users are deleted when their link expires.
+Important security fixes: lockouts, blocks and the CAPTCHA now stop logins even with the correct password, lockouts count attempts per IP across all usernames, two-factor codes cannot be replayed, the custom login URL no longer leaks, and used Magic Login temporary users are deleted when their link expires.
 
 = 1.3.0 =
 A clearer dashboard (see which protections are on, unlock IPs in one click), plus fixes for partly drawn icons on WordPress 7.2 and lockout counts that could be off on some hosts.

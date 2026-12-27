@@ -68,10 +68,14 @@ class Rayetun_LSN_Hardening {
 
 		// ── Idle session timeout ──────────────────────────────────────────
 		if ( $this->session_timeout_enabled() && $this->get_timeout_minutes() > 0 ) {
-			// Update last-activity FIRST (priority 1), THEN check timeout (priority 2).
-			// This prevents a race condition where a fresh login is immediately timed out.
-			add_action( 'admin_init', array( $this, 'update_last_activity' ), 1 );
-			add_action( 'admin_init', array( $this, 'check_session_timeout' ), 2 );
+			// Check the timeout FIRST (priority 1), THEN record this request as
+			// activity (priority 2). The other way round, the check always saw
+			// "active just now" and the timeout never fired on admin pages.
+			// A fresh login starts the clock (wp_login), so it is never timed
+			// out by the previous session's last activity.
+			add_action( 'admin_init', array( $this, 'check_session_timeout' ), 1 );
+			add_action( 'admin_init', array( $this, 'update_last_activity' ), 2 );
+			add_action( 'wp_login', array( $this, 'start_activity_clock' ), 10, 2 );
 
 			// Inject JS heartbeat on admin pages.
 			add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_heartbeat' ) );
@@ -220,7 +224,25 @@ class Rayetun_LSN_Hardening {
 		if ( ! is_user_logged_in() ) {
 			return;
 		}
+		// Background AJAX (e.g. WordPress's own heartbeat, which keeps running
+		// in an idle tab) is not activity. Our own heartbeat, sent only while
+		// the tab is visible and focused, is handled in handle_heartbeat().
+		if ( wp_doing_ajax() ) {
+			return;
+		}
 		update_user_meta( get_current_user_id(), self::LAST_ACTIVITY_KEY, time() );
+	}
+
+	/**
+	 * Start the idle clock at login.
+	 *
+	 * @param string  $user_login Username.
+	 * @param WP_User $user       User who logged in.
+	 */
+	public function start_activity_clock( $user_login, $user ): void {
+		if ( $user instanceof WP_User ) {
+			update_user_meta( $user->ID, self::LAST_ACTIVITY_KEY, time() );
+		}
 	}
 
 	/**
@@ -233,16 +255,6 @@ class Rayetun_LSN_Hardening {
 
 		// Skip for admins if configured to exempt them.
 		if ( ! $this->timeout_admins() && current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		// Skip the heartbeat AJAX itself to avoid circular logout.
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended
-		$rayetun_lsn_current_action = isset( $_REQUEST['action'] )
-			? sanitize_key( wp_unslash( $_REQUEST['action'] ) )
-			: '';
-		// phpcs:enable
-		if ( wp_doing_ajax() && $rayetun_lsn_current_action === self::HEARTBEAT_ACTION ) {
 			return;
 		}
 
@@ -277,6 +289,10 @@ class Rayetun_LSN_Hardening {
 			// Destroy the session.
 			wp_logout();
 
+			if ( wp_doing_ajax() ) {
+				wp_send_json_error( array( 'code' => 'session_expired' ), 401 );
+			}
+
 			// Redirect to login with a message.
 			wp_safe_redirect(
 				add_query_arg( 'rayetun_lsn_timeout', '1', wp_login_url() )
@@ -289,10 +305,12 @@ class Rayetun_LSN_Hardening {
 	 * Front-end session timeout check (for sites with front-end login).
 	 */
 	public function check_session_timeout_frontend(): void {
-		if ( is_admin() || ! is_user_logged_in() ) {
+		if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || ! is_user_logged_in() ) {
 			return;
 		}
 		$this->check_session_timeout();
+		// Browsing the site counts as activity too.
+		$this->update_last_activity();
 	}
 
 	/**

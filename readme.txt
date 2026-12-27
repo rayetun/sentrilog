@@ -17,6 +17,8 @@ Limit login attempts, add 2FA, Cloudflare Turnstile or reCAPTCHA, hide your logi
 
 Most attacks on WordPress start at `wp-login.php`: bots hammer it with thousands of username and password guesses. SentriLog counts every failed attempt, locks out offenders automatically, records the whole story, and lets you move the login page somewhere bots can't find it.
 
+👉 **[Try SentriLog in your browser](https://playground.wordpress.net/?blueprint-url=https://wordpress.org/plugins/wp-json/plugins/v1/plugin/sentrilog/blueprint.json)**: a live demo site with sample lockouts and log entries, no install needed. Or see it in action on **[sentrilog.rayetun.com](https://sentrilog.rayetun.com/)**, with guides to login security.
+
 **Everything runs on your own site by default.** SentriLog makes **no external HTTP requests** out of the box — every lockout, log entry, and setting stays in your own WordPress database. No account, no tracking. The one optional exception is the CAPTCHA integration (Google reCAPTCHA or Cloudflare Turnstile), which stays off until you add your own keys (fully disclosed under External Services below).
 
 = How SentriLog is built =

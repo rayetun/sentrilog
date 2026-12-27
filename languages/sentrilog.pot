@@ -3,13 +3,13 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: SentriLog - Limit Login Attempts, 2FA & Magic Login 1.3.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sentrilog\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sentrilog-131\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T06:22:25+00:00\n"
+"POT-Creation-Date: 2026-12-27T07:04:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sentrilog\n"
@@ -156,7 +156,7 @@ msgid "Not set up on your account"
 msgstr ""
 
 #: admin/class-lsn-admin.php:314
-#: includes/class-lsn-2fa.php:716
+#: includes/class-lsn-2fa.php:783
 msgid "Set up 2FA"
 msgstr ""
 
@@ -659,10 +659,10 @@ msgid "Authentication"
 msgstr ""
 
 #: admin/views/pro.php:26
-#: includes/class-lsn-2fa.php:352
-#: includes/class-lsn-2fa.php:358
-#: includes/class-lsn-2fa.php:493
-#: includes/class-lsn-2fa.php:738
+#: includes/class-lsn-2fa.php:419
+#: includes/class-lsn-2fa.php:425
+#: includes/class-lsn-2fa.php:560
+#: includes/class-lsn-2fa.php:805
 msgid "Two-Factor Authentication"
 msgstr ""
 
@@ -1231,7 +1231,7 @@ msgid "CAPTCHA settings saved."
 msgstr ""
 
 #: admin/views/settings-recaptcha.php:64
-#: includes/class-lsn-2fa.php:538
+#: includes/class-lsn-2fa.php:605
 msgid "Not configured"
 msgstr ""
 
@@ -1741,7 +1741,7 @@ msgid "Note"
 msgstr ""
 
 #: admin/views/temp-links.php:190
-#: includes/class-lsn-2fa.php:514
+#: includes/class-lsn-2fa.php:581
 msgid "Status"
 msgstr ""
 
@@ -1765,127 +1765,131 @@ msgstr ""
 msgid "Revoke this link? The temporary user account will also be deleted."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:290
+#: includes/class-lsn-2fa.php:238
+msgid "This account uses two-factor authentication. To sign in from an app or another service, create an application password on your profile page and use it instead of your account password."
+msgstr ""
+
+#: includes/class-lsn-2fa.php:357
 msgid "Invalid two-factor code."
 msgstr ""
 
 #. translators: %d: number of remaining attempts
-#: includes/class-lsn-2fa.php:311
+#: includes/class-lsn-2fa.php:378
 #, php-format
 msgid "Invalid code. %d attempt remaining."
 msgid_plural "Invalid code. %d attempts remaining."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-lsn-2fa.php:359
+#: includes/class-lsn-2fa.php:426
 msgid "Open your authenticator app and enter the 6-digit code, or use one of your backup codes."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:377
+#: includes/class-lsn-2fa.php:444
 msgid "Verify & Sign In"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:380
+#: includes/class-lsn-2fa.php:447
 msgid "&larr; Back to login"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:499
+#: includes/class-lsn-2fa.php:566
 msgid "Backup Codes"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:502
+#: includes/class-lsn-2fa.php:569
 msgid "Save these backup codes somewhere safe. Each code works once and this is the only time they are shown."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:517
+#: includes/class-lsn-2fa.php:584
 msgid "Enabled — Authenticator App"
 msgstr ""
 
 #. translators: %d: number of unused backup codes
-#: includes/class-lsn-2fa.php:522
+#: includes/class-lsn-2fa.php:589
 #, php-format
 msgid "%d unused backup code remaining."
 msgid_plural "%d unused backup codes remaining."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-lsn-2fa.php:530
+#: includes/class-lsn-2fa.php:597
 msgid "Regenerate backup codes when I save this profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:534
+#: includes/class-lsn-2fa.php:601
 msgid "Disable two-factor authentication when I save this profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:545
+#: includes/class-lsn-2fa.php:612
 msgid "Scan QR Code"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:547
+#: includes/class-lsn-2fa.php:614
 msgid "Scan this code with your authenticator app (Google Authenticator, Authy, Microsoft Authenticator, etc.), then enter the 6-digit code below to confirm."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:550
+#: includes/class-lsn-2fa.php:617
 msgid "Can't scan? Enter this key manually"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:557
+#: includes/class-lsn-2fa.php:624
 msgid "Verify &amp; Enable"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:559
+#: includes/class-lsn-2fa.php:626
 msgid "Enter 6-digit code"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:560
+#: includes/class-lsn-2fa.php:627
 msgid "Enter the current code from your app, then save your profile to turn on two-factor authentication."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:570
+#: includes/class-lsn-2fa.php:637
 msgid "Save Two-Factor Settings"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:570
+#: includes/class-lsn-2fa.php:637
 msgid "Enable Two-Factor Authentication"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:667
+#: includes/class-lsn-2fa.php:734
 msgid "Your verification session expired. Please sign in again."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:668
+#: includes/class-lsn-2fa.php:735
 msgid "Too many incorrect verification codes. Please sign in again."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:712
+#: includes/class-lsn-2fa.php:779
 msgid "Add two-factor authentication to your account"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:713
+#: includes/class-lsn-2fa.php:780
 msgid "Protect your login with an authenticator app — it takes about a minute to set up."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:717
+#: includes/class-lsn-2fa.php:784
 msgid "Dismiss"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:742
+#: includes/class-lsn-2fa.php:809
 msgid "Active on your account"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:745
+#: includes/class-lsn-2fa.php:812
 msgid "Not set up"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:748
+#: includes/class-lsn-2fa.php:815
 msgid "Add a second step to your login with an authenticator app. Two-factor authentication is configured per user — each account manages its own from the profile screen."
 msgstr ""
 
-#: includes/class-lsn-2fa.php:754
+#: includes/class-lsn-2fa.php:821
 msgid "Manage on your profile"
 msgstr ""
 
-#: includes/class-lsn-2fa.php:754
+#: includes/class-lsn-2fa.php:821
 msgid "Set up on your profile"
 msgstr ""
 

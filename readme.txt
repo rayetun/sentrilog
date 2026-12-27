@@ -225,6 +225,7 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 == Changelog ==
 
 = 1.3.1 =
+* Security fix: XML-RPC (and other API) logins no longer skip two-factor authentication. Before, a user with 2FA could be signed in over XML-RPC with the account password alone. Apps and services must now use an application password (Users → Profile → Application Passwords), which is how WordPress expects API access with 2FA to work.
 * Fix: failed attempts are now counted per IP across all usernames. Before, they were counted per IP and username pair, so a bot that tried a different username each time was never locked out.
 * Fix: the Block button on the dashboard and in the Activity Log now really blocks the IP. Before, the block was saved but never applied.
 * Fix: with username enumeration protection on (the default), a locked-out or blocked visitor saw "Incorrect username or password." instead of the lockout message. The lockout message is shown again; it reveals nothing about accounts.
@@ -293,7 +294,7 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 == Upgrade Notice ==
 
 = 1.3.1 =
-Important security fixes: lockouts, blocks and the CAPTCHA now stop logins even with the correct password, lockouts count attempts per IP across all usernames, two-factor codes cannot be replayed, the custom login URL no longer leaks, and used Magic Login temporary users are deleted when their link expires.
+Important security fixes: lockouts, blocks and the CAPTCHA now stop logins even with the correct password, lockouts count attempts per IP across all usernames, two-factor codes cannot be replayed or skipped over XML-RPC, the custom login URL no longer leaks, and used Magic Login temporary users are deleted when their link expires.
 
 = 1.3.0 =
 A clearer dashboard (see which protections are on, unlock IPs in one click), plus fixes for partly drawn icons on WordPress 7.2 and lockout counts that could be off on some hosts.

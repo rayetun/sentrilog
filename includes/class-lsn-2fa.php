@@ -48,6 +48,17 @@ class Rayetun_LSN_2FA {
 	/** Pending-auth transient prefix. */
 	const TRANSIENT_PREFIX = 'rayetun_lsn_2fa_pending_';
 
+	/** Error code: a 2FA user tried an API login with their account password. */
+	const ERROR_API_2FA = 'rayetun_lsn_2fa_api_password';
+
+	/**
+	 * User ID that WordPress authenticated with an application password in
+	 * this request (0 if none). Those logins skip 2FA by design.
+	 *
+	 * @var int
+	 */
+	private $app_password_user = 0;
+
 	/** Pending-auth transient expiry in seconds (10 minutes). */
 	const PENDING_EXPIRY = 600;
 
@@ -85,6 +96,13 @@ class Rayetun_LSN_2FA {
 	private function __construct() {
 		// Intercept authentication AFTER WordPress verifies credentials.
 		add_filter( 'authenticate', array( $this, 'maybe_require_2fa' ), 50, 1 );
+
+		// Remember who signed in with an application password (WordPress 5.6+).
+		add_action( 'application_password_did_authenticate', array( $this, 'note_application_password' ), 10, 1 );
+
+		// XML-RPC turns every login error into "Incorrect username or
+		// password."; say why a correct password was refused instead.
+		add_filter( 'xmlrpc_login_error', array( $this, 'xmlrpc_2fa_error' ), 10, 2 );
 
 		// Render/process the custom 2FA verification page on wp-login.php.
 		add_action( 'login_init', array( $this, 'handle_2fa_page' ) );
@@ -149,8 +167,48 @@ class Rayetun_LSN_2FA {
 	// ── Login interception ────────────────────────────────────────────────
 
 	/**
+	 * On 'application_password_did_authenticate': note the user, so their
+	 * API login is not refused for lacking a 2FA code.
+	 *
+	 * @param WP_User $user User authenticated with an application password.
+	 */
+	public function note_application_password( $user ): void {
+		if ( $user instanceof WP_User ) {
+			$this->app_password_user = (int) $user->ID;
+		}
+	}
+
+	/**
+	 * On 'xmlrpc_login_error': show the application-password message when a
+	 * login was refused only because the account uses 2FA.
+	 *
+	 * @param IXR_Error $error XML-RPC error.
+	 * @param WP_Error  $user  Login error.
+	 * @return IXR_Error
+	 */
+	public function xmlrpc_2fa_error( $error, $user ) {
+		if ( is_wp_error( $user ) && self::ERROR_API_2FA === $user->get_error_code() && class_exists( 'IXR_Error' ) ) {
+			return new IXR_Error( 403, $user->get_error_message() );
+		}
+		return $error;
+	}
+
+	/**
+	 * Whether this is an API request that cannot show the 2FA code page.
+	 *
+	 * @return bool
+	 */
+	public static function is_api_request(): bool {
+		return wp_doing_ajax()
+			|| ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST )
+			|| ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+	}
+
+	/**
 	 * After WordPress verifies the password, redirect users with 2FA to the
-	 * verification page. Returns $user unchanged when 2FA is not needed.
+	 * verification page. API requests get an error instead, unless the user
+	 * signed in with an application password. Returns $user unchanged when
+	 * 2FA is not needed.
 	 *
 	 * @param WP_User|WP_Error|null $user Authenticated user or error.
 	 * @return WP_User|WP_Error|null
@@ -160,16 +218,25 @@ class Rayetun_LSN_2FA {
 			return $user;
 		}
 
-		// Never interfere with non-interactive auth (REST, XML-RPC, AJAX, CLI).
-		if ( wp_doing_ajax()
-			|| ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST )
-			|| ( defined( 'REST_REQUEST' ) && REST_REQUEST )
-			|| ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			return $user;
 		}
 
 		if ( ! $this->is_enabled( $user->ID ) ) {
 			return $user;
+		}
+
+		// API logins (XML-RPC, REST, AJAX) cannot show the code page. Before
+		// 1.3.1 they skipped 2FA, so the account password alone was enough
+		// over XML-RPC. Now a 2FA user must use an application password there.
+		if ( self::is_api_request() ) {
+			if ( $this->app_password_user === (int) $user->ID ) {
+				return $user;
+			}
+			return new WP_Error(
+				self::ERROR_API_2FA,
+				__( 'This account uses two-factor authentication. To sign in from an app or another service, create an application password on your profile page and use it instead of your account password.', 'sentrilog' )
+			);
 		}
 
 		// Store pending auth state and redirect to the verification page.

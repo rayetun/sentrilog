@@ -5,7 +5,7 @@ Tags:              limit login attempts, login security, brute force, two factor
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      8.0
-Stable tag:        1.3.1
+Stable tag:        1.3.2
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,7 +72,7 @@ Add a second layer to any account — no external service, no account required.
 
 = 🧱 Login Hardening =
 
-* 🙈 **Username enumeration protection** — normalize login error messages, block `?author=N` and author-archive scans, and lock down the REST API users endpoint so attackers can't harvest valid usernames
+* 🙈 **Username enumeration protection** — normalize login error messages, block `?author=N` and author-archive scans (real and unknown authors get the same answer), keep author slugs out of bylines, oEmbed data, the users sitemap and comment classes, and lock down the REST API users endpoint so attackers can't harvest valid usernames
 * 🌐 **Configurable IP source** — choose exactly how visitor IPs are detected (direct connection, Cloudflare, reverse proxy, or load balancer) so a spoofed header can't defeat your lockouts
 * 🧷 **XML-RPC multicall blocking** — shut down a common amplification vector for password guessing
 
@@ -226,6 +226,11 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 
 == Changelog ==
 
+= 1.3.2 =
+* Security fix: `/?author=1` still revealed the username. WordPress redirected it to `/author/<username>/` before SentriLog's check ran. SentriLog now acts first, and every author request (`?author=`, `?author_name=`, `/author/<name>/`, its feeds and pages) gets the same redirect to the home page, whether or not the user exists. Before, a real username was redirected but an unknown one returned "not found", which let a bot confirm a guess.
+* Security fix: author usernames are no longer printed in theme bylines and author links, oEmbed data, the WordPress users sitemap (`wp-sitemap-users-1.xml`), or comment CSS classes. Administrators still see normal author links.
+* Note: a user whose display name is their username still shows it wherever the name is displayed. Change the display name under Users → Profile.
+
 = 1.3.1 =
 * Security fix: XML-RPC (and other API) logins no longer skip two-factor authentication. Before, a user with 2FA could be signed in over XML-RPC with the account password alone. Apps and services must now use an application password (Users → Profile → Application Passwords), which is how WordPress expects API access with 2FA to work.
 * Fix: failed attempts are now counted per IP across all usernames. Before, they were counted per IP and username pair, so a bot that tried a different username each time was never locked out.
@@ -294,6 +299,9 @@ If you never enable CAPTCHA, SentriLog makes no external requests at all.
 * Full internationalization support via the bundled `.pot` file.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+Security fix: closes the remaining ways WordPress revealed usernames (the ?author redirect, bylines, oEmbed, the users sitemap and comment classes). Recommended for all sites.
 
 = 1.3.1 =
 Important security fixes: lockouts, blocks and the CAPTCHA now stop logins even with the correct password, lockouts count attempts per IP across all usernames, two-factor codes cannot be replayed or skipped over XML-RPC, the custom login URL no longer leaks, and used Magic Login temporary users are deleted when their link expires.

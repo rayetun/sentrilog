@@ -8,7 +8,9 @@
  *
  * 1. Login errors: "The password you entered for the username X is incorrect"
  *    reveals whether the username exists.
- * 2. Author URLs: /author/admin redirects to /?author=1, exposing the slug.
+ * 2. Author URLs: /?author=1 redirects to /author/<slug>/, and the slug is
+ *    also printed in bylines, oEmbed data, the users sitemap and comment
+ *    classes. Real and unknown authors must get the same answer.
  * 3. REST API: /wp-json/wp/v2/users lists all usernames publicly by default.
  *
  * We neutralise all three without breaking legitimate WordPress functionality.
@@ -56,8 +58,17 @@ class Rayetun_LSN_Hardening {
 			// 1. Normalise login error messages.
 			add_filter( 'login_errors',          array( $this, 'normalise_login_errors' ) );
 
-			// 2. Block author URL enumeration.
-			add_action( 'template_redirect',     array( $this, 'block_author_enumeration' ) );
+			// 2. Block author URL enumeration. Priority 0 so it runs before
+			//    core's redirect_canonical (template_redirect, 10), which
+			//    otherwise 301s ?author=1 to /author/<slug>/ first.
+			add_action( 'template_redirect',     array( $this, 'block_author_enumeration' ), 0 );
+
+			// 2b. Other places WordPress prints the author slug.
+			add_filter( 'author_link',           array( $this, 'mask_author_link' ), 99 );
+			add_filter( 'oembed_response_data',  array( $this, 'mask_oembed_author' ), 99 );
+			// The users-sitemap filter is registered earlier, in register_early_hooks(),
+			// because core builds its sitemap providers on init before this class exists.
+			add_filter( 'comment_class',         array( $this, 'strip_comment_author_class' ), 99 );
 
 			// 3. Restrict REST API user endpoint to authenticated admins.
 			add_filter( 'rest_endpoints',        array( $this, 'restrict_rest_users_endpoint' ) );
@@ -134,31 +145,109 @@ class Rayetun_LSN_Hardening {
 	}
 
 	/**
+	 * Whether author-scan masking applies to this request: the setting is on
+	 * and the visitor is not an administrator (admins keep real author URLs).
+	 *
+	 * @return bool
+	 */
+	private function masking_author_scan(): bool {
+		return $this->block_author_scan_enabled() && ! current_user_can( 'manage_options' );
+	}
+
+	/**
 	 * Block author URL enumeration.
-	 * ?author=1 and /author/username both redirect to home — no username exposed.
+	 *
+	 * Every author request — ?author=N, ?author_name=x, /author/x/, its feeds
+	 * and pages — gets the same 301 to the home page, whether or not the user
+	 * exists, so the answer can't be used to confirm a guess. Runs before
+	 * redirect_canonical, which would otherwise reveal the slug in its
+	 * Location header.
 	 */
 	public function block_author_enumeration(): void {
-		if ( ! $this->block_author_scan_enabled() ) {
+		if ( is_admin() || ! $this->masking_author_scan() ) {
 			return;
 		}
 
-		// Skip for logged-in admins — they need author URLs.
-		if ( current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		// Block ?author=N numeric queries.
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		if ( isset( $_GET['author'] ) && ! is_admin() ) {
-			wp_safe_redirect( home_url( '/' ), 301 );
-			exit;
-		}
+		$by_param = isset( $_GET['author'] ) || isset( $_GET['author_name'] );
+		$by_query = '' !== (string) get_query_var( 'author' ) || '' !== (string) get_query_var( 'author_name' );
 
-		// Block /author/username/ archive pages.
-		if ( is_author() ) {
+		if ( $by_param || $by_query || is_author() ) {
 			wp_safe_redirect( home_url( '/' ), 301 );
 			exit;
 		}
+	}
+
+	/**
+	 * Point author links (theme bylines, author widgets) at the home page,
+	 * since author archives redirect there anyway. Stops the slug being
+	 * printed in every byline.
+	 *
+	 * @param string $link Author archive URL.
+	 * @return string
+	 */
+	public function mask_author_link( $link ) {
+		return ( is_admin() || ! $this->masking_author_scan() ) ? $link : home_url( '/' );
+	}
+
+	/**
+	 * oEmbed responses include author_url (/author/<slug>/). Replace the
+	 * author with the site name and home URL.
+	 *
+	 * @param array $data oEmbed response data.
+	 * @return array
+	 */
+	public function mask_oembed_author( $data ) {
+		if ( ! is_array( $data ) || ! $this->masking_author_scan() ) {
+			return $data;
+		}
+		if ( isset( $data['author_name'] ) ) {
+			$data['author_name'] = get_bloginfo( 'name' );
+		}
+		if ( isset( $data['author_url'] ) ) {
+			$data['author_url'] = home_url( '/' );
+		}
+		return $data;
+	}
+
+	/**
+	 * Remove the core users sitemap (wp-sitemap-users-1.xml), which lists
+	 * every author archive URL and so every author slug.
+	 *
+	 * @param mixed  $provider Sitemap provider.
+	 * @param string $name     Provider name.
+	 * @return mixed False to remove the users provider.
+	 */
+	public static function remove_users_sitemap( $provider, $name = '' ) {
+		if ( 'users' !== $name ) {
+			return $provider;
+		}
+		$on = (bool) get_option( 'rayetun_lsn_enum_protection', true ) && (bool) get_option( 'rayetun_lsn_block_author_scan', true );
+		return $on ? false : $provider;
+	}
+
+	/**
+	 * Hooks that must exist before init. Core registers its sitemap providers
+	 * on init (priority 10), before this class is instantiated, so the
+	 * users-sitemap filter is added here, from plugins_loaded.
+	 */
+	public static function register_early_hooks(): void {
+		add_filter( 'wp_sitemaps_add_provider', array( __CLASS__, 'remove_users_sitemap' ), 99, 2 );
+	}
+
+	/**
+	 * Core adds "comment-author-<slug>" to comments by registered users.
+	 *
+	 * @param string[] $classes Comment classes.
+	 * @return string[]
+	 */
+	public function strip_comment_author_class( $classes ) {
+		if ( ! is_array( $classes ) || ! $this->masking_author_scan() ) {
+			return $classes;
+		}
+		return array_values( array_filter( $classes, static function ( $c ) {
+			return 0 !== strpos( (string) $c, 'comment-author-' );
+		} ) );
 	}
 
 	/**

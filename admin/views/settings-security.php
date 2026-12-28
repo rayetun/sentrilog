@@ -130,7 +130,7 @@ if ( ! rayetun_login_sentinel_is_pro_active() && class_exists( 'Rayetun_LSN_2FA'
 		<div class="lsn-sf lsn-sf--toggle">
 			<div class="lsn-sf__label">
 				<label for="rayetun_lsn_block_author_scan"><?php esc_html_e( 'Block Author URL Enumeration', 'sentrilog' ); ?></label>
-				<span class="lsn-sf__desc"><?php esc_html_e( 'Redirects /?author=1 and /author/username/ to the homepage for non-admins. Stops automated tools from harvesting your usernames in seconds.', 'sentrilog' ); ?></span>
+				<span class="lsn-sf__desc"><?php esc_html_e( 'Sends /?author=1 and /author/username/ to the homepage for non-admins, the same way for real and unknown users, and keeps usernames out of author links, oEmbed data, the users sitemap and comment classes. A display name that matches the username is still shown; change it under Users → Profile.', 'sentrilog' ); ?></span>
 			</div>
 			<div class="lsn-sf__control">
 				<label class="lsn-toggle">

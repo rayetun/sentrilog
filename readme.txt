@@ -1,7 +1,7 @@
 === SentriLog - Limit Login Attempts, 2FA & Magic Login ===
 Contributors:      rayetun
 Donate link:       https://wise.com/pay/me/mdrayhanu2
-Tags:              limit login attempts, login security, brute force, two factor authentication, cloudflare turnstile
+Tags:              limit login attempts, login lockdown, magic login, two factor authentication, user enumeration
 Requires at least: 6.0
 Tested up to:      7.2
 Requires PHP:      8.0
